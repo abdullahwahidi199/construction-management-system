@@ -1,3 +1,4 @@
+import { translate } from "../../../i18n";
 // src/pages/contracts/SubcontractorsPage.jsx
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -85,7 +86,7 @@ export default function SubcontractorsPage() {
       await postData("subcontractors/", payload);
       setShowForm(false);
       refetch();
-      toast.success("Subcontractor created.");
+      toast.success(translate("Subcontractor created."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     }
@@ -102,7 +103,7 @@ export default function SubcontractorsPage() {
       setEditingSub(null);
       setShowForm(false);
       refetch();
-      toast.success("Subcontractor updated.");
+      toast.success(translate("Subcontractor updated."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     }
@@ -115,7 +116,7 @@ export default function SubcontractorsPage() {
       await instance.delete(`subcontractors/${deletingSub.id}/`);
       setDeletingSub(null);
       refetch();
-      toast.success("Subcontractor deleted.");
+      toast.success(translate("Subcontractor deleted."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     } finally {
@@ -178,7 +179,7 @@ export default function SubcontractorsPage() {
           >
             {SPECIALIZATION_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
-                {opt.label}
+                {translate(opt.label)}
               </option>
             ))}
           </select>

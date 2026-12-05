@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import useFetch from "../../hooks/useFetch";
@@ -49,7 +50,7 @@ export default function EmployeesPage() {
         await deleteData(`/employees/${deleteConfirm.id}/`);
         setDeleteConfirm(null);
         await refetch();
-        toast.success("Employee deleted.");
+        toast.success(translate("Employee deleted."));
       } catch {
         // Central API handling displays the user-facing error toast.
       }
@@ -131,7 +132,7 @@ export default function EmployeesPage() {
         <div className="mb-3 flex items-center justify-between gap-3 sm:hidden">
           <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text)]">
             <Filter className="h-4 w-4 text-[var(--primary)]" />
-            {t("EmployeesPage.filters.title") || "Filters"}
+            {t("EmployeesPage.filters.title") || translate("Filters")}
           </div>
           {hasActiveFilters && (
             <button
@@ -140,7 +141,7 @@ export default function EmployeesPage() {
               className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[var(--border)] px-3 text-sm text-[var(--text)]"
             >
               <X className="h-4 w-4" />
-              {t("EmployeesPage.filters.clearFilters") || "Clear"}
+              {t("EmployeesPage.filters.clearFilters") || translate("Clear")}
             </button>
           )}
         </div>
@@ -187,16 +188,16 @@ export default function EmployeesPage() {
             onChange={(e) => setAllocationFilter(e.target.value)}
             className="min-h-12 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-base text-[var(--text)] outline-none focus:border-[var(--primary)] sm:min-h-10 sm:py-2 sm:text-sm"
           >
-            <option value="">All Employee Types</option>
-            <option value="PROJECT">Project Employees</option>
-            <option value="OFFICE">Office Employees</option>
+            <option value="">{translate("All Employee Types")}</option>
+            <option value="PROJECT">{translate("Project Employees")}</option>
+            <option value="OFFICE">{translate("Office Employees")}</option>
           </select>
           <select
             value={projectFilter}
             onChange={(e) => setProjectFilter(e.target.value)}
             className="min-h-12 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-base text-[var(--text)] outline-none focus:border-[var(--primary)] sm:min-h-10 sm:py-2 sm:text-sm"
           >
-            <option value="">All Projects</option>
+            <option value="">{translate("All Projects")}</option>
             {Array.isArray(projects) &&
               projects.map((project) => (
                 <option key={project.id} value={project.id}>
@@ -211,7 +212,7 @@ export default function EmployeesPage() {
               className="hidden h-10 items-center justify-center gap-2 rounded-lg border border-[var(--border)] px-3 text-sm font-medium text-[var(--text)] hover:bg-[var(--hover)] sm:inline-flex"
             >
               <X className="h-4 w-4" />
-              {t("EmployeesPage.filters.clearFilters") || "Clear"}
+              {t("EmployeesPage.filters.clearFilters") || translate("Clear")}
             </button>
           )}
         </div>

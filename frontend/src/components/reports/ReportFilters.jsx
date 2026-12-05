@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { Filter, RotateCcw, Search } from "lucide-react";
 
 import { useLanguage } from "../../hooks/useLanguage";
@@ -96,7 +97,7 @@ export default function ReportFilters({
           className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-[color:color-mix(in_srgb,var(--border)_72%,transparent)] bg-bg px-4 text-sm font-medium text-text transition-colors hover:bg-hover sm:min-h-0 sm:h-10"
         >
           <RotateCcw size={15} />
-          {translateOrFallback(t, "reports.actions.reset", "Reset")}
+          {translateOrFallback(t, "reports.actions.reset", translate("Reset"))}
         </button>
       </div>
     </form>

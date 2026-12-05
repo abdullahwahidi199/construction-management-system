@@ -1,3 +1,5 @@
+import { translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 import { useEffect, useMemo, useState } from "react";
 import { Edit2, Plus, Printer, RefreshCw, Trash2 } from "lucide-react";
 import { useAuth } from "../../auth/AuthContext";
@@ -35,6 +37,7 @@ function deductedAmount(advance) {
 }
 
 export default function WorkerAdvancesManager() {
+  useLanguage();
   const {
     fetchWorkers,
     fetchAdvances,
@@ -97,10 +100,10 @@ export default function WorkerAdvancesManager() {
   const handleSubmit = async (payload) => {
     if (selectedAdvance?.id) {
       await updateAdvance(selectedAdvance.id, payload);
-      toast.success("Advance updated.");
+      toast.success(translate("Advance updated."));
     } else {
       await createAdvance(payload);
-      toast.success("Advance created.");
+      toast.success(translate("Advance created."));
     }
     setModalOpen(false);
     setSelectedAdvance(null);
@@ -115,7 +118,7 @@ export default function WorkerAdvancesManager() {
     if (!deleteTarget) return;
     try {
       await deleteAdvance(deleteTarget.id);
-      toast.success("Advance deleted.");
+      toast.success(translate("Advance deleted."));
       setDeleteTarget(null);
       await load();
     } catch {
@@ -130,8 +133,8 @@ export default function WorkerAdvancesManager() {
     const recoveredAmount = deductedAmount(advance);
 
     return {
-      title: "Daily Worker Advance Receipt",
-      subtitle: "Advance payment record",
+      title: translate("Daily Worker Advance Receipt"),
+      subtitle: translate("Advance payment record"),
       receiptNumber: `ADV-${String(advance.id || "").padStart(6, "0")}`,
       receiptDate: displayDate(advance.date),
       status: advance.status || "open",
@@ -139,32 +142,32 @@ export default function WorkerAdvancesManager() {
       amount: advance.amount,
       currency,
       details: [
-        { label: "Worker", value: advance.worker_name },
-        { label: "Worker ID", value: advance.worker_code },
-        { label: "Advance Date", value: displayDate(advance.date) },
-        { label: "Status", value: advance.status || "open" },
-        { label: "Outstanding Balance", value: money(advance.remaining_balance, currency) },
-        { label: "Deducted Through Payroll", value: money(recoveredAmount, currency) },
-        { label: "Recorded At", value: formatDateTime(advance.created_at) || "-" },
-        { label: "Updated At", value: formatDateTime(advance.updated_at) || "-" },
-        { label: "Advance ID", value: advance.id ? `#${advance.id}` : "-" },
+        { label: translate("Worker"), value: advance.worker_name },
+        { label: translate("Worker ID"), value: advance.worker_code },
+        { label: translate("Advance Date"), value: displayDate(advance.date) },
+        { label: translate("Status"), value: advance.status || "open" },
+        { label: translate("Outstanding Balance"), value: money(advance.remaining_balance, currency) },
+        { label: translate("Deducted Through Payroll"), value: money(recoveredAmount, currency) },
+        { label: translate("Recorded At"), value: formatDateTime(advance.created_at) || "-" },
+        { label: translate("Updated At"), value: formatDateTime(advance.updated_at) || "-" },
+        { label: translate("Advance ID"), value: advance.id ? `#${advance.id}` : "-" },
       ],
       sections: [
         {
-          title: "Advance Details",
+          title: translate("Advance Details"),
           rows: [
-            { label: "Original Advance", value: money(advance.amount, currency) },
-            { label: "Deducted Through Payroll", value: money(recoveredAmount, currency) },
-            { label: "Outstanding Balance", value: money(advance.remaining_balance, currency) },
-            { label: "Currency", value: currency },
-            { label: "Description", value: advance.description || "-" },
+            { label: translate("Original Advance"), value: money(advance.amount, currency) },
+            { label: translate("Deducted Through Payroll"), value: money(recoveredAmount, currency) },
+            { label: translate("Outstanding Balance"), value: money(advance.remaining_balance, currency) },
+            { label: translate("Currency"), value: currency },
+            { label: translate("Description"), value: advance.description || "-" },
           ],
         },
       ],
       notes: advance.description,
       signatures: [
-        "Prepared By",
-        "Approved By",
+        translate("Prepared By"),
+        translate("Approved By"),
         "Paid By",
         "Worker Signature",
       ],
@@ -197,18 +200,16 @@ export default function WorkerAdvancesManager() {
         isOpen={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
         onConfirm={confirmDelete}
-        title="Delete advance"
-        message={`Delete advance for ${deleteTarget?.worker_name || "this worker"}? This action cannot be undone.`}
+        title={translate("Delete advance")}
+        message={translate("Delete advance for {{worker}}? This action cannot be undone.", { "worker": deleteTarget?.worker_name || "this worker" })}
         loading={loading}
-        confirmLabel="Delete"
+        confirmLabel={translate("Delete")}
       />
 
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold">Worker Advances</h2>
-          <p className="text-sm" style={{ color: "var(--muted)" }}>
-            Track advance payments and payroll deductions for daily workers.
-          </p>
+          <h2 className="text-xl font-bold">{translate("Worker Advances")}</h2>
+          <p className="text-sm" style={{ color: "var(--muted)" }}>{translate("Track advance payments and payroll deductions for daily workers.")}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <select
@@ -221,7 +222,7 @@ export default function WorkerAdvancesManager() {
               color: "var(--text)",
             }}
           >
-            <option value="">All workers</option>
+            <option value="">{translate("All workers")}</option>
             {workers.map((worker) => (
               <option key={worker.id} value={worker.id}>
                 {worker.full_name}
@@ -238,16 +239,16 @@ export default function WorkerAdvancesManager() {
               color: "var(--text)",
             }}
           >
-            <option value="">All statuses</option>
-            <option value="open">Open</option>
-            <option value="paid">Paid</option>
+            <option value="">{translate("All statuses")}</option>
+            <option value="open">{translate("Open")}</option>
+            <option value="paid">{translate("Paid")}</option>
           </select>
           <button
             onClick={load}
             className="rounded border p-2"
             style={{ borderColor: "var(--border)" }}
-            title="Refresh"
-            aria-label="Refresh advances"
+            title={translate("Refresh")}
+            aria-label={translate("Refresh advances")}
           >
             <RefreshCw className="h-4 w-4" />
           </button>
@@ -260,9 +261,7 @@ export default function WorkerAdvancesManager() {
               className="inline-flex items-center gap-2 rounded px-4 py-2 text-sm text-white"
               style={{ backgroundColor: "var(--primary)" }}
             >
-              <Plus className="h-4 w-4" />
-              Add Advance
-            </button>
+              <Plus className="h-4 w-4" />{translate("Add Advance")}</button>
           )}
         </div>
       </div>
@@ -280,20 +279,19 @@ export default function WorkerAdvancesManager() {
             <div className="flex items-center justify-between">
               <h3 className="font-semibold">{currency}</h3>
               <span className="text-xs" style={{ color: "var(--muted)" }}>
-                {summary[currency].count} records
-              </span>
+                {summary[currency].count}{" "}{translate("records")}</span>
             </div>
             <div className="mt-3 grid grid-cols-3 gap-3 text-sm">
               <div>
-                <p style={{ color: "var(--muted)" }}>Total advanced</p>
+                <p style={{ color: "var(--muted)" }}>{translate("Total advanced")}</p>
                 <p className="font-semibold">{money(summary[currency].total, currency)}</p>
               </div>
               <div>
-                <p style={{ color: "var(--muted)" }}>Deducted</p>
+                <p style={{ color: "var(--muted)" }}>{translate("Deducted")}</p>
                 <p className="font-semibold">{money(summary[currency].deducted, currency)}</p>
               </div>
               <div>
-                <p style={{ color: "var(--muted)" }}>Outstanding</p>
+                <p style={{ color: "var(--muted)" }}>{translate("Outstanding")}</p>
                 <p className="font-semibold">{money(summary[currency].remaining, currency)}</p>
               </div>
             </div>
@@ -312,22 +310,20 @@ export default function WorkerAdvancesManager() {
             style={{ backgroundColor: "var(--hover)", color: "var(--muted)" }}
           >
             <tr>
-              <th className="px-4 py-3 text-left font-medium">Worker</th>
-              <th className="px-4 py-3 text-left font-medium">Date</th>
-              <th className="px-4 py-3 text-left font-medium">Amount</th>
-              <th className="px-4 py-3 text-left font-medium">Deducted</th>
-              <th className="px-4 py-3 text-left font-medium">Outstanding</th>
-              <th className="px-4 py-3 text-left font-medium">Status</th>
-              <th className="px-4 py-3 text-left font-medium">Description</th>
-              <th className="px-4 py-3 text-left font-medium">Actions</th>
+              <th className="px-4 py-3 text-left font-medium">{translate("Worker")}</th>
+              <th className="px-4 py-3 text-left font-medium">{translate("Date")}</th>
+              <th className="px-4 py-3 text-left font-medium">{translate("Amount")}</th>
+              <th className="px-4 py-3 text-left font-medium">{translate("Deducted")}</th>
+              <th className="px-4 py-3 text-left font-medium">{translate("Outstanding")}</th>
+              <th className="px-4 py-3 text-left font-medium">{translate("Status")}</th>
+              <th className="px-4 py-3 text-left font-medium">{translate("Description")}</th>
+              <th className="px-4 py-3 text-left font-medium">{translate("Actions")}</th>
             </tr>
           </thead>
           <tbody className="divide-y" style={{ borderColor: "var(--border)" }}>
             {loading ? (
               <tr>
-                <td colSpan={8} className="py-6 text-center">
-                  Loading...
-                </td>
+                <td colSpan={8} className="py-6 text-center">{translate("Loading...")}</td>
               </tr>
             ) : advances.length === 0 ? (
               <tr>
@@ -335,9 +331,7 @@ export default function WorkerAdvancesManager() {
                   colSpan={8}
                   className="py-6 text-center"
                   style={{ color: "var(--muted)" }}
-                >
-                  No advances found.
-                </td>
+                >{translate("No advances found.")}</td>
               </tr>
             ) : (
               advances.map((advance) => (
@@ -368,8 +362,8 @@ export default function WorkerAdvancesManager() {
                         onClick={() => setReceiptAdvance(advance)}
                         className="rounded border p-2"
                         style={{ borderColor: "var(--border)" }}
-                        title="Print receipt"
-                        aria-label="Print advance receipt"
+                        title={translate("Print receipt")}
+                        aria-label={translate("Print advance receipt")}
                       >
                         <Printer className="h-4 w-4" />
                       </button>
@@ -381,7 +375,7 @@ export default function WorkerAdvancesManager() {
                           }}
                           className="rounded border p-2"
                           style={{ borderColor: "var(--border)" }}
-                          title="Edit advance"
+                          title={translate("Edit advance")}
                         >
                           <Edit2 className="h-4 w-4" />
                         </button>
@@ -391,7 +385,7 @@ export default function WorkerAdvancesManager() {
                           onClick={() => handleDelete(advance)}
                           className="rounded border p-2 text-red-600"
                           style={{ borderColor: "var(--border)" }}
-                          title="Delete advance"
+                          title={translate("Delete advance")}
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -406,11 +400,9 @@ export default function WorkerAdvancesManager() {
         </div>
         <div className="divide-y divide-[var(--border)] md:hidden">
           {loading ? (
-            <div className="px-4 py-6 text-center text-sm">Loading...</div>
+            <div className="px-4 py-6 text-center text-sm">{translate("Loading...")}</div>
           ) : advances.length === 0 ? (
-            <div className="px-4 py-6 text-center text-sm" style={{ color: "var(--muted)" }}>
-              No advances found.
-            </div>
+            <div className="px-4 py-6 text-center text-sm" style={{ color: "var(--muted)" }}>{translate("No advances found.")}</div>
           ) : (
             advances.map((advance) => (
               <article key={advance.id} className="grid gap-4 p-4">
@@ -430,41 +422,31 @@ export default function WorkerAdvancesManager() {
 
                 <dl className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
                   <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>
-                      Date
-                    </dt>
+                    <dt className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>{translate("Date")}</dt>
                     <dd className="mt-1 text-sm font-medium">
                       {displayDate(advance.date)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>
-                      Amount
-                    </dt>
+                    <dt className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>{translate("Amount")}</dt>
                     <dd className="mt-1 text-sm font-bold">
                       {money(advance.amount, advance.currency)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>
-                      Deducted
-                    </dt>
+                    <dt className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>{translate("Deducted")}</dt>
                     <dd className="mt-1 text-sm font-medium">
                       {money(deductedAmount(advance), advance.currency)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>
-                      Outstanding
-                    </dt>
+                    <dt className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>{translate("Outstanding")}</dt>
                     <dd className="mt-1 text-sm font-medium">
                       {money(advance.remaining_balance, advance.currency)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>
-                      Description
-                    </dt>
+                    <dt className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>{translate("Description")}</dt>
                     <dd className="mt-1 break-words text-sm font-medium">
                       {advance.description || "-"}
                     </dd>
@@ -478,9 +460,7 @@ export default function WorkerAdvancesManager() {
                     style={{ borderColor: "var(--border)" }}
                     type="button"
                   >
-                    <Printer className="h-4 w-4" />
-                    Print
-                  </button>
+                    <Printer className="h-4 w-4" />{translate("Print")}</button>
                   {canUpdate && (
                     <button
                       onClick={() => {
@@ -491,9 +471,7 @@ export default function WorkerAdvancesManager() {
                       style={{ borderColor: "var(--border)" }}
                       type="button"
                     >
-                      <Edit2 className="h-4 w-4" />
-                      Edit
-                    </button>
+                      <Edit2 className="h-4 w-4" />{translate("Edit")}</button>
                   )}
                   {canDelete && (
                     <button
@@ -502,9 +480,7 @@ export default function WorkerAdvancesManager() {
                       style={{ borderColor: "var(--border)" }}
                       type="button"
                     >
-                      <Trash2 className="h-4 w-4" />
-                      Delete
-                    </button>
+                      <Trash2 className="h-4 w-4" />{translate("Delete")}</button>
                   )}
                 </div>
               </article>
@@ -517,6 +493,7 @@ export default function WorkerAdvancesManager() {
 }
 
 function AdvanceModal({ open, onClose, onSubmit, advance, workers, loading }) {
+  useLanguage();
   const [formData, setFormData] = useState(blankAdvance);
   const [error, setError] = useState("");
 
@@ -584,16 +561,14 @@ function AdvanceModal({ open, onClose, onSubmit, advance, workers, loading }) {
           style={{ borderColor: "var(--border)" }}
         >
           <h2 className="text-lg font-semibold">
-            {advance ? "Edit Advance" : "Add Advance"}
+            {advance ? translate("Edit Advance") : translate("Add Advance")}
           </h2>
           <button
             type="button"
             onClick={onClose}
             className="inline-flex min-h-11 items-center justify-center rounded border px-3 py-1 text-sm"
             style={{ borderColor: "var(--border)" }}
-          >
-            Close
-          </button>
+          >{translate("Close")}</button>
         </div>
 
         <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
@@ -604,7 +579,7 @@ function AdvanceModal({ open, onClose, onSubmit, advance, workers, loading }) {
               </p>
             )}
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <Field label="Worker *">
+            <Field label={translate("Worker *")}>
               <select
                 required
                 name="worker"
@@ -613,7 +588,7 @@ function AdvanceModal({ open, onClose, onSubmit, advance, workers, loading }) {
                 className={inputClass}
                 style={inputStyle}
               >
-                <option value="">Select worker</option>
+                <option value="">{translate("Select worker")}</option>
                 {workers.map((worker) => (
                   <option key={worker.id} value={worker.id}>
                     {worker.full_name}
@@ -621,7 +596,7 @@ function AdvanceModal({ open, onClose, onSubmit, advance, workers, loading }) {
                 ))}
               </select>
             </Field>
-            <Field label="Date *">
+            <Field label={translate("Date *")}>
               <CalendarDatePicker
                 required
                 name="date"
@@ -632,7 +607,7 @@ function AdvanceModal({ open, onClose, onSubmit, advance, workers, loading }) {
                 style={inputStyle}
               />
             </Field>
-            <Field label="Amount *">
+            <Field label={translate("Amount *")}>
               <input
                 required
                 type="number"
@@ -645,7 +620,7 @@ function AdvanceModal({ open, onClose, onSubmit, advance, workers, loading }) {
                 style={inputStyle}
               />
             </Field>
-            <Field label="Currency">
+            <Field label={translate("Currency")}>
               <select
                 name="currency"
                 value={formData.currency}
@@ -653,12 +628,12 @@ function AdvanceModal({ open, onClose, onSubmit, advance, workers, loading }) {
                 className={inputClass}
                 style={inputStyle}
               >
-                <option value="AFN">AFN</option>
-                <option value="USD">USD</option>
+                <option value="AFN">{"AFN"}</option>
+                <option value="USD">{"USD"}</option>
               </select>
             </Field>
             <div className="md:col-span-2">
-              <Field label="Description">
+              <Field label={translate("Description")}>
                 <textarea
                   name="description"
                   value={formData.description || ""}
@@ -681,16 +656,14 @@ function AdvanceModal({ open, onClose, onSubmit, advance, workers, loading }) {
               onClick={onClose}
               className="min-h-12 rounded border px-4 py-2 text-sm"
               style={{ borderColor: "var(--border)" }}
-            >
-              Cancel
-            </button>
+            >{translate("Cancel")}</button>
             <button
               type="submit"
               disabled={loading}
               className="min-h-12 rounded px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
               style={{ backgroundColor: "var(--primary)" }}
             >
-              {loading ? "Saving..." : "Save Advance"}
+              {loading ? translate("Saving...") : translate("Save Advance")}
             </button>
           </div>
         </form>
@@ -700,13 +673,14 @@ function AdvanceModal({ open, onClose, onSubmit, advance, workers, loading }) {
 }
 
 function Field({ label, children }) {
+  useLanguage();
   return (
     <label className="block">
       <span
         className="mb-1 block text-xs font-medium"
         style={{ color: "var(--muted)" }}
       >
-        {label}
+        {translate(label)}
       </span>
       {children}
     </label>

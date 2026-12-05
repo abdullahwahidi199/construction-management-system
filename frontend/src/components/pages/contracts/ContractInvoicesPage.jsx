@@ -1,3 +1,4 @@
+import { translate } from "../../../i18n";
 // src/pages/contracts/ContractInvoicesPage.jsx
 import { useState, useMemo } from "react";
 import useFetch from "../../../hooks/useFetch";
@@ -253,7 +254,7 @@ export default function ContractInvoicesPage({ contractID, contractCurrency }) {
         >
           {STATUS_FILTERS.map((s) => (
             <option key={s.value} value={s.value}>
-              {s.label}
+              {translate(s.label)}
             </option>
           ))}
         </select>
@@ -363,7 +364,7 @@ export default function ContractInvoicesPage({ contractID, contractCurrency }) {
                     letterSpacing: "0.05em",
                   }}
                 >
-                  {h}
+                  {translate(h)}
                 </th>
               ))}
             </tr>

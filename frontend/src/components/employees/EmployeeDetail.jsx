@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useEffect, useState } from "react";
 import useFetch from "../../hooks/useFetch";
 import Loading from "../common/Loading";
@@ -33,7 +34,7 @@ export default function EmployeeDetail({ employeeId, onClose }) {
       setEmployee(response.data || {});
     } catch (error) {
       setError(
-        getFriendlyErrorMessage(error, "The requested item could not be found."),
+        getFriendlyErrorMessage(error, translate("The requested item could not be found.")),
       );
     } finally {
       setLoading(false);
@@ -115,7 +116,7 @@ export default function EmployeeDetail({ employeeId, onClose }) {
                 activeTab === tab.key ? "var(--primary)" : "transparent",
             }}
           >
-            {tab.label}
+            {translate(tab.label)}
           </button>
         ))}
       </div>
@@ -155,7 +156,7 @@ export default function EmployeeDetail({ employeeId, onClose }) {
               ].map((item) => (
                 <div key={item.label}>
                   <label className="text-xs" style={{ color: "var(--muted)" }}>
-                    {item.label}
+                    {translate(item.label)}
                   </label>
                   <p className="text-sm" style={{ color: "var(--text)" }}>
                     {item.value || t("EmployeeDetail.emptyValue")}
@@ -182,11 +183,11 @@ export default function EmployeeDetail({ employeeId, onClose }) {
                   value:
                     employee.employment_type_display ||
                     (employee.employment_type === "PROJECT"
-                      ? "Project Employee"
-                      : "Office Employee"),
+                      ? translate("Project Employee")
+                      : translate("Office Employee")),
                 },
                 {
-                  label: "Project",
+                  label: translate("Project"),
                   value:
                     employee.employment_type === "PROJECT"
                       ? employee.project_name || t("EmployeeDetail.emptyValue")
@@ -213,7 +214,7 @@ export default function EmployeeDetail({ employeeId, onClose }) {
               ].map((item) => (
                 <div key={item.label}>
                   <label className="text-xs" style={{ color: "var(--muted)" }}>
-                    {item.label}
+                    {translate(item.label)}
                   </label>
                   <p className="text-sm" style={{ color: "var(--text)" }}>
                     {item.value || t("EmployeeDetail.emptyValue")}
@@ -262,7 +263,7 @@ export default function EmployeeDetail({ employeeId, onClose }) {
                           payroll.payroll_period_end}
                       </p>
                       <p className="text-xs" style={{ color: "var(--muted)" }}>
-                        {t("EmployeeDetail.status")}: {payroll.payment_status}
+                        {t("EmployeeDetail.status")}: {translate(payroll.payment_status)}
                       </p>
                       <p className="text-xs" style={{ color: "var(--muted)" }}>
                         {payroll.employment_type_display ||
@@ -279,9 +280,8 @@ export default function EmployeeDetail({ employeeId, onClose }) {
                       <p className="text-xs" style={{ color: "var(--muted)" }}>
                         {t("EmployeeDetail.netPay")}
                       </p>
-                      <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
-                        Gross: {payroll.currency || ""}
-                        {Number(payroll.gross_pay || 0).toLocaleString()} / Advance:{" "}
+                      <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>{translate("Gross:")}{" "}{payroll.currency || ""}
+                        {Number(payroll.gross_pay || 0).toLocaleString()}{" "}{translate("/ Advance:")}{" "}
                         {payroll.currency || ""}
                         {Number(payroll.advance_deductions || 0).toLocaleString()}
                       </p>
@@ -295,11 +295,9 @@ export default function EmployeeDetail({ employeeId, onClose }) {
             <h3
               className="text-sm font-semibold mb-4"
               style={{ color: "var(--text)" }}
-            >
-              Salary Advances
-            </h3>
+            >{translate("Salary Advances")}</h3>
             {!Array.isArray(advanceHistory) || advanceHistory.length === 0 ? (
-              <p style={{ color: "var(--muted)" }}>No advances recorded.</p>
+              <p style={{ color: "var(--muted)" }}>{translate("No advances recorded.")}</p>
             ) : (
               <div className="space-y-3">
                 {advanceHistory.map((advance) => (
@@ -309,33 +307,23 @@ export default function EmployeeDetail({ employeeId, onClose }) {
                     style={{ backgroundColor: "var(--hover)" }}
                   >
                     <div>
-                      <p className="text-xs" style={{ color: "var(--muted)" }}>
-                        Date
-                      </p>
+                      <p className="text-xs" style={{ color: "var(--muted)" }}>{translate("Date")}</p>
                       <p className="text-sm font-medium" style={{ color: "var(--text)" }}>
                         {formatPayrollDate(advance.date) || advance.date}
                       </p>
                     </div>
                     <div>
-                      <p className="text-xs" style={{ color: "var(--muted)" }}>
-                        Advance Paid
-                      </p>
-                      <p className="text-sm font-medium" style={{ color: "var(--text)" }}>
-                        AFN {Number(advance.amount || 0).toLocaleString()}
+                      <p className="text-xs" style={{ color: "var(--muted)" }}>{translate("Advance Paid")}</p>
+                      <p className="text-sm font-medium" style={{ color: "var(--text)" }}>{"" + "AFN" + " "}{Number(advance.amount || 0).toLocaleString()}
                       </p>
                     </div>
                     <div>
-                      <p className="text-xs" style={{ color: "var(--muted)" }}>
-                        Remaining
-                      </p>
-                      <p className="text-sm font-medium" style={{ color: "var(--text)" }}>
-                        AFN {Number(advance.remaining_balance || 0).toLocaleString()}
+                      <p className="text-xs" style={{ color: "var(--muted)" }}>{translate("Remaining")}</p>
+                      <p className="text-sm font-medium" style={{ color: "var(--text)" }}>{"" + "AFN" + " "}{Number(advance.remaining_balance || 0).toLocaleString()}
                       </p>
                     </div>
                     <div>
-                      <p className="text-xs" style={{ color: "var(--muted)" }}>
-                        Status
-                      </p>
+                      <p className="text-xs" style={{ color: "var(--muted)" }}>{translate("Status")}</p>
                       <p className="text-sm font-medium" style={{ color: "var(--text)" }}>
                         {advance.advance_status_label || advance.status}
                       </p>

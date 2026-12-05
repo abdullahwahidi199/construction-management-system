@@ -1,3 +1,5 @@
+import { translate } from "../../../i18n";
+import { useLanguage } from "../../../hooks/useLanguage";
 // src/pages/contracts/ContractDocumentsPage.jsx
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -12,6 +14,7 @@ import DocumentUploadModal from "../../contracts/DocumentUploadModal";
 import toast from "react-hot-toast";
 
 export default function ContractDocumentsPage() {
+  useLanguage();
   const navigate = useNavigate();
   const { postData, loading: posting } = usePost();
 
@@ -32,7 +35,7 @@ export default function ContractDocumentsPage() {
       });
       setShowUpload(false);
       refetch();
-      toast.success("Document uploaded.");
+      toast.success(translate("Document uploaded."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     }
@@ -45,7 +48,7 @@ export default function ContractDocumentsPage() {
       await instance.delete(`contract-documents/${deletingDoc.id}/`);
       setDeletingDoc(null);
       refetch();
-      toast.success("Document deleted.");
+      toast.success(translate("Document deleted."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     } finally {
@@ -59,28 +62,19 @@ export default function ContractDocumentsPage() {
         onClick={() => navigate(-1)}
         className="flex items-center gap-2 text-[var(--muted)] hover:text-[var(--text)] transition-colors text-sm"
       >
-        <ArrowLeft size={16} /> Back
-      </button>
+        <ArrowLeft size={16} />{" "}{translate("Back")}</button>
 
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[var(--text)]">
-            All Documents
-          </h1>
-          <p className="text-sm text-[var(--muted)] mt-1">
-            Overview of all contract documents
-          </p>
+          <h1 className="text-2xl font-bold text-[var(--text)]">{translate("All Documents")}</h1>
+          <p className="text-sm text-[var(--muted)] mt-1">{translate("Overview of all contract documents")}</p>
         </div>
         <Button variant="primary" onClick={() => setShowUpload(true)}>
-          <Upload size={16} className="mr-1" />
-          Upload Document
-        </Button>
+          <Upload size={16} className="mr-1" />{translate("Upload Document")}</Button>
       </div>
 
       {error && (
-        <div className="bg-[var(--danger)]/10 border border-[var(--danger)]/20 rounded-xl p-4 text-sm text-[var(--danger)]">
-          Failed to load documents.
-        </div>
+        <div className="bg-[var(--danger)]/10 border border-[var(--danger)]/20 rounded-xl p-4 text-sm text-[var(--danger)]">{translate("Failed to load documents.")}</div>
       )}
 
       <DocumentTable
@@ -101,8 +95,8 @@ export default function ContractDocumentsPage() {
         onClose={() => setDeletingDoc(null)}
         onConfirm={handleDelete}
         loading={deleteLoading}
-        title="Delete Document"
-        message={`Are you sure you want to delete "${deletingDoc?.title}"?`}
+        title={translate("Delete Document")}
+        message={translate("Are you sure you want to delete \"{{title}}\"?", { "title": deletingDoc?.title })}
       />
     </div>
   );

@@ -51,6 +51,27 @@ export const APARTMENT_SALES_PERMISSIONS = [
   "apartment_payments.create",
 ];
 
+export const APARTMENT_SERVICE_PERMISSIONS = [
+  "services.view",
+  "service_settings.manage",
+  "service_charges.generate",
+  "service_charges.adjust",
+  "service_payments.record",
+  "service_payments.view",
+];
+
+export const SERVICE_EXPENSE_PERMISSIONS = [
+  "service_expenses.view",
+  "service_expenses.create",
+  "service_expenses.update",
+  "service_expenses.cancel",
+  "service_expense_payments.record",
+  "service_expense_payments.reverse",
+  "service_expense_categories.manage",
+  "service_expense_reports.view",
+  "service_expense_reports.export"
+];
+
 export const APARTMENT_WORKSPACE_PERMISSIONS = [
   ...APARTMENT_MANAGEMENT_PERMISSIONS,
   ...APARTMENT_SALES_PERMISSIONS,
@@ -63,6 +84,8 @@ export const OPERATIONAL_PERMISSIONS = [
   "projects.update",
   "projects.delete",
   ...APARTMENT_WORKSPACE_PERMISSIONS,
+  ...APARTMENT_SERVICE_PERMISSIONS,
+  ...SERVICE_EXPENSE_PERMISSIONS,
   "apartment_sales_reports.view",
   "apartment_payment_reports.view",
   "apartment_outstanding_reports.view",
@@ -169,6 +192,14 @@ const OPERATIONAL_ROUTE_RULES = [
   {
     path: "/manager/apartment-sales",
     permissions: ["apartment_sales.view"],
+  },
+  {
+    path: "/manager/service-expenses",
+    permissions: SERVICE_EXPENSE_PERMISSIONS,
+  },
+  {
+    path: "/manager/services",
+    permissions: APARTMENT_SERVICE_PERMISSIONS,
   },
   {
     path: "/manager/contracts",

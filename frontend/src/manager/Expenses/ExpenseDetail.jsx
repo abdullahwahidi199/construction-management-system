@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import {
   X,
   Calendar,
@@ -74,7 +75,7 @@ export default function ExpenseDetail({ expense, isOpen, onClose, onEdit }) {
               <button
                 onClick={onClose}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--hover)] hover:text-[var(--text)] transition-colors sm:h-10 sm:w-10"
-                aria-label="Close"
+                aria-label={translate("Close")}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -87,7 +88,7 @@ export default function ExpenseDetail({ expense, isOpen, onClose, onEdit }) {
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500/10 px-3 py-1.5 text-sm font-medium text-blue-600">
                 {isOfficeExpense && <Building2 className="h-4 w-4" />}
-                {isOfficeExpense ? "Office" : "Project"} ·{" "}
+                {isOfficeExpense ? "Office" : translate("Project")} ·{" "}
                 {expense.expense_type || t("ExpenseDetail.general")}
               </span>
               <span
@@ -96,7 +97,7 @@ export default function ExpenseDetail({ expense, isOpen, onClose, onEdit }) {
                   approvalStyles.approved
                 }`}
               >
-                {expense.approval_status || "approved"}
+                {translate(expense.approval_status || "approved")}
               </span>
             </div>
 
@@ -216,7 +217,7 @@ export default function ExpenseDetail({ expense, isOpen, onClose, onEdit }) {
                   <div className="flex items-center gap-3 text-sm">
                     <FileText className="h-4 w-4 text-[var(--muted)]" />
                     <div>
-                      <p className="text-[var(--muted)]">Contract</p>
+                      <p className="text-[var(--muted)]">{translate("Contract")}</p>
                       <p className="text-[var(--text)] font-medium">
                         {expense.contract_label}
                       </p>
@@ -259,9 +260,7 @@ export default function ExpenseDetail({ expense, isOpen, onClose, onEdit }) {
             )}
 
             <div className="rounded-xl border border-[var(--border)] p-4">
-              <p className="mb-3 text-sm font-medium text-[var(--muted)]">
-                Approval History
-              </p>
+              <p className="mb-3 text-sm font-medium text-[var(--muted)]">{translate("Approval History")}</p>
               <div className="space-y-3">
                 {(expense.approval_history || []).map((entry, index) => (
                   <div key={`${entry.status}-${index}`} className="border-l-2 border-[var(--border)] pl-3">
@@ -291,9 +290,7 @@ export default function ExpenseDetail({ expense, isOpen, onClose, onEdit }) {
               type="button"
               onClick={onClose}
               className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[var(--border)] px-4 text-sm font-medium text-[var(--text)]"
-            >
-              Close
-            </button>
+            >{translate("Close")}</button>
             <button
               type="button"
               onClick={() => onEdit?.(expense)}

@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AlertCircle, Building2, CreditCard, Eye, FilterX, Loader2, Plus, ReceiptText, WalletCards, X } from "lucide-react";
@@ -223,10 +224,10 @@ export default function ApartmentSalesPage({ outstandingOnly = false }) {
             </div>
           </div>
           <div className="mt-4 grid grid-cols-4 gap-2 border-t border-[var(--border)] pt-3 text-center text-xs">
-            <div><p className="font-bold text-red-600">{summary.statuses.UNPAID}</p><p className="mt-0.5 text-[var(--muted)]">{saleText("UNPAID", "Unpaid")}</p></div>
-            <div><p className="font-bold text-amber-600">{summary.statuses.PARTIALLY_PAID}</p><p className="mt-0.5 text-[var(--muted)]">{saleText("PARTIALLY_PAID", "Partially Paid")}</p></div>
-            <div><p className="font-bold text-emerald-600">{summary.statuses.PAID}</p><p className="mt-0.5 text-[var(--muted)]">{saleText("PAID", "Paid")}</p></div>
-            <div><p className="font-bold text-[var(--danger)]">{summary.statuses.CANCELLED}</p><p className="mt-0.5 text-[var(--muted)]">{saleText("CANCELLED", "Cancelled")}</p></div>
+            <div><p className="font-bold text-red-600">{summary.statuses.UNPAID}</p><p className="mt-0.5 text-[var(--muted)]">{saleText("UNPAID", translate("Unpaid"))}</p></div>
+            <div><p className="font-bold text-amber-600">{summary.statuses.PARTIALLY_PAID}</p><p className="mt-0.5 text-[var(--muted)]">{saleText("PARTIALLY_PAID", translate("Partially Paid"))}</p></div>
+            <div><p className="font-bold text-emerald-600">{summary.statuses.PAID}</p><p className="mt-0.5 text-[var(--muted)]">{saleText("PAID", translate("Paid"))}</p></div>
+            <div><p className="font-bold text-[var(--danger)]">{summary.statuses.CANCELLED}</p><p className="mt-0.5 text-[var(--muted)]">{saleText("CANCELLED", translate("Cancelled"))}</p></div>
           </div>
         </div>
         <CurrencySummary currency="AFN" values={summary.currencies.AFN} text={text} />
@@ -242,16 +243,16 @@ export default function ApartmentSalesPage({ outstandingOnly = false }) {
             ["apartment", text("apartment", "Apartment"), options.apartments],
           ].map(([field, label, values]) => (
             <label key={field} className="text-sm text-[var(--text)]">
-              {label}
+              {translate(label)}
               <select
-                aria-label={label}
+                aria-label={translate(label)}
                 className={`${fieldClass} mt-1`}
                 value={filters[field]}
                 onChange={(event) => updateFilter(field, event.target.value)}
               >
                 <option value="">{text("all", "All")}</option>
                 {values.map((option) => (
-                  <option key={option.value} value={option.value}>{option.label}</option>
+                  <option key={option.value} value={option.value}>{translate(option.label)}</option>
                 ))}
               </select>
             </label>
@@ -265,10 +266,10 @@ export default function ApartmentSalesPage({ outstandingOnly = false }) {
               onChange={(event) => updateFilter("paymentStatus", event.target.value)}
             >
               <option value="">{text("all", "All")}</option>
-              <option value="UNPAID">{saleText("UNPAID", "Unpaid")}</option>
-              <option value="PARTIALLY_PAID">{saleText("PARTIALLY_PAID", "Partially Paid")}</option>
-              {!outstandingOnly && <option value="PAID">{saleText("PAID", "Paid")}</option>}
-              {!outstandingOnly && <option value="CANCELLED">{saleText("CANCELLED", "Cancelled")}</option>}
+              <option value="UNPAID">{saleText("UNPAID", translate("Unpaid"))}</option>
+              <option value="PARTIALLY_PAID">{saleText("PARTIALLY_PAID", translate("Partially Paid"))}</option>
+              {!outstandingOnly && <option value="PAID">{saleText("PAID", translate("Paid"))}</option>}
+              {!outstandingOnly && <option value="CANCELLED">{saleText("CANCELLED", translate("Cancelled"))}</option>}
             </select>
           </label>
           <CalendarDatePicker
@@ -352,7 +353,7 @@ export default function ApartmentSalesPage({ outstandingOnly = false }) {
                     <th className="p-3 text-start">{text("customer", "Customer")}</th>
                     <th className="p-3 text-end">{text("salePrice", "Sale Price")}</th>
                     {!outstandingOnly && <th className="p-3 text-start">{text("currency", "Currency")}</th>}
-                    <th className="p-3 text-end">{text("paid", outstandingOnly ? "Paid" : "Total Paid")}</th>
+                    <th className="p-3 text-end">{text("paid", outstandingOnly ? translate("Paid") : translate("Total Paid"))}</th>
                     <th className="p-3 text-end">{text("remaining", "Remaining")}</th>
                     {outstandingOnly && <th className="p-3 text-start">{text("currency", "Currency")}</th>}
                     {!outstandingOnly && <th className="p-3 text-start">{text("paymentStatus", "Payment Status")}</th>}

@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useEffect, useState } from "react";
 import { Building2, X, Plus, Loader2, AlertCircle, Info } from "lucide-react";
 import Input from "../ui/Input";
@@ -163,7 +164,7 @@ export default function ProjectCreateModal({
               onClick={handleClose}
               disabled={loading}
               className="w-9 h-9 rounded-lg flex items-center justify-center text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--hover)] transition-colors disabled:opacity-50"
-              aria-label="Close"
+              aria-label={translate("Close")}
             >
               <X className="w-5 h-5" strokeWidth={2} />
             </button>
@@ -245,7 +246,7 @@ export default function ProjectCreateModal({
                 >
                   {PROPERTY_TYPE_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
-                      {opt.label}
+                      {translate(opt.label)}
                     </option>
                   ))}
                 </select>
@@ -264,7 +265,7 @@ export default function ProjectCreateModal({
                 >
                   {STATUS_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
-                      {opt.label}
+                      {translate(opt.label)}
                     </option>
                   ))}
                 </select>
@@ -367,8 +368,7 @@ export default function ProjectCreateModal({
         {/* Footer */}
         <div className="mobile-modal-footer px-7 py-4 border-t border-[var(--border)] bg-[var(--card)] flex items-center justify-between gap-3">
           <p className="min-w-0 break-words text-xs text-[var(--muted)] max-sm:text-center">
-            <span className="text-[var(--danger)]">*</span> Required fields
-          </p>
+            <span className="text-[var(--danger)]">*</span>{" "}{translate("Required fields")}</p>
           <div className="flex shrink-0 items-center gap-2.5 max-sm:w-full max-sm:flex-col-reverse">
             <button
               type="button"
@@ -386,7 +386,7 @@ export default function ProjectCreateModal({
                   type="submit"
                   variant="primary"
                   disabled
-                  title="You do not have permission for this action"
+                  title={translate("You do not have permission for this action")}
                 >
                   {t("ProjectCreateModal.buttons.create")}
                 </Button>

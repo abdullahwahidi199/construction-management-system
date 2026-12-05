@@ -1,3 +1,4 @@
+import { translate } from "../../../i18n";
 // src/pages/contracts/ContractsPage.jsx
 import { useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
@@ -89,7 +90,7 @@ export default function ContractsPage() {
 
       setShowForm(false);
       refetch();
-      toast.success("Contract created.");
+      toast.success(translate("Contract created."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     }
@@ -105,7 +106,7 @@ export default function ContractsPage() {
       setEditingContract(null);
       setShowForm(false);
       refetch();
-      toast.success("Contract updated.");
+      toast.success(translate("Contract updated."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     }
@@ -118,7 +119,7 @@ export default function ContractsPage() {
       await instance.delete(`contracts/${deletingContract.id}/`);
       setDeletingContract(null);
       refetch();
-      toast.success("Contract deleted.");
+      toast.success(translate("Contract deleted."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     } finally {
@@ -145,7 +146,7 @@ export default function ContractsPage() {
       link.click();
       link.remove();
       window.URL.revokeObjectURL(url);
-      toast.success("Contracts exported.");
+      toast.success(translate("Contracts exported."));
     } catch (error) {
       // Central axios handling shows the user-facing error.
     }
@@ -224,7 +225,7 @@ export default function ContractsPage() {
           >
             {STATUS_FILTER_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
-                {opt.label}
+                {translate(opt.label)}
               </option>
             ))}
           </select>
@@ -330,8 +331,8 @@ export default function ContractsPage() {
         onClose={() => setDeletingContract(null)}
         onConfirm={handleDelete}
         loading={deleteLoading}
-        title="Delete Contract"
-        message={`Are you sure you want to delete contract "${deletingContract?.contract_number}"? This action cannot be undone.`}
+        title={translate("Delete Contract")}
+        message={translate("Are you sure you want to delete contract \"{{number}}\"? This action cannot be undone.", { "number": deletingContract?.contract_number })}
       />
     </div>
   );

@@ -1,3 +1,4 @@
+import { translate } from "../i18n";
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
@@ -24,13 +25,14 @@ import {
   ShieldCheck,
   User,
   Users,
+  WalletCards,
   X,
 } from "lucide-react";
 import { useLanguage } from "../hooks/useLanguage";
 import NotificationBell from "../components/notifications/NotificationBell";
 import { useRealtimeNotifications } from "../components/notifications/RealtimeNotificationCenter";
 import { useAuth } from "../auth/AuthContext";
-import { APARTMENT_MANAGEMENT_PERMISSIONS } from "../auth/roles";
+import { APARTMENT_MANAGEMENT_PERMISSIONS, SERVICE_EXPENSE_PERMISSIONS } from "../auth/roles";
 import { useCompany } from "../context/CompanyContext";
 import { hasAnyPermission } from "../../utils/permissions";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
@@ -52,11 +54,12 @@ const initialsFor = (name = "Manager") =>
     .join("") || "M";
 
 function IconButton({ children, label, className = "", ...props }) {
+  useLanguage();
   return (
     <button
       type="button"
-      aria-label={label}
-      title={label}
+      aria-label={translate(label)}
+      title={translate(label)}
       className={`inline-flex h-10 w-10 items-center justify-center rounded-lg text-(--muted) transition duration-200 hover:bg-(--hover) hover:text-(--text) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--primary)/35 ${className}`}
       {...props}
     >
@@ -66,12 +69,13 @@ function IconButton({ children, label, className = "", ...props }) {
 }
 
 function PendingBadge({ value }) {
+  useLanguage();
   if (!value || Number(value) <= 0) return null;
   const label = Number(value) > 99 ? "99+" : value;
 
   return (
     <span className="ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-amber-500 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white shadow-sm">
-      {label}
+      {translate(label)}
     </span>
   );
 }
@@ -109,6 +113,7 @@ function DesktopNavItem({ item, active, onClick }) {
 }
 
 function MoreNavMenu({ groups, pathname, open, onToggle, onClose, t }) {
+  useLanguage();
   const hasItems = groups.length > 0;
   const active = groups.some((group) =>
     group.type === "group"
@@ -155,7 +160,7 @@ function MoreNavMenu({ groups, pathname, open, onToggle, onClose, t }) {
         <>
           <button
             type="button"
-            aria-label="Close more menu"
+            aria-label={translate("Close more menu")}
             className="fixed inset-0 z-[80] cursor-default bg-black/5"
             onClick={onClose}
           />
@@ -237,6 +242,7 @@ function SearchPanel({
   t,
   inputRef,
 }) {
+  useLanguage();
   const visibleItems = query.trim() ? results : recentPages;
 
   return (
@@ -286,7 +292,7 @@ function SearchPanel({
         <>
           <button
             type="button"
-            aria-label="Close search"
+            aria-label={translate("Close search")}
             className="fixed inset-0 z-40 cursor-default"
             onClick={() => setOpen(false)}
           />
@@ -351,6 +357,7 @@ function SearchPanel({
 }
 
 function ProfileDropdown({ open, onToggle, onClose, user, logout, t }) {
+  useLanguage();
   const username = user?.username || "Manager";
   const role = user?.role || "manager";
   const isAdmin = role === "admin";
@@ -386,7 +393,7 @@ function ProfileDropdown({ open, onToggle, onClose, user, logout, t }) {
         <>
           <button
             type="button"
-            aria-label="Close profile menu"
+            aria-label={translate("Close profile menu")}
             className="fixed inset-0 z-40 cursor-default"
             onClick={onClose}
           />
@@ -411,7 +418,7 @@ function ProfileDropdown({ open, onToggle, onClose, user, logout, t }) {
               >
                 <ShieldCheck className="h-4 w-4" />
                 <span>
-                  {labelOr(t, "managerNavbar.adminHome", "Admin home")}
+                  {labelOr(t, "managerNavbar.adminHome", translate("Admin home"))}
                 </span>
               </NavLink>
             )}
@@ -571,6 +578,25 @@ export default function ManagerNavbar() {
         icon: CreditCard,
         permissions: ["apartment_sales.view"],
       },
+      serviceExpenses: {
+        name: t("managerNavbar.serviceExpenses"),
+        path: "/manager/service-expenses",
+        icon: Receipt,
+        permissions: SERVICE_EXPENSE_PERMISSIONS,
+      },
+      services: {
+        name: labelOr(t, "managerNavbar.services", "Services"),
+        path: "/manager/services",
+        icon: WalletCards,
+        permissions: [
+          "services.view",
+          "service_settings.manage",
+          "service_charges.generate",
+          "service_charges.adjust",
+          "service_payments.record",
+          "service_payments.view",
+        ],
+      },
       contracts: {
         name: t("managerNavbar.contracts"),
         path: "/manager/contracts",
@@ -715,6 +741,8 @@ export default function ManagerNavbar() {
         icon: CircleDollarSign,
         items: visible([
           "apartmentSales",
+          "services",
+          "serviceExpenses",
           "outstandingApartmentPayments",
           "expenseApprovals",
           "payrolls",
@@ -945,7 +973,7 @@ export default function ManagerNavbar() {
         <div className="2xl:hidden">
           <button
             type="button"
-            aria-label="Close search"
+            aria-label={translate("Close search")}
             className="fixed inset-0 z-[60] cursor-default bg-black/10 backdrop-blur-[1px]"
             onClick={() => setSearchOpen(false)}
           />

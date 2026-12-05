@@ -1,3 +1,4 @@
+import { translate } from "../../../i18n";
 // src/pages/contracts/ContractDetailsPage.jsx
 import { useState, useCallback, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
@@ -196,7 +197,7 @@ export default function ContractDetailsPage() {
       setShowPaymentForm(false);
       refetch();
       refetchTimeline();
-      toast.success("Payment added.");
+      toast.success(translate("Payment added."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     }
@@ -209,7 +210,7 @@ export default function ContractDetailsPage() {
       setShowPaymentForm(false);
       refetch();
       refetchTimeline();
-      toast.success("Payment updated.");
+      toast.success(translate("Payment updated."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     }
@@ -222,7 +223,7 @@ export default function ContractDetailsPage() {
       setDeletePayment(null);
       refetch();
       refetchTimeline();
-      toast.success("Payment deleted.");
+      toast.success(translate("Payment deleted."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     } finally {
@@ -236,7 +237,7 @@ export default function ContractDetailsPage() {
       await instance.post(`contracts/${id}/variations/`, payload);
       setShowVariationForm(false);
       refetch();
-      toast.success("Variation added.");
+      toast.success(translate("Variation added."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     }
@@ -251,7 +252,7 @@ export default function ContractDetailsPage() {
       setEditingVariation(null);
       setShowVariationForm(false);
       refetch();
-      toast.success("Variation updated.");
+      toast.success(translate("Variation updated."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     }
@@ -263,7 +264,7 @@ export default function ContractDetailsPage() {
       await instance.delete(`contract-variations/${deleteVariation.id}/`);
       setDeleteVariation(null);
       refetch();
-      toast.success("Variation deleted.");
+      toast.success(translate("Variation deleted."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     } finally {
@@ -274,7 +275,7 @@ export default function ContractDetailsPage() {
   const handleApproveVariation = async (variation) => {
     try {
       await instance.post(`contract-variations/${variation.id}/approve/`);
-      toast.success("Variation approved.");
+      toast.success(translate("Variation approved."));
       refetch();
     } catch (err) {
       // Central axios handling shows the user-facing error.
@@ -296,7 +297,7 @@ export default function ContractDetailsPage() {
       link.click();
       link.remove();
       window.URL.revokeObjectURL(url);
-      toast.success("Contract PDF downloaded.");
+      toast.success(translate("Contract PDF downloaded."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     }
@@ -310,7 +311,7 @@ export default function ContractDetailsPage() {
       });
       setShowDocUpload(false);
       refetch();
-      toast.success("Document uploaded.");
+      toast.success(translate("Document uploaded."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     }
@@ -322,7 +323,7 @@ export default function ContractDetailsPage() {
       await instance.delete(`contract-documents/${deleteDoc.id}/`);
       setDeleteDoc(null);
       refetch();
-      toast.success("Document deleted.");
+      toast.success(translate("Document deleted."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     } finally {
@@ -460,7 +461,7 @@ export default function ContractDetailsPage() {
               }`}
             >
               <Icon size={16} />
-              {tab.label}
+              {translate(tab.label)}
             </button>
           );
         })}
@@ -780,6 +781,7 @@ function SnapshotMetric({
   detail,
   tone = "primary",
 }) {
+  useLanguage();
   const tones = {
     primary: "bg-[var(--primary)]/10 text-[var(--primary)]",
     success: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
@@ -797,7 +799,7 @@ function SnapshotMetric({
           <Icon className="h-5 w-5" />
         </div>
         <div className="min-w-0">
-          <p className="text-sm font-medium text-[var(--muted)]">{label}</p>
+          <p className="text-sm font-medium text-[var(--muted)]">{translate(label)}</p>
           <p className="mt-1 break-words text-xl font-bold text-[var(--text)]">
             {value}
           </p>
@@ -813,6 +815,7 @@ function SnapshotMetric({
 }
 
 function ContractFinancialSnapshot({ summary, currency, fmt }) {
+  useLanguage();
   const paymentValue =
     currency === "USD"
       ? (summary.payments_made_usd ?? summary.total_paid)
@@ -835,7 +838,7 @@ function ContractFinancialSnapshot({ summary, currency, fmt }) {
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
       <SnapshotMetric
         icon={ArrowUpRight}
-        label="Paid to Subcontractor"
+        label={translate("Paid to Subcontractor")}
         value={formatCurrency(paymentValue, currency, fmt)}
         detail="Contract payment records"
         tone="danger"
@@ -843,7 +846,7 @@ function ContractFinancialSnapshot({ summary, currency, fmt }) {
 
       <SnapshotMetric
         icon={Receipt}
-        label="Total Contract Expenses"
+        label={translate("Total Contract Expenses")}
         value={formatDualCurrency(
           summary.total_contract_expenses_usd,
           summary.total_contract_expenses_afn,
@@ -855,7 +858,7 @@ function ContractFinancialSnapshot({ summary, currency, fmt }) {
 
       <SnapshotMetric
         icon={DollarSign}
-        label="Total Cash Outflow"
+        label={translate("Total Cash Outflow")}
         value={formatDualCurrency(cashOutflowUsd, cashOutflowAfn, fmt)}
         detail="Payments plus linked approved expenses"
         tone="primary"
@@ -863,7 +866,7 @@ function ContractFinancialSnapshot({ summary, currency, fmt }) {
 
       <SnapshotMetric
         icon={Wallet}
-        label="Remaining Money"
+        label={translate("Remaining Money")}
         value={formatCurrency(remainingMoney, currency, fmt)}
         detail="Total invoiced minus total cash outflow"
         tone={remainingMoney >= 0 ? "success" : "danger"}
@@ -881,6 +884,7 @@ function ContractFinancialTimeline({
   displayDate,
   fmt,
 }) {
+  useLanguage();
   const hasFilters = Boolean(
     filters.type || filters.search || filters.date_from || filters.date_to,
   );
@@ -890,18 +894,14 @@ function ContractFinancialTimeline({
       <div className="border-b border-[var(--border)] p-4 sm:p-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h3 className="text-lg font-semibold text-[var(--text)]">
-              Financial Timeline
-            </h3>
+            <h3 className="text-lg font-semibold text-[var(--text)]">{translate("Financial Timeline")}</h3>
           </div>
           {hasFilters && (
             <button
               type="button"
               onClick={onClearFilters}
               className="inline-flex min-h-10 items-center justify-center rounded-lg border border-[var(--border)] px-3 text-sm font-medium text-[var(--text)] hover:bg-[var(--hover)]"
-            >
-              Clear
-            </button>
+            >{translate("Clear")}</button>
           )}
         </div>
 
@@ -913,7 +913,7 @@ function ContractFinancialTimeline({
               value={filters.search}
               onChange={(event) => onFilterChange("search", event.target.value)}
               className="min-h-11 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 ps-10 text-sm text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
-              placeholder="Search timeline"
+              placeholder={translate("Search timeline")}
             />
           </div>
           <div className="relative">
@@ -923,9 +923,9 @@ function ContractFinancialTimeline({
               onChange={(event) => onFilterChange("type", event.target.value)}
               className="min-h-11 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 ps-10 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
             >
-              <option value="">All types</option>
-              <option value="payment">Payments</option>
-              <option value="expense">Expenses</option>
+              <option value="">{translate("All types")}</option>
+              <option value="payment">{translate("Payments")}</option>
+              <option value="expense">{translate("Expenses")}</option>
             </select>
           </div>
           <div className="grid grid-cols-2 gap-2">
@@ -936,7 +936,7 @@ function ContractFinancialTimeline({
                 onFilterChange("date_from", event.target.value)
               }
               className="min-h-11 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
-              title="From date"
+              title={translate("From date")}
             />
             <input
               type="date"
@@ -945,7 +945,7 @@ function ContractFinancialTimeline({
                 onFilterChange("date_to", event.target.value)
               }
               className="min-h-11 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
-              title="To date"
+              title={translate("To date")}
             />
           </div>
         </div>
@@ -954,17 +954,13 @@ function ContractFinancialTimeline({
       <div className="divide-y divide-[var(--border)]">
         {loading && (
           <div className="flex items-center justify-center gap-2 p-8 text-sm text-[var(--muted)]">
-            <Loader2 className="h-4 w-4 animate-spin" />
-            Loading timeline...
-          </div>
+            <Loader2 className="h-4 w-4 animate-spin" />{translate("Loading timeline...")}</div>
         )}
 
         {!loading && rows.length === 0 && (
           <div className="flex flex-col items-center justify-center p-10 text-center">
             <Receipt className="mb-3 h-8 w-8 text-[var(--muted)]" />
-            <p className="text-sm font-medium text-[var(--text)]">
-              No financial activity found.
-            </p>
+            <p className="text-sm font-medium text-[var(--text)]">{translate("No financial activity found.")}</p>
           </div>
         )}
 
@@ -997,7 +993,7 @@ function ContractFinancialTimeline({
                       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${tone}`}
                     >
                       <Icon className="h-3.5 w-3.5" />
-                      {isPayment ? "Payment to Subcontractor" : "Expense"}
+                      {isPayment ? translate("Payment to Subcontractor") : translate("Expense")}
                     </span>
                     <span className="text-xs text-[var(--muted)]">
                       {item.reference}
@@ -1027,9 +1023,10 @@ function ContractFinancialTimeline({
 }
 
 function Row({ label, value, highlight = false }) {
+  useLanguage();
   return (
     <div className="flex items-start justify-between gap-4">
-      <span className="text-[var(--muted)] flex-shrink-0">{label}</span>
+      <span className="text-[var(--muted)] flex-shrink-0">{translate(label)}</span>
       <span
         className={`text-right ${
           highlight

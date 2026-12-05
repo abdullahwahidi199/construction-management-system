@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import React, { useEffect, useMemo, useState } from "react";
 import { CalendarCheck, HandCoins, HardHat, Wallet } from "lucide-react";
 import WorkersList from "../dailyWorkers/WorkerList";
@@ -112,7 +113,7 @@ function DailyWorkersLayout() {
                   }}
                 >
                   <Icon className="h-4 w-4" />
-                  {tab.label}
+                  {translate(tab.label)}
                 </button>
               );
             })}

@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useLanguage } from "../../hooks/useLanguage";
 import Card from "../ui/Card";
 
@@ -24,9 +25,10 @@ const getBudgetTotals = (value) => {
 };
 
 function FinancialRow({ label, value, prefix = "", color, bold = false }) {
+  useLanguage();
   return (
     <div className="flex items-center justify-between py-2.5 border-b border-[var(--border)] last:border-0">
-      <span className="text-sm text-[var(--muted)]">{label}</span>
+      <span className="text-sm text-[var(--muted)]">{translate(label)}</span>
 
       <span
         className={`text-sm ${bold ? "font-bold" : "font-medium"}`}
@@ -80,28 +82,28 @@ export default function FinancialOverview({ data }) {
         />
 
         <FinancialRow
-          label="Project Expenses USD"
+          label={translate("Project Expenses USD")}
           value={data.expenses?.project_usd}
           prefix="$"
           color="var(--muted)"
         />
 
         <FinancialRow
-          label="Project Expenses AFN"
+          label={translate("Project Expenses AFN")}
           value={data.expenses?.project_afn}
           prefix="AFN "
           color="var(--muted)"
         />
 
         <FinancialRow
-          label="Office Expenses USD"
+          label={translate("Office Expenses USD")}
           value={data.expenses?.office_usd}
           prefix="$"
           color="var(--muted)"
         />
 
         <FinancialRow
-          label="Office Expenses AFN"
+          label={translate("Office Expenses AFN")}
           value={data.expenses?.office_afn}
           prefix="AFN "
           color="var(--muted)"
@@ -126,70 +128,70 @@ export default function FinancialOverview({ data }) {
         />
 
         <FinancialRow
-          label="Payroll Cash Outflow USD"
+          label={translate("Payroll Cash Outflow USD")}
           value={data.payroll?.cash_outflow_usd}
           prefix="$"
           color="var(--primary)"
         />
 
         <FinancialRow
-          label="Payroll Cash Outflow AFN"
+          label={translate("Payroll Cash Outflow AFN")}
           value={data.payroll?.cash_outflow_afn}
           prefix="AFN "
           color="var(--primary)"
         />
 
         <FinancialRow
-          label="Employee Payroll USD"
+          label={translate("Employee Payroll USD")}
           value={data.payroll?.employee_net_usd}
           prefix="$"
           color="var(--muted)"
         />
 
         <FinancialRow
-          label="Employee Payroll AFN"
+          label={translate("Employee Payroll AFN")}
           value={data.payroll?.employee_net_afn}
           prefix="AFN "
           color="var(--muted)"
         />
 
         <FinancialRow
-          label="Daily Worker Payroll USD"
+          label={translate("Daily Worker Payroll USD")}
           value={data.payroll?.daily_worker_net_usd}
           prefix="$"
           color="var(--muted)"
         />
 
         <FinancialRow
-          label="Daily Worker Payroll AFN"
+          label={translate("Daily Worker Payroll AFN")}
           value={data.payroll?.daily_worker_net_afn}
           prefix="AFN "
           color="var(--muted)"
         />
 
         <FinancialRow
-          label="Employee Advances Paid USD"
+          label={translate("Employee Advances Paid USD")}
           value={data.payroll?.salary_advances_usd}
           prefix="$"
           color="var(--danger)"
         />
 
         <FinancialRow
-          label="Employee Advances Paid AFN"
+          label={translate("Employee Advances Paid AFN")}
           value={data.payroll?.salary_advances_afn}
           prefix="AFN "
           color="var(--danger)"
         />
 
         <FinancialRow
-          label="Employee Advance Deductions USD"
+          label={translate("Employee Advance Deductions USD")}
           value={data.payroll?.employee_advance_deductions_usd}
           prefix="$"
           color="var(--muted)"
         />
 
         <FinancialRow
-          label="Employee Advance Deductions AFN"
+          label={translate("Employee Advance Deductions AFN")}
           value={data.payroll?.employee_advance_deductions_afn}
           prefix="AFN "
           color="var(--muted)"

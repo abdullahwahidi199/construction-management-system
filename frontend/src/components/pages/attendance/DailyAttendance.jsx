@@ -1,3 +1,4 @@
+import { translate } from "../../../i18n";
 import React, { useState, useEffect } from "react";
 import useAttendance from "../../../hooks/useAttendance";
 import { useLanguage } from "../../../hooks/useLanguage";
@@ -6,6 +7,7 @@ import CalendarDatePicker from "../../common/CalendarDatePicker";
 import { todayIso } from "../../../utils/calendar";
 
 function CalendarDayBadge({ info }) {
+  useLanguage();
   if (!info || info.is_working_day) return null;
   const isHoliday = info.is_holiday;
   return (
@@ -16,7 +18,7 @@ function CalendarDayBadge({ info }) {
           : "inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700 dark:bg-amber-950/40 dark:text-amber-200"
       }
     >
-      {isHoliday ? "Official Holiday" : "Weekly Off Day"}
+      {isHoliday ? translate("Official Holiday") : translate("Weekly Off Day")}
     </span>
   );
 }

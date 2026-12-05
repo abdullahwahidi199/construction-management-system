@@ -1,3 +1,4 @@
+import { translate } from "../i18n";
 export const CALENDAR_TYPES = {
   SHAMSI: "shamsi",
   GREGORIAN: "gregorian",
@@ -24,6 +25,7 @@ export const CALENDAR_MODULES = [
   "daily_worker_payroll",
   "contract_payments",
   "contract_variations",
+  "services",
 ];
 
 export const WORK_CALENDAR_WEEKDAYS = [
@@ -505,7 +507,7 @@ export function getDateInfo(
     is_weekly_off: weeklyOff,
     is_holiday: Boolean(holiday),
     day_type: dayType,
-    label: holiday?.name || (weeklyOff ? "Weekly Off Day" : "Working Day"),
+    label: holiday?.name || (weeklyOff ? translate("Weekly Off Day") : translate("Working Day")),
     holiday,
   };
 }
@@ -588,7 +590,8 @@ export function formatMonthKey(
     return `${names[parsed.month - 1]} ${parsed.year}`;
   }
 
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat(locale === "en" ? "en-US" : locale, {
+    calendar: "gregory",
     month: "long",
     year: "numeric",
     timeZone: "UTC",

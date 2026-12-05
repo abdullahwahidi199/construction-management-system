@@ -1,17 +1,13 @@
-import { useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import { t, getLanguage } from "../i18n";
 
+const subscribe = (listener) => {
+  window.addEventListener("languageChange", listener);
+  return () => window.removeEventListener("languageChange", listener);
+};
+
 export const useLanguage = () => {
-  const [, forceRender] = useState(0);
-
-  useEffect(() => {
-    const handler = () => forceRender((x) => x + 1);
-    window.addEventListener("languageChange", handler);
-    return () => window.removeEventListener("languageChange", handler);
-  }, []);
-
-  return {
-    t,
-    lang: getLanguage(),
-  };
+  const lang = useSyncExternalStore(subscribe, getLanguage, getLanguage);
+  const localizedT = useCallback((key, params) => t(key, params, lang), [lang]);
+  return { t: localizedT, lang };
 };

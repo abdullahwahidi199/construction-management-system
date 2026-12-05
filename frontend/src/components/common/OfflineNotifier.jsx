@@ -1,12 +1,15 @@
+import { translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 import { useEffect } from "react";
 import toast from "react-hot-toast";
 
 const OFFLINE_TOAST_ID = "app-offline";
 
 export default function OfflineNotifier() {
+  useLanguage();
   useEffect(() => {
     const showOffline = () => {
-      toast.error("You are currently offline.", {
+      toast.error(translate("You are currently offline."), {
         id: OFFLINE_TOAST_ID,
         duration: Infinity,
       });
@@ -14,7 +17,7 @@ export default function OfflineNotifier() {
 
     const showOnline = () => {
       toast.dismiss(OFFLINE_TOAST_ID);
-      toast.success("Connection restored.");
+      toast.success(translate("Connection restored."));
     };
 
     if (!navigator.onLine) showOffline();

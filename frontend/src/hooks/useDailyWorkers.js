@@ -1,3 +1,4 @@
+import { translate } from "../i18n";
 import { useState, useCallback } from "react";
 import instance from "../api/axiosInstance";
 import { getFriendlyErrorMessage } from "../utils/apiErrors";
@@ -25,7 +26,7 @@ export function useDailyWorkers() {
       const res = await instance.get("/projects/");
       return res.data.results || res.data;
     } catch (err) {
-      setError(getFriendlyErrorMessage(err, "Unable to load projects."));
+      setError(getFriendlyErrorMessage(err, translate("Unable to load projects.")));
       throw err;
     }
   }, []);

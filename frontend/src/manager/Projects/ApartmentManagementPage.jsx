@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useEffect, useState } from "react";
 import { Building2, ChevronDown, Loader2 } from "lucide-react";
 
@@ -13,7 +14,7 @@ import ApartmentManagement from "./ApartmentManagement";
 
 const listData = (response) => response?.data?.results || response?.data || [];
 const fieldClass =
-  "min-h-12 w-full appearance-none rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 pe-10 py-2 text-sm font-medium text-[var(--text)] outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20";
+  "min-h-11 w-full appearance-none rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 pe-10 py-2 text-sm font-medium text-[var(--text)] outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20";
 
 export default function ApartmentManagementPage() {
   const { permissions = [] } = useAuth();
@@ -24,7 +25,7 @@ export default function ApartmentManagementPage() {
   };
   const translatedTitle = t("ApartmentManagement.title");
   const title = translatedTitle === "ApartmentManagement.title"
-    ? "Apartment Management"
+    ? translate("Apartment Management")
     : translatedTitle;
   const [projects, setProjects] = useState([]);
   const [projectId, setProjectId] = useState("");
@@ -87,20 +88,20 @@ export default function ApartmentManagementPage() {
   }, [canAccessApartmentManagement, loadErrorText, projectId]);
 
   return (
-    <section dir={isRTL ? "rtl" : "ltr"} className="space-y-5">
-      <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-sm sm:p-6">
-        <div className="flex items-start gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--primary)]/15 bg-[var(--primary)]/10 text-[var(--primary)]">
-            <Building2 className="h-6 w-6" />
+    <section dir={isRTL ? "rtl" : "ltr"} className="workspace-compact workspace-compact--apartments space-y-3">
+      <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 shadow-sm sm:p-4">
+        <div className="flex items-start gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--primary)]/15 bg-[var(--primary)]/10 text-[var(--primary)]">
+            <Building2 className="h-5 w-5" />
           </div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--primary)]">
               {text("workspace", "Property workspace")}
             </p>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
+            <h1 className="mt-1 text-xl font-bold tracking-tight text-[var(--text)]">
               {title}
             </h1>
-            <p className="mt-1 max-w-2xl text-sm leading-6 text-[var(--muted)]">
+            <p className="mt-1 max-w-2xl text-xs leading-5 text-[var(--muted)]">
               {text("subtitle", "Select a project, then create buildings, floors, apartments, and sales.")}
             </p>
           </div>
@@ -115,10 +116,10 @@ export default function ApartmentManagementPage() {
           </div>
         )}
       >
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm sm:p-5">
-          <label className="block max-w-xl text-sm font-semibold text-[var(--text)]">
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 shadow-sm">
+          <label className="block max-w-lg text-xs font-semibold text-[var(--text)]">
             {text("selectProject", "Select Project")}
-            <span className="relative mt-2 block">
+            <span className="relative mt-1.5 block">
               <select
                 className={fieldClass}
                 value={projectId}

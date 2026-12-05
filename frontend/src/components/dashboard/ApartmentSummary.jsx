@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { Building2 } from "lucide-react";
 
 import { useLanguage } from "../../hooks/useLanguage";
@@ -26,7 +27,7 @@ export default function ApartmentSummary({ data }) {
               [text("sold", "Sold"), data.inventory?.sold],
             ].map(([label, value]) => (
               <div key={label} className="rounded-lg bg-[var(--hover)] p-3">
-                <p className="text-xs text-[var(--muted)]">{label}</p>
+                <p className="text-xs text-[var(--muted)]">{translate(label)}</p>
                 <p className="mt-1 text-xl font-bold text-[var(--text)]">{value || 0}</p>
               </div>
             ))}
@@ -57,7 +58,7 @@ export default function ApartmentSummary({ data }) {
                         [text("cancelledWorth", "Cancelled worth"), totals.cancelled],
                       ].map(([label, value]) => (
                         <div key={label} className="flex items-center justify-between gap-3">
-                          <dt className="text-[var(--muted)]">{label}</dt>
+                          <dt className="text-[var(--muted)]">{translate(label)}</dt>
                           <dd className="font-semibold tabular-nums text-[var(--text)]">{number(value)} {currency}</dd>
                         </div>
                       ))}

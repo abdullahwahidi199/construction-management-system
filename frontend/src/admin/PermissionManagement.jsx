@@ -1,3 +1,4 @@
+import { translate } from "../i18n";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import toast from "react-hot-toast";
@@ -75,7 +76,7 @@ export default function PermissionManagement() {
         rolePermissionRes.data.results || rolePermissionRes.data || [],
       );
     } catch (e) {
-      setError(getFriendlyErrorMessage(e, "Unable to load permissions. Please try again."));
+      setError(getFriendlyErrorMessage(e, translate("Unable to load permissions. Please try again.")));
     } finally {
       setLoading(false);
     }
@@ -169,7 +170,7 @@ export default function PermissionManagement() {
           ]);
         }
       } catch (e) {
-        setError(getFriendlyErrorMessage(e, "Unable to save changes. Please try again."));
+        setError(getFriendlyErrorMessage(e, translate("Unable to save changes. Please try again.")));
       } finally {
         setSavingKey(null);
       }
@@ -221,7 +222,7 @@ export default function PermissionManagement() {
       } catch (e) {
         const message = getFriendlyErrorMessage(
           e,
-          "Unable to save changes. Please try again.",
+          translate("Unable to save changes. Please try again."),
         );
         await load();
         setError(message);
@@ -262,7 +263,7 @@ export default function PermissionManagement() {
       await instance.post("auth/roles/", payload);
       setRoleForm({ label: "", value: "" });
       await load();
-      toast.success("Role created.");
+      toast.success(translate("Role created."));
     } catch (e) {
       setError(getFriendlyErrorMessage(e, "Unable to create role. Please try again."));
     } finally {
@@ -285,7 +286,7 @@ export default function PermissionManagement() {
       await instance.delete(`auth/roles/${role.id}/`);
       setRoleDeleteTarget(null);
       await load();
-      toast.success("Role deleted.");
+      toast.success(translate("Role deleted."));
     } catch (e) {
       setError(
         getFriendlyErrorMessage(
@@ -365,9 +366,7 @@ export default function PermissionManagement() {
               "hover:bg-black/5 active:bg-black/10",
               "focus:outline-none focus:ring-2 focus:ring-black/15",
             )}
-          >
-            Collapse all
-          </button>
+          >{translate("Collapse all")}</button>
           <button
             type="button"
             onClick={() => setAllModulesCollapsed(false)}
@@ -376,9 +375,7 @@ export default function PermissionManagement() {
               "hover:bg-black/5 active:bg-black/10",
               "focus:outline-none focus:ring-2 focus:ring-black/15",
             )}
-          >
-            Expand all
-          </button>
+          >{translate("Expand all")}</button>
           <button
             type="button"
             onClick={load}
@@ -404,13 +401,13 @@ export default function PermissionManagement() {
                 >
                   <span className="min-w-0">
                     <span className="block max-w-48 truncate font-medium">
-                      {role.label}
+                      {translate(role.label)}
                     </span>
                     <span className="block max-w-48 truncate text-xs text-(--muted)">
                       {role.value}
                     </span>
                   </span>
-                  {role.is_system ? <Badge>System</Badge> : <Badge tone="info">Custom</Badge>}
+                  {role.is_system ? <Badge>{translate("System")}</Badge> : <Badge tone="info">{translate("Custom")}</Badge>}
                   {!role.is_system && canDeleteRoles ? (
                     <button
                       type="button"
@@ -429,11 +426,9 @@ export default function PermissionManagement() {
           {canManageRoles ? (
             <form className="grid gap-3 sm:grid-cols-2" onSubmit={createRole}>
               <label className="block">
-                <span className="mb-1 block text-xs font-medium text-(--muted)">
-                  Role name
-                </span>
+                <span className="mb-1 block text-xs font-medium text-(--muted)">{translate("Role name")}</span>
                 <input
-                  value={roleForm.label}
+                  value={translate(roleForm.label)}
                   onChange={(e) =>
                     setRoleForm((prev) => ({ ...prev, label: e.target.value }))
                   }
@@ -441,14 +436,12 @@ export default function PermissionManagement() {
                     "w-full rounded-lg border border-(--border) bg-transparent px-3 py-2 text-sm",
                     "outline-none focus:ring-2 focus:ring-black/15",
                   )}
-                  placeholder="Site Supervisor"
+                  placeholder={translate("Site Supervisor")}
                   required
                 />
               </label>
               <label className="block">
-                <span className="mb-1 block text-xs font-medium text-(--muted)">
-                  Role key
-                </span>
+                <span className="mb-1 block text-xs font-medium text-(--muted)">{translate("Role key")}</span>
                 <input
                   value={roleForm.value}
                   onChange={(e) =>
@@ -469,7 +462,7 @@ export default function PermissionManagement() {
                   "disabled:opacity-60",
                 )}
               >
-                {savingRole ? t("common.saving") : "Add role"}
+                {savingRole ? t("common.saving") : translate("Add role")}
               </button>
             </form>
           ) : null}
@@ -631,10 +624,8 @@ export default function PermissionManagement() {
                         "shadow-[1px_0_0_0_var(--border)]",
                       )}
                     >
-                      <div className="font-medium">All {module} permissions</div>
-                      <div className="text-xs text-(--muted)">
-                        Grant or revoke this whole module at once.
-                      </div>
+                      <div className="font-medium">{translate("All")}{" "}{module}{" "}{translate("permissions")}</div>
+                      <div className="text-xs text-(--muted)">{translate("Grant or revoke this whole module at once.")}</div>
                     </td>
 
                     {roles.map((role) => {
@@ -676,7 +667,7 @@ export default function PermissionManagement() {
                             )}
                             aria-pressed={allAssigned}
                             disabled={isSaving || !canManagePermissions}
-                            title={`${role.label} - all ${module} permissions`}
+                            title={translate("{{role}} - all {{module}} permissions", { "role": role.label, "module": module })}
                           >
                             <input
                               type="checkbox"
@@ -721,9 +712,9 @@ export default function PermissionManagement() {
                         <th
                           key={role.value}
                           className="whitespace-nowrap px-4 py-3 text-center text-xs font-semibold text-(--muted)"
-                          title={role.label}
+                          title={translate(role.label)}
                         >
-                          {role.label}
+                          {translate(role.label)}
                         </th>
                       ))}
                     </tr>
@@ -826,10 +817,10 @@ export default function PermissionManagement() {
         isOpen={Boolean(roleDeleteTarget)}
         onClose={() => setRoleDeleteTarget(null)}
         onConfirm={confirmDeleteRole}
-        title="Delete role"
-        message={`Delete role "${roleDeleteTarget?.label || ""}"? This action cannot be undone.`}
+        title={translate("Delete role")}
+        message={translate("Delete role \"{{role}}\"? This action cannot be undone.", { "role": roleDeleteTarget?.label || "" })}
         loading={Boolean(deletingRoleId)}
-        confirmLabel="Delete"
+        confirmLabel={translate("Delete")}
       />
     </div>
   );

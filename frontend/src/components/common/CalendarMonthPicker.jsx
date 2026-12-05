@@ -1,3 +1,5 @@
+import { translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 import { useMemo } from "react";
 import { useCalendar } from "../../hooks/useCalendar";
 import {
@@ -35,6 +37,7 @@ export default function CalendarMonthPicker({
   style,
   ...props
 }) {
+  useLanguage();
   const { calendar: moduleCalendar } = useCalendar(module);
   const calendar = calendarOverride || moduleCalendar;
   const selected = parseMonthKey(value) || parseMonthKey(currentMonthKey(calendar));
@@ -57,12 +60,12 @@ export default function CalendarMonthPicker({
 
   return (
     <div className="w-full">
-      {label && <div className="mb-1.5 text-sm font-medium text-[var(--text)]">{label}</div>}
+      {label && <div className="mb-1.5 text-sm font-medium text-[var(--text)]">{translate(label)}</div>}
 
       {calendar === CALENDAR_TYPES.SHAMSI ? (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1.3fr]">
           <select
-            aria-label={`${label || "Payroll month"} year`}
+            aria-label={translate("{{label}} year", { "label": label || translate("Payroll month") })}
             value={selected?.year || ""}
             onChange={(event) => commit(event.target.value, selected?.month)}
             className={fieldClass}
@@ -77,7 +80,7 @@ export default function CalendarMonthPicker({
             ))}
           </select>
           <select
-            aria-label={`${label || "Payroll month"} month`}
+            aria-label={translate("{{label}} month", { "label": label || translate("Payroll month") })}
             name={name}
             value={selected?.month || ""}
             onChange={(event) => commit(selected?.year, event.target.value)}
@@ -88,7 +91,7 @@ export default function CalendarMonthPicker({
           >
             {AFGHAN_MONTH_NAMES.en.map((monthName, index) => (
               <option key={monthName} value={index + 1}>
-                {monthName}
+                {translate(monthName)}
               </option>
             ))}
           </select>

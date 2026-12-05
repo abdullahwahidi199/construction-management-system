@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import {
   BarChart3,
   BriefcaseBusiness,
@@ -79,7 +80,7 @@ export default function ReportSidebar({ activeKey, onSelect, reports = REPORT_LI
 
         <nav
           className="hidden min-w-0 flex-wrap gap-1 rounded-md bg-bg p-1 lg:flex"
-          aria-label="Report navigation"
+          aria-label={translate("Report navigation")}
         >
           {reports.map((report) => {
             const active = activeKey === report.key;

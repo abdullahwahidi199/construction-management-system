@@ -8,10 +8,13 @@ from .views import (
 )
 
 
+from .expense_views import ServiceExpenseCategoryViewSet, ServiceExpenseViewSet
+
 router = DefaultRouter()
+router.register("expense-categories", ServiceExpenseCategoryViewSet, basename="service-expense-category")
+router.register("expenses", ServiceExpenseViewSet, basename="service-expense")
 router.register("settings", ApartmentServiceSettingViewSet, basename="service-setting")
 router.register("charges", ServiceChargeViewSet, basename="service-charge")
 router.register("payments", ServicePaymentViewSet, basename="service-payment")
 
 urlpatterns = [path("", include(router.urls))]
-

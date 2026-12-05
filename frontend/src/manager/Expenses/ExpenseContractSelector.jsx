@@ -1,3 +1,5 @@
+import { translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 import { useEffect, useMemo, useState } from "react";
 import instance from "../../api/axiosInstance";
 import SearchableSelect from "../../components/ui/SearchableSelect";
@@ -24,6 +26,7 @@ export default function ExpenseContractSelector({
   error,
   selectedFallback,
 }) {
+  useLanguage();
   const [search, setSearch] = useState("");
   const [remoteContracts, setRemoteContracts] = useState([]);
 
@@ -86,7 +89,7 @@ export default function ExpenseContractSelector({
 
   return (
     <SearchableSelect
-      label="Contract"
+      label={translate("Contract")}
       value={value}
       onChange={(nextValue) => {
         const selectedContract = availableContracts.find(
@@ -95,7 +98,7 @@ export default function ExpenseContractSelector({
         onChange?.(nextValue, selectedContract?.project || "");
       }}
       options={options}
-      placeholder="Search active contracts"
+      placeholder={translate("Search active contracts")}
       inputValue={search}
       onInputChange={(nextValue, actionMeta) => {
         if (actionMeta.action === "input-change") {

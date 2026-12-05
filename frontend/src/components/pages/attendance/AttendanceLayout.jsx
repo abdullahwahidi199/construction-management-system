@@ -1,3 +1,4 @@
+import { translate } from "../../../i18n";
 import React, { useState } from "react";
 import AttendanceList from "./AttendanceList";
 import BulkAttendance from "./BulkAttendance";
@@ -58,7 +59,7 @@ function AttendanceLayout() {
                 }}
               >
                 <span className="mr-2 shrink-0">{tab.icon}</span>
-                <span className="min-w-0 truncate">{tab.label}</span>
+                <span className="min-w-0 truncate">{translate(tab.label)}</span>
               </button>
             ))}
           </div>

@@ -1,3 +1,5 @@
+import { translate } from "../i18n";
+import { useLanguage } from "../hooks/useLanguage";
 import { useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import {
@@ -283,9 +285,9 @@ function workCalendarDotClasses(info) {
 }
 
 function workCalendarLabel(info) {
-  if (info?.is_holiday) return "Official Holiday";
-  if (info?.is_weekly_off) return "Weekly Off Day";
-  return "Working Day";
+  if (info?.is_holiday) return translate("Official Holiday");
+  if (info?.is_weekly_off) return translate("Weekly Off Day");
+  return translate("Working Day");
 }
 
 function normalizePreferences(value = {}) {
@@ -405,10 +407,11 @@ function Field({
   disabled,
   placeholder,
 }) {
+  useLanguage();
   return (
     <label className="block min-w-0">
       <span className="mb-1.5 block text-[13px] font-semibold text-[var(--text)]">
-        {label}
+        {translate(label)}
       </span>
       <input
         type={type}
@@ -424,10 +427,11 @@ function Field({
 }
 
 function TextArea({ label, name, value, onChange, disabled, rows = 4 }) {
+  useLanguage();
   return (
     <label className="block min-w-0">
       <span className="mb-1.5 block text-[13px] font-semibold text-[var(--text)]">
-        {label}
+        {translate(label)}
       </span>
       <textarea
         name={name}
@@ -442,10 +446,11 @@ function TextArea({ label, name, value, onChange, disabled, rows = 4 }) {
 }
 
 function SelectField({ label, value, onChange, disabled, options }) {
+  useLanguage();
   return (
     <label className="block min-w-0">
       <span className="mb-1.5 block text-[13px] font-semibold text-[var(--text)]">
-        {label}
+        {translate(label)}
       </span>
       <div className="relative">
         <select
@@ -456,7 +461,7 @@ function SelectField({ label, value, onChange, disabled, options }) {
         >
           {options.map((option) => (
             <option key={option.value} value={option.value}>
-              {option.label}
+              {translate(option.label)}
             </option>
           ))}
         </select>
@@ -506,6 +511,7 @@ function ToggleRow({ title, description, checked, onChange, disabled }) {
 }
 
 function SegmentedControl({ value, onChange, options, disabled }) {
+  useLanguage();
   return (
     <div className="grid gap-3 sm:grid-cols-3">
       {options.map((option) => {
@@ -546,11 +552,11 @@ function SegmentedControl({ value, onChange, options, disabled }) {
                   selected ? "text-[var(--primary)]" : "text-[var(--text)]",
                 )}
               >
-                {option.label}
+                {translate(option.label)}
               </span>
               {option.description && (
                 <span className="mt-0.5 block text-xs leading-snug text-[var(--muted)]">
-                  {option.description}
+                  {translate(option.description)}
                 </span>
               )}
             </span>
@@ -570,10 +576,11 @@ function ImageUpload({
   disabled,
   compact = false,
 }) {
+  useLanguage();
   return (
     <div className="min-w-0">
       <p className="mb-1.5 text-[13px] font-semibold text-[var(--text)]">
-        {label}
+        {translate(label)}
       </p>
       <div className="flex flex-col gap-4 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)] p-4 transition-colors hover:border-[var(--primary)]/40 sm:flex-row sm:items-center">
         <div
@@ -595,9 +602,7 @@ function ImageUpload({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap gap-2">
             <label className="inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--primary)]/25 bg-[var(--primary)]/10 px-4 text-[13px] font-semibold text-[var(--primary)] transition hover:bg-[var(--primary)]/15">
-              <Upload className="h-4 w-4" />
-              Upload
-              <input
+              <Upload className="h-4 w-4" />{translate("Upload")}<input
                 type="file"
                 accept="image/png,image/jpeg,image/webp,image/x-icon"
                 disabled={disabled}
@@ -612,9 +617,7 @@ function ImageUpload({
                 onClick={onClear}
                 className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[var(--border)] px-4 text-[13px] font-semibold text-[var(--muted)] transition hover:bg-[var(--hover)] hover:text-[var(--text)] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <Trash2 className="h-4 w-4" />
-                Clear
-              </button>
+                <Trash2 className="h-4 w-4" />{translate("Clear")}</button>
             )}
           </div>
           <p className="mt-2 text-xs text-[var(--muted)]">
@@ -654,6 +657,7 @@ function StatusBadge({ tone, children }) {
 /* ------------------------------------------------------------------ */
 
 export default function SettingsPage() {
+  useLanguage();
   const { permissions = [] } = useAuth();
   const { theme, setTheme } = useTheme();
   const { setCompany } = useCompany();
@@ -944,7 +948,7 @@ export default function SettingsPage() {
         clearFavicon: false,
       });
       await loadAuditLogs();
-      toast.success("Company information saved.");
+      toast.success(translate("Company information saved."));
     } catch (err) {
       toast.error(
         getFriendlyErrorMessage(err, "Unable to save company information."),
@@ -1034,12 +1038,12 @@ export default function SettingsPage() {
     ).holidays[0];
 
     if (!normalizedHoliday) {
-      toast.error("Holiday name and start date are required.");
+      toast.error(translate("Holiday name and start date are required."));
       return;
     }
 
     if (normalizedHoliday.end_date < normalizedHoliday.start_date) {
-      toast.error("Holiday end date cannot be before start date.");
+      toast.error(translate("Holiday end date cannot be before start date."));
       return;
     }
 
@@ -1054,7 +1058,7 @@ export default function SettingsPage() {
         holiday.end_date === normalizedHoliday.end_date,
     );
     if (duplicate) {
-      toast.error("Duplicate holiday configuration.");
+      toast.error(translate("Duplicate holiday configuration."));
       return;
     }
 
@@ -1065,7 +1069,7 @@ export default function SettingsPage() {
         holidayRangesOverlap(holiday, normalizedHoliday),
     );
     if (overlapping) {
-      toast.error("Official holiday ranges cannot overlap.");
+      toast.error(translate("Official holiday ranges cannot overlap."));
       return;
     }
 
@@ -1077,7 +1081,7 @@ export default function SettingsPage() {
       ),
     });
     setHolidayDraft(createHolidayDraft());
-    toast.success("Holiday saved.");
+    toast.success(translate("Holiday saved."));
   };
 
   const removeHoliday = (holidayId) => {
@@ -1102,7 +1106,7 @@ export default function SettingsPage() {
       setCalendarSettings(normalized);
       localStorage.setItem("cms.calendar.settings", JSON.stringify(normalized));
       await loadAuditLogs();
-      toast.success("Calendar settings saved.");
+      toast.success(translate("Calendar settings saved."));
     } catch (err) {
       toast.error(
         getFriendlyErrorMessage(err, "Unable to save calendar settings."),
@@ -1137,7 +1141,7 @@ export default function SettingsPage() {
       );
       setPreferences(normalizePreferences(response.data));
       await loadAuditLogs();
-      toast.success("Settings saved.");
+      toast.success(translate("Settings saved."));
     } catch (err) {
       toast.error(getFriendlyErrorMessage(err, "Unable to save settings."));
     } finally {
@@ -1153,7 +1157,7 @@ export default function SettingsPage() {
         expenseApproval,
       );
       setExpenseApproval({ enabled: Boolean(response.data?.enabled) });
-      toast.success("Expense approval settings saved.");
+      toast.success(translate("Expense approval settings saved."));
     } catch (err) {
       toast.error(
         getFriendlyErrorMessage(err, "Unable to save expense approval."),
@@ -1173,7 +1177,7 @@ export default function SettingsPage() {
       setPreferences(normalizePreferences(preferencesRes.data));
       setExpenseApproval({ enabled: Boolean(approvalRes.data?.enabled) });
       await loadAuditLogs();
-      toast.success("Security settings saved.");
+      toast.success(translate("Security settings saved."));
     } catch (err) {
       toast.error(
         getFriendlyErrorMessage(err, "Unable to save security settings."),
@@ -1219,15 +1223,13 @@ export default function SettingsPage() {
 
   if (!canView) {
     return (
-      <InlineAlert type="warning" title="Permission required">
-        You do not have permission to view settings.
-      </InlineAlert>
+      <InlineAlert type="warning" title={translate("Permission required")}>{translate("You do not have permission to view settings.")}</InlineAlert>
     );
   }
 
   if (loadError) {
     return (
-      <InlineAlert type="error" title="Settings unavailable">
+      <InlineAlert type="error" title={translate("Settings unavailable")}>
         {loadError}
       </InlineAlert>
     );
@@ -1293,9 +1295,7 @@ export default function SettingsPage() {
           {/* Sidebar */}
           <aside className="flex flex-col border-b border-[var(--border)] bg-[var(--bg)]/60 lg:border-b-0 lg:border-r">
             <div className="hidden border-b border-[var(--border)] px-5 py-4 lg:block">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--muted)]">
-                Configuration
-              </p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--muted)]">{translate("Configuration")}</p>
             </div>
             <nav className="flex snap-x gap-2 overflow-x-auto p-2.5 mobile-scrollbar sm:p-3 lg:grid lg:flex-1 lg:snap-none lg:content-start lg:gap-1.5 lg:overflow-visible">
               {SECTIONS.map((item) => {
@@ -1332,10 +1332,10 @@ export default function SettingsPage() {
                             : "text-[var(--text)]",
                         )}
                       >
-                        {item.label}
+                        {translate(item.label)}
                       </span>
                       <span className="mt-0.5 hidden truncate text-[11px] text-[var(--muted)] lg:block">
-                        {item.description}
+                        {translate(item.description)}
                       </span>
                     </span>
                     <ChevronRight
@@ -1356,13 +1356,8 @@ export default function SettingsPage() {
                   <ShieldCheck className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-[var(--text)]">
-                    Protected changes
-                  </p>
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-[var(--muted)]">
-                    Every update is recorded in the audit log for full
-                    accountability.
-                  </p>
+                  <p className="text-xs font-semibold text-[var(--text)]">{translate("Protected changes")}</p>
+                  <p className="mt-0.5 text-[11px] leading-relaxed text-[var(--muted)]">{translate("Every update is recorded in the audit log for full accountability.")}</p>
                 </div>
               </div>
             </div>
@@ -1377,18 +1372,18 @@ export default function SettingsPage() {
                   <SectionTitle
                     icon={section.icon}
                     eyebrow="Branding"
-                    title="Company Information"
-                    description="Logos, legal identity and contact details used across the system and on printed documents."
+                    title={translate("Company Information")}
+                    description={translate("Logos, legal identity and contact details used across the system and on printed documents.")}
                   />
                   <div className="space-y-5">
                     <SectionCard
                       icon={ImageIcon}
-                      title="Brand assets"
-                      description="Shown in the sidebar, login screen and browser tab."
+                      title={translate("Brand assets")}
+                      description={translate("Shown in the sidebar, login screen and browser tab.")}
                     >
                       <div className="grid gap-4 md:grid-cols-2">
                         <ImageUpload
-                          label="Company Logo"
+                          label={translate("Company Logo")}
                           value={companyAssets.logoUrl}
                           preview={companyAssets.logoPreview}
                           onFile={(file) => updateCompanyAsset("logo", file)}
@@ -1396,7 +1391,7 @@ export default function SettingsPage() {
                           disabled={!canManage}
                         />
                         <ImageUpload
-                          label="Favicon"
+                          label={translate("Favicon")}
                           value={companyAssets.faviconUrl}
                           preview={companyAssets.faviconPreview}
                           onFile={(file) => updateCompanyAsset("favicon", file)}
@@ -1409,33 +1404,33 @@ export default function SettingsPage() {
 
                     <SectionCard
                       icon={Building2}
-                      title="Legal identity"
-                      description="Official names and registration numbers used on formal documents."
+                      title={translate("Legal identity")}
+                      description={translate("Official names and registration numbers used on formal documents.")}
                     >
                       <div className="grid gap-4 md:grid-cols-2">
                         <Field
-                          label="Company Name"
+                          label={translate("Company Name")}
                           name="company_name"
                           value={companyForm.company_name}
                           onChange={updateCompanyField}
                           disabled={!canManage}
                         />
                         <Field
-                          label="Legal Company Name"
+                          label={translate("Legal Company Name")}
                           name="legal_company_name"
                           value={companyForm.legal_company_name}
                           onChange={updateCompanyField}
                           disabled={!canManage}
                         />
                         <Field
-                          label="Tax Number / TIN"
+                          label={translate("Tax Number / TIN")}
                           name="tax_number"
                           value={companyForm.tax_number}
                           onChange={updateCompanyField}
                           disabled={!canManage}
                         />
                         <Field
-                          label="Registration Number"
+                          label={translate("Registration Number")}
                           name="registration_number"
                           value={companyForm.registration_number}
                           onChange={updateCompanyField}
@@ -1446,61 +1441,61 @@ export default function SettingsPage() {
 
                     <SectionCard
                       icon={MapPin}
-                      title="Contact & address"
-                      description="Where the company is located and how partners can reach it."
+                      title={translate("Contact & address")}
+                      description={translate("Where the company is located and how partners can reach it.")}
                     >
                       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                         <Field
-                          label="Address"
+                          label={translate("Address")}
                           name="address"
                           value={companyForm.address}
                           onChange={updateCompanyField}
                           disabled={!canManage}
                         />
                         <Field
-                          label="City"
+                          label={translate("City")}
                           name="city"
                           value={companyForm.city}
                           onChange={updateCompanyField}
                           disabled={!canManage}
                         />
                         <Field
-                          label="Province/State"
+                          label={translate("Province/State")}
                           name="province_state"
                           value={companyForm.province_state}
                           onChange={updateCompanyField}
                           disabled={!canManage}
                         />
                         <Field
-                          label="Country"
+                          label={translate("Country")}
                           name="country"
                           value={companyForm.country}
                           onChange={updateCompanyField}
                           disabled={!canManage}
                         />
                         <Field
-                          label="Postal Code"
+                          label={translate("Postal Code")}
                           name="postal_code"
                           value={companyForm.postal_code}
                           onChange={updateCompanyField}
                           disabled={!canManage}
                         />
                         <Field
-                          label="Phone Number"
+                          label={translate("Phone Number")}
                           name="phone_number"
                           value={companyForm.phone_number}
                           onChange={updateCompanyField}
                           disabled={!canManage}
                         />
                         <Field
-                          label="Alternative Phone"
+                          label={translate("Alternative Phone")}
                           name="alternative_phone"
                           value={companyForm.alternative_phone}
                           onChange={updateCompanyField}
                           disabled={!canManage}
                         />
                         <Field
-                          label="Email"
+                          label={translate("Email")}
                           name="email"
                           type="email"
                           value={companyForm.email}
@@ -1508,7 +1503,7 @@ export default function SettingsPage() {
                           disabled={!canManage}
                         />
                         <Field
-                          label="Website"
+                          label={translate("Website")}
                           name="website"
                           type="url"
                           value={companyForm.website}
@@ -1520,19 +1515,19 @@ export default function SettingsPage() {
 
                     <SectionCard
                       icon={FileText}
-                      title="Print & description"
-                      description="Text that appears on reports and official printouts."
+                      title={translate("Print & description")}
+                      description={translate("Text that appears on reports and official printouts.")}
                     >
                       <div className="grid gap-4 md:grid-cols-2">
                         <TextArea
-                          label="Company Description"
+                          label={translate("Company Description")}
                           name="company_description"
                           value={companyForm.company_description}
                           onChange={updateCompanyField}
                           disabled={!canManage}
                         />
                         <TextArea
-                          label="Footer Text for Printed Documents"
+                          label={translate("Footer Text for Printed Documents")}
                           name="print_footer_text"
                           value={companyForm.print_footer_text}
                           onChange={updateCompanyField}
@@ -1549,8 +1544,8 @@ export default function SettingsPage() {
                           leftIcon={<Save className="h-4 w-4" />}
                         >
                           {saving === "company"
-                            ? "Saving…"
-                            : "Save Company Information"}
+                            ? translate("Saving…")
+                            : translate("Save Company Information")}
                         </Button>
                       </SaveBar>
                     )}
@@ -1564,18 +1559,18 @@ export default function SettingsPage() {
                   <SectionTitle
                     icon={section.icon}
                     eyebrow="Dates"
-                    title="Calendar Settings"
-                    description="Choose the calendar system, weekly rest days and official holidays used across all modules."
+                    title={translate("Calendar Settings")}
+                    description={translate("Choose the calendar system, weekly rest days and official holidays used across all modules.")}
                   />
                   <div className="space-y-5">
                     <SectionCard
                       icon={Globe2}
-                      title="Calendar type"
-                      description="A global default, with optional per-module overrides."
+                      title={translate("Calendar type")}
+                      description={translate("A global default, with optional per-module overrides.")}
                     >
                       <div className="max-w-md">
                         <SelectField
-                          label="Global Calendar"
+                          label={translate("Global Calendar")}
                           value={calendarSettings.default_calendar}
                           disabled={!canManage}
                           onChange={(value) =>
@@ -1588,17 +1583,13 @@ export default function SettingsPage() {
                         />
                       </div>
                       <div className="mt-6 border-t border-[var(--border)] pt-5">
-                        <p className="mb-3 flex flex-wrap items-baseline gap-x-2 text-[13px] font-semibold text-[var(--text)]">
-                          Per-module overrides
-                          <span className="font-normal text-[var(--muted)]">
-                            leave on “Inherit” to follow the global calendar
-                          </span>
+                        <p className="mb-3 flex flex-wrap items-baseline gap-x-2 text-[13px] font-semibold text-[var(--text)]">{translate("Per-module overrides")}<span className="font-normal text-[var(--muted)]">{translate("leave on “Inherit” to follow the global calendar")}{" "}</span>
                         </p>
                         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                           {CALENDAR_MODULES.map((module) => (
                             <SelectField
                               key={module}
-                              label={moduleLabel(module)}
+                              label={translate(moduleLabel(module))}
                               value={
                                 calendarSettings.modules[module] ||
                                 CALENDAR_TYPES.INHERIT
@@ -1616,19 +1607,16 @@ export default function SettingsPage() {
 
                     <SectionCard
                       icon={CalendarDays}
-                      title="Work calendar & holidays"
-                      description="Weekly off days and official holiday ranges."
+                      title={translate("Work calendar & holidays")}
+                      description={translate("Weekly off days and official holiday ranges.")}
                       action={
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-[11px] font-semibold text-[var(--muted)]">
                           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                          {activeHolidayCount} active holidays
-                        </span>
+                          {activeHolidayCount}{" "}{translate("active holidays")}</span>
                       }
                     >
                       <div>
-                        <p className="mb-3 text-[13px] font-semibold text-[var(--text)]">
-                          Weekly off days
-                        </p>
+                        <p className="mb-3 text-[13px] font-semibold text-[var(--text)]">{translate("Weekly off days")}</p>
                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
                           {WORK_CALENDAR_WEEKDAYS.map((day) => {
                             const selected =
@@ -1647,7 +1635,7 @@ export default function SettingsPage() {
                                     : "border-[var(--border)] bg-[var(--card)] text-[var(--text)] hover:border-[var(--muted)]/40 hover:bg-[var(--hover)]",
                                 )}
                               >
-                                <span>{day.label}</span>
+                                <span>{translate(day.label)}</span>
                                 <span
                                   className={cx(
                                     "flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-all",
@@ -1668,9 +1656,7 @@ export default function SettingsPage() {
                         {/* Holiday list */}
                         <div className="min-w-0 space-y-4">
                           <div className="flex flex-wrap items-center justify-between gap-3">
-                            <h3 className="text-[13px] font-semibold text-[var(--text)]">
-                              Official holidays
-                            </h3>
+                            <h3 className="text-[13px] font-semibold text-[var(--text)]">{translate("Official holidays")}</h3>
                             <Button
                               variant="secondary"
                               size="sm"
@@ -1681,14 +1667,12 @@ export default function SettingsPage() {
                                 )
                               }
                               leftIcon={<Plus className="h-4 w-4" />}
-                            >
-                              Add Holiday
-                            </Button>
+                            >{translate("Add Holiday")}</Button>
                           </div>
 
                           <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_140px]">
                             <label className="relative block">
-                              <span className="sr-only">Search holidays</span>
+                              <span className="sr-only">{translate("Search holidays")}</span>
                               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
                               <input
                                 type="search"
@@ -1696,7 +1680,7 @@ export default function SettingsPage() {
                                 onChange={(event) =>
                                   setHolidaySearch(event.target.value)
                                 }
-                                placeholder="Search holidays"
+                                placeholder={translate("Search holidays")}
                                 className={cx(inputClasses, "pl-10")}
                               />
                             </label>
@@ -1711,7 +1695,7 @@ export default function SettingsPage() {
                                   "appearance-none pr-9",
                                 )}
                               >
-                                <option value="all">All years</option>
+                                <option value="all">{translate("All years")}</option>
                                 {holidayYears.map((year) => (
                                   <option key={year} value={year}>
                                     {year}
@@ -1726,12 +1710,8 @@ export default function SettingsPage() {
                             {filteredHolidays.length === 0 ? (
                               <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-10 text-center">
                                 <CalendarDays className="mx-auto h-8 w-8 text-[var(--muted)]/50" />
-                                <p className="mt-3 text-sm font-medium text-[var(--text)]">
-                                  No holidays found
-                                </p>
-                                <p className="mt-1 text-xs text-[var(--muted)]">
-                                  Adjust your search or add a new holiday.
-                                </p>
+                                <p className="mt-3 text-sm font-medium text-[var(--text)]">{translate("No holidays found")}</p>
+                                <p className="mt-1 text-xs text-[var(--muted)]">{translate("Adjust your search or add a new holiday.")}</p>
                               </div>
                             ) : (
                               filteredHolidays.map((holiday) => (
@@ -1767,8 +1747,8 @@ export default function SettingsPage() {
                                         disabled={!canManage}
                                         onClick={() => editHoliday(holiday)}
                                         className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--muted)] transition hover:border-[var(--primary)]/40 hover:bg-[var(--primary)]/10 hover:text-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-60"
-                                        aria-label={`Edit ${holiday.name}`}
-                                        title="Edit"
+                                        aria-label={translate("Edit {{name}}", { "name": holiday.name })}
+                                        title={translate("Edit")}
                                       >
                                         <Edit2 className="h-4 w-4" />
                                       </button>
@@ -1777,8 +1757,8 @@ export default function SettingsPage() {
                                         disabled={!canManage}
                                         onClick={() => removeHoliday(holiday.id)}
                                         className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--muted)] transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-60 dark:hover:border-rose-800 dark:hover:bg-rose-950/30"
-                                        aria-label={`Delete ${holiday.name}`}
-                                        title="Delete"
+                                        aria-label={translate("Delete {{name}}", { "name": holiday.name })}
+                                        title={translate("Delete")}
                                       >
                                         <Trash2 className="h-4 w-4" />
                                       </button>
@@ -1798,13 +1778,13 @@ export default function SettingsPage() {
                                       }
                                     >
                                       {holiday.paid_holiday
-                                        ? "Paid"
-                                        : "Unpaid"}
+                                        ? translate("Paid")
+                                        : translate("Unpaid")}
                                     </StatusBadge>
                                     <StatusBadge
                                       tone={holiday.active ? "blue" : "slate"}
                                     >
-                                      {holiday.active ? "Active" : "Inactive"}
+                                      {holiday.active ? translate("Active") : translate("Inactive")}
                                     </StatusBadge>
                                   </div>
                                 </article>
@@ -1817,21 +1797,11 @@ export default function SettingsPage() {
                               <table className="w-full min-w-[720px] text-left text-sm">
                                 <thead className="bg-[var(--bg)] text-[11px] uppercase tracking-[0.08em] text-[var(--muted)]">
                                   <tr>
-                                    <th className="px-4 py-3 font-semibold">
-                                      Holiday
-                                    </th>
-                                    <th className="px-4 py-3 font-semibold">
-                                      Dates
-                                    </th>
-                                    <th className="px-4 py-3 font-semibold">
-                                      Payment
-                                    </th>
-                                    <th className="px-4 py-3 font-semibold">
-                                      Status
-                                    </th>
-                                    <th className="px-4 py-3 text-right font-semibold">
-                                      Actions
-                                    </th>
+                                    <th className="px-4 py-3 font-semibold">{translate("Holiday")}</th>
+                                    <th className="px-4 py-3 font-semibold">{translate("Dates")}</th>
+                                    <th className="px-4 py-3 font-semibold">{translate("Payment")}</th>
+                                    <th className="px-4 py-3 font-semibold">{translate("Status")}</th>
+                                    <th className="px-4 py-3 text-right font-semibold">{translate("Actions")}</th>
                                   </tr>
                                 </thead>
                                 <tbody className="divide-y divide-[var(--border)]">
@@ -1842,13 +1812,8 @@ export default function SettingsPage() {
                                         className="px-4 py-12 text-center"
                                       >
                                         <CalendarDays className="mx-auto h-8 w-8 text-[var(--muted)]/50" />
-                                        <p className="mt-3 text-sm font-medium text-[var(--text)]">
-                                          No holidays found
-                                        </p>
-                                        <p className="mt-1 text-xs text-[var(--muted)]">
-                                          Adjust your search or add a new
-                                          holiday.
-                                        </p>
+                                        <p className="mt-3 text-sm font-medium text-[var(--text)]">{translate("No holidays found")}</p>
+                                        <p className="mt-1 text-xs text-[var(--muted)]">{translate("Adjust your search or add a new holiday.")}</p>
                                       </td>
                                     </tr>
                                   ) : (
@@ -1892,8 +1857,8 @@ export default function SettingsPage() {
                                             }
                                           >
                                             {holiday.paid_holiday
-                                              ? "Paid"
-                                              : "Unpaid"}
+                                              ? translate("Paid")
+                                              : translate("Unpaid")}
                                           </StatusBadge>
                                         </td>
                                         <td className="px-4 py-3.5 align-top">
@@ -1903,8 +1868,8 @@ export default function SettingsPage() {
                                             }
                                           >
                                             {holiday.active
-                                              ? "Active"
-                                              : "Inactive"}
+                                              ? translate("Active")
+                                              : translate("Inactive")}
                                           </StatusBadge>
                                         </td>
                                         <td className="px-4 py-3.5 align-top">
@@ -1916,8 +1881,8 @@ export default function SettingsPage() {
                                                 editHoliday(holiday)
                                               }
                                               className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--muted)] transition hover:border-[var(--primary)]/40 hover:bg-[var(--primary)]/10 hover:text-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-60"
-                                              aria-label={`Edit ${holiday.name}`}
-                                              title="Edit"
+                                              aria-label={translate("Edit {{name}}", { "name": holiday.name })}
+                                              title={translate("Edit")}
                                             >
                                               <Edit2 className="h-3.5 w-3.5" />
                                             </button>
@@ -1928,8 +1893,8 @@ export default function SettingsPage() {
                                                 removeHoliday(holiday.id)
                                               }
                                               className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--muted)] transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-60 dark:hover:border-rose-800 dark:hover:bg-rose-950/30"
-                                              aria-label={`Delete ${holiday.name}`}
-                                              title="Delete"
+                                              aria-label={translate("Delete {{name}}", { "name": holiday.name })}
+                                              title={translate("Delete")}
                                             >
                                               <Trash2 className="h-3.5 w-3.5" />
                                             </button>
@@ -1950,13 +1915,13 @@ export default function SettingsPage() {
                             <div className="flex items-center gap-2">
                               <h3 className="text-sm font-bold text-[var(--text)]">
                                 {editingExistingHoliday
-                                  ? "Edit holiday"
-                                  : "New holiday"}
+                                  ? translate("Edit holiday")
+                                  : translate("New holiday")}
                               </h3>
                               <StatusBadge
                                 tone={editingExistingHoliday ? "amber" : "blue"}
                               >
-                                {editingExistingHoliday ? "Editing" : "Draft"}
+                                {editingExistingHoliday ? "Editing" : translate("Draft")}
                               </StatusBadge>
                             </div>
                             <button
@@ -1966,24 +1931,24 @@ export default function SettingsPage() {
                                 setHolidayDraft(createHolidayDraft())
                               }
                               className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--muted)] transition hover:bg-[var(--hover)] hover:text-[var(--text)] disabled:cursor-not-allowed disabled:opacity-60"
-                              aria-label="Clear holiday form"
-                              title="Clear"
+                              aria-label={translate("Clear holiday form")}
+                              title={translate("Clear")}
                             >
                               <X className="h-4 w-4" />
                             </button>
                           </div>
 
                           <Field
-                            label="Holiday Name"
+                            label={translate("Holiday Name")}
                             name="name"
                             value={holidayDraft.name}
                             disabled={!canManage}
                             onChange={updateHolidayDraft}
-                            placeholder="Eid al-Fitr"
+                            placeholder={translate("Eid al-Fitr")}
                           />
                           <div className="grid gap-4 sm:grid-cols-2">
                             <CalendarDatePicker
-                              label="Start Date"
+                              label={translate("Start Date")}
                               name="start_date"
                               value={holidayDraft.start_date}
                               disabled={!canManage}
@@ -1994,7 +1959,7 @@ export default function SettingsPage() {
                               module="reports"
                             />
                             <CalendarDatePicker
-                              label="End Date"
+                              label={translate("End Date")}
                               name="end_date"
                               value={holidayDraft.end_date}
                               disabled={!canManage}
@@ -2006,7 +1971,7 @@ export default function SettingsPage() {
                             />
                           </div>
                           <TextArea
-                            label="Description"
+                            label={translate("Description")}
                             name="description"
                             value={holidayDraft.description}
                             disabled={!canManage}
@@ -2014,7 +1979,7 @@ export default function SettingsPage() {
                             onChange={updateHolidayDraft}
                           />
                           <SelectField
-                            label="Holiday Payment Policy"
+                            label={translate("Holiday Payment Policy")}
                             value={holidayDraft.payment_policy}
                             disabled={!canManage}
                             onChange={(value) =>
@@ -2024,7 +1989,7 @@ export default function SettingsPage() {
                           />
                           <div className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4">
                             <ToggleRow
-                              title="Paid Holiday"
+                              title={translate("Paid Holiday")}
                               checked={holidayDraft.paid_holiday}
                               disabled={!canManage}
                               onChange={(value) =>
@@ -2032,7 +1997,7 @@ export default function SettingsPage() {
                               }
                             />
                             <ToggleRow
-                              title="Active"
+                              title={translate("Active")}
                               checked={holidayDraft.active}
                               disabled={!canManage}
                               onChange={(value) =>
@@ -2047,8 +2012,8 @@ export default function SettingsPage() {
                             leftIcon={<Save className="h-4 w-4" />}
                           >
                             {editingExistingHoliday
-                              ? "Update Holiday"
-                              : "Save Holiday"}
+                              ? translate("Update Holiday")
+                              : translate("Save Holiday")}
                           </Button>
                         </div>
                       </div>
@@ -2056,8 +2021,8 @@ export default function SettingsPage() {
 
                     <SectionCard
                       icon={CalendarRange}
-                      title="Calendar preview"
-                      description={`${formatMonthKey(previewMonth, calendarType)} — click any day to add or edit a holiday.`}
+                      title={translate("Calendar preview")}
+                      description={translate("{{month}} — click any day to add or edit a holiday.", { "month": formatMonthKey(previewMonth, calendarType) })}
                       action={
                         <input
                           type={
@@ -2076,9 +2041,9 @@ export default function SettingsPage() {
                     >
                       <div className="mb-4 flex flex-wrap gap-2">
                         {[
-                          { label: "Working Day", dot: "bg-emerald-500" },
-                          { label: "Weekly Off Day", dot: "bg-amber-500" },
-                          { label: "Official Holiday", dot: "bg-rose-500" },
+                          { label: translate("Working Day"), dot: "bg-emerald-500" },
+                          { label: translate("Weekly Off Day"), dot: "bg-amber-500" },
+                          { label: translate("Official Holiday"), dot: "bg-rose-500" },
                         ].map((item) => (
                           <span
                             key={item.label}
@@ -2090,7 +2055,7 @@ export default function SettingsPage() {
                                 item.dot,
                               )}
                             />
-                            {item.label}
+                            {translate(item.label)}
                           </span>
                         ))}
                       </div>
@@ -2100,7 +2065,7 @@ export default function SettingsPage() {
                           <div className="grid grid-cols-7 border-b border-[var(--border)] bg-[var(--bg)] text-center text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
                             {previewWeekdays.map((day) => (
                               <div key={day.value} className="px-1 py-2 sm:px-2 sm:py-2.5">
-                                {day.shortLabel}
+                                {translate(day.shortLabel)}
                               </div>
                             ))}
                           </div>
@@ -2154,7 +2119,7 @@ export default function SettingsPage() {
                                     />
                                   </div>
                                   <span className="mt-1.5 hidden text-[11px] font-medium leading-tight text-[var(--muted)] sm:line-clamp-2 sm:block">
-                                    {cell.info.label}
+                                    {translate(cell.info.label)}
                                   </span>
                                 </button>
                               );
@@ -2163,9 +2128,7 @@ export default function SettingsPage() {
                         </div>
 
                         <aside className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm sm:rounded-2xl sm:p-5 xl:sticky xl:top-6">
-                          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted)]">
-                            Selected day
-                          </p>
+                          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted)]">{translate("Selected day")}</p>
                           <div className="mt-2 flex items-start justify-between gap-3">
                             <p className="text-base font-bold leading-tight text-[var(--text)]">
                               {formatDate(selectedPreviewDate, calendarType)}
@@ -2186,19 +2149,19 @@ export default function SettingsPage() {
                           <div className="mt-5 space-y-2.5">
                             {[
                               {
-                                label: "Holiday name",
+                                label: translate("Holiday name"),
                                 value: selectedDateInfo.holiday?.name || "—",
                               },
                               {
-                                label: "Day type",
+                                label: translate("Day type"),
                                 value: workCalendarLabel(selectedDateInfo),
                               },
                               {
-                                label: "Paid / unpaid",
+                                label: translate("Paid / unpaid"),
                                 value: selectedDateInfo.holiday
                                   ? selectedDateInfo.holiday.paid_holiday
-                                    ? "Paid"
-                                    : "Unpaid"
+                                    ? translate("Paid")
+                                    : translate("Unpaid")
                                   : "—",
                               },
                             ].map((row) => (
@@ -2207,7 +2170,7 @@ export default function SettingsPage() {
                                 className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5"
                               >
                                 <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
-                                  {row.label}
+                                  {translate(row.label)}
                                 </p>
                                 <p className="mt-0.5 truncate text-sm font-medium text-[var(--text)]">
                                   {row.value}
@@ -2233,8 +2196,8 @@ export default function SettingsPage() {
                               }
                             >
                               {selectedDateInfo.holiday
-                                ? "Edit Holiday"
-                                : "Add Holiday"}
+                                ? translate("Edit Holiday")
+                                : translate("Add Holiday")}
                             </Button>
                           </div>
                         </aside>
@@ -2249,8 +2212,8 @@ export default function SettingsPage() {
                           leftIcon={<Save className="h-4 w-4" />}
                         >
                           {saving === "calendar"
-                            ? "Saving…"
-                            : "Save Calendar Settings"}
+                            ? translate("Saving…")
+                            : translate("Save Calendar Settings")}
                         </Button>
                       </SaveBar>
                     )}
@@ -2264,14 +2227,14 @@ export default function SettingsPage() {
                   <SectionTitle
                     icon={section.icon}
                     eyebrow="Theme"
-                    title="Appearance"
-                    description="Pick how the whole workspace looks. Changes apply instantly."
+                    title={translate("Appearance")}
+                    description={translate("Pick how the whole workspace looks. Changes apply instantly.")}
                   />
                   <div className="space-y-5">
                     <SectionCard
                       icon={Palette}
-                      title="Theme"
-                      description="Your selection applies immediately and is remembered on this device."
+                      title={translate("Theme")}
+                      description={translate("Your selection applies immediately and is remembered on this device.")}
                     >
                       <SegmentedControl
                         value={preferences.appearance.theme}
@@ -2290,8 +2253,8 @@ export default function SettingsPage() {
                           leftIcon={<Save className="h-4 w-4" />}
                         >
                           {saving === "preferences"
-                            ? "Saving…"
-                            : "Save Appearance"}
+                            ? translate("Saving…")
+                            : translate("Save Appearance")}
                         </Button>
                       </SaveBar>
                     )}
@@ -2305,14 +2268,14 @@ export default function SettingsPage() {
                   <SectionTitle
                     icon={section.icon}
                     eyebrow="Localization"
-                    title="Language"
-                    description="Interface language for menus, labels and messages."
+                    title={translate("Language")}
+                    description={translate("Interface language for menus, labels and messages.")}
                   />
                   <div className="space-y-5">
                     <SectionCard
                       icon={Languages}
-                      title="Interface language"
-                      description="Applies immediately across the whole application."
+                      title={translate("Interface language")}
+                      description={translate("Applies immediately across the whole application.")}
                     >
                       <div className="grid gap-3 sm:grid-cols-3">
                         {LANGUAGE_OPTIONS.map((option) => {
@@ -2350,7 +2313,7 @@ export default function SettingsPage() {
                                     : "text-[var(--text)]",
                                 )}
                               >
-                                {option.label}
+                                {translate(option.label)}
                               </span>
                               <span className="text-sm font-medium text-[var(--muted)]">
                                 {option.native}
@@ -2371,8 +2334,8 @@ export default function SettingsPage() {
                           leftIcon={<Save className="h-4 w-4" />}
                         >
                           {saving === "preferences"
-                            ? "Saving…"
-                            : "Save Language"}
+                            ? translate("Saving…")
+                            : translate("Save Language")}
                         </Button>
                       </SaveBar>
                     )}
@@ -2386,19 +2349,19 @@ export default function SettingsPage() {
                   <SectionTitle
                     icon={section.icon}
                     eyebrow="Messaging"
-                    title="Notifications"
-                    description="Choose which channels deliver operational updates."
+                    title={translate("Notifications")}
+                    description={translate("Choose which channels deliver operational updates.")}
                   />
                   <div className="space-y-5">
                     <SectionCard
                       icon={Bell}
-                      title="Delivery channels"
-                      description="Control how and where you receive notifications."
+                      title={translate("Delivery channels")}
+                      description={translate("Control how and where you receive notifications.")}
                     >
                       <div className="divide-y divide-[var(--border)] px-2">
                         <ToggleRow
-                          title="In-app Notifications"
-                          description="Show operational notifications inside the application."
+                          title={translate("In-app Notifications")}
+                          description={translate("Show operational notifications inside the application.")}
                           checked={preferences.notifications.in_app}
                           disabled={!canManage}
                           onChange={(value) =>
@@ -2406,8 +2369,8 @@ export default function SettingsPage() {
                           }
                         />
                         <ToggleRow
-                          title="Email Notifications"
-                          description="Prepare settings for email delivery."
+                          title={translate("Email Notifications")}
+                          description={translate("Prepare settings for email delivery.")}
                           checked={preferences.notifications.email}
                           disabled={!canManage}
                           onChange={(value) =>
@@ -2415,8 +2378,8 @@ export default function SettingsPage() {
                           }
                         />
                         <ToggleRow
-                          title="Real-time Notifications"
-                          description="Receive live updates from the notification center."
+                          title={translate("Real-time Notifications")}
+                          description={translate("Receive live updates from the notification center.")}
                           checked={preferences.notifications.real_time}
                           disabled={!canManage}
                           onChange={(value) =>
@@ -2437,8 +2400,8 @@ export default function SettingsPage() {
                           leftIcon={<Save className="h-4 w-4" />}
                         >
                           {saving === "preferences"
-                            ? "Saving…"
-                            : "Save Notifications"}
+                            ? translate("Saving…")
+                            : translate("Save Notifications")}
                         </Button>
                       </SaveBar>
                     )}
@@ -2452,18 +2415,18 @@ export default function SettingsPage() {
                   <SectionTitle
                     icon={section.icon}
                     eyebrow="Access"
-                    title="Security"
-                    description="Session limits, password rules and approval safeguards."
+                    title={translate("Security")}
+                    description={translate("Session limits, password rules and approval safeguards.")}
                   />
                   <div className="space-y-5">
                     <SectionCard
                       icon={KeyRound}
-                      title="Password & session policy"
-                      description="Rules enforced for every user account."
+                      title={translate("Password & session policy")}
+                      description={translate("Rules enforced for every user account.")}
                     >
                       <div className="grid gap-4 sm:grid-cols-2">
                         <Field
-                          label="Session Timeout (minutes)"
+                          label={translate("Session Timeout (minutes)")}
                           name="session_timeout_minutes"
                           type="number"
                           value={preferences.security.session_timeout_minutes}
@@ -2477,7 +2440,7 @@ export default function SettingsPage() {
                           }
                         />
                         <Field
-                          label="Minimum Password Length"
+                          label={translate("Minimum Password Length")}
                           name="password_min_length"
                           type="number"
                           value={preferences.security.password_min_length}
@@ -2493,8 +2456,8 @@ export default function SettingsPage() {
                       </div>
                       <div className="mt-4 divide-y divide-[var(--border)] border-t border-[var(--border)] px-2 pt-1">
                         <ToggleRow
-                          title="Require Uppercase Letter"
-                          description="Passwords must include at least one capital letter."
+                          title={translate("Require Uppercase Letter")}
+                          description={translate("Passwords must include at least one capital letter.")}
                           checked={preferences.security.require_uppercase}
                           disabled={!canManage}
                           onChange={(value) =>
@@ -2506,8 +2469,8 @@ export default function SettingsPage() {
                           }
                         />
                         <ToggleRow
-                          title="Require Number"
-                          description="Passwords must include at least one digit."
+                          title={translate("Require Number")}
+                          description={translate("Passwords must include at least one digit.")}
                           checked={preferences.security.require_number}
                           disabled={!canManage}
                           onChange={(value) =>
@@ -2519,8 +2482,8 @@ export default function SettingsPage() {
                           }
                         />
                         <ToggleRow
-                          title="Login Lockout"
-                          description="Temporarily lock accounts after repeated failed attempts."
+                          title={translate("Login Lockout")}
+                          description={translate("Temporarily lock accounts after repeated failed attempts.")}
                           checked={preferences.security.login_lockout_enabled}
                           disabled={!canManage}
                           onChange={(value) =>
@@ -2536,16 +2499,16 @@ export default function SettingsPage() {
 
                     <SectionCard
                       icon={ClipboardList}
-                      title="Expense approval"
-                      description="Require review before expenses are finalized."
+                      title={translate("Expense approval")}
+                      description={translate("Require review before expenses are finalized.")}
                     >
                       <div className="px-2">
                         <ToggleRow
-                          title="Expense Approval Enabled"
+                          title={translate("Expense Approval Enabled")}
                           description={
                             expenseApproval.enabled
-                              ? "Pending approval workflow is active."
-                              : "Expenses are approved immediately."
+                              ? translate("Pending approval workflow is active.")
+                              : translate("Expenses are approved immediately.")
                           }
                           checked={expenseApproval.enabled}
                           disabled={!canManage}
@@ -2565,8 +2528,8 @@ export default function SettingsPage() {
                           leftIcon={<Save className="h-4 w-4" />}
                         >
                           {saving === "expenseApproval"
-                            ? "Saving…"
-                            : "Save Expense Approval"}
+                            ? translate("Saving…")
+                            : translate("Save Expense Approval")}
                         </Button>
                         <Button
                           onClick={saveSecuritySettings}
@@ -2574,8 +2537,8 @@ export default function SettingsPage() {
                           leftIcon={<Save className="h-4 w-4" />}
                         >
                           {saving === "security"
-                            ? "Saving…"
-                            : "Save Security"}
+                            ? translate("Saving…")
+                            : translate("Save Security")}
                         </Button>
                       </SaveBar>
                     )}
@@ -2589,17 +2552,15 @@ export default function SettingsPage() {
                   <SectionTitle
                     icon={section.icon}
                     eyebrow="History"
-                    title="Audit Logs"
-                    description="A record of every settings change — who, when and what changed."
+                    title={translate("Audit Logs")}
+                    description={translate("A record of every settings change — who, when and what changed.")}
                   />
                   <SectionCard
                     icon={History}
-                    title="Change history"
-                    description="The 30 most recent settings modifications."
+                    title={translate("Change history")}
+                    description={translate("The 30 most recent settings modifications.")}
                     action={
-                      <Button variant="ghost" size="sm" onClick={loadAuditLogs}>
-                        Refresh
-                      </Button>
+                      <Button variant="ghost" size="sm" onClick={loadAuditLogs}>{translate("Refresh")}</Button>
                     }
                   >
                     {auditLogs.length === 0 ? (
@@ -2607,13 +2568,8 @@ export default function SettingsPage() {
                         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--primary)]/10 text-[var(--muted)]">
                           <History className="h-5 w-5" />
                         </span>
-                        <p className="mt-4 text-sm font-semibold text-[var(--text)]">
-                          No settings changes recorded yet
-                        </p>
-                        <p className="mt-1 max-w-sm text-[13px] text-[var(--muted)]">
-                          Updates to company, calendar or preference settings
-                          will show up here.
-                        </p>
+                        <p className="mt-4 text-sm font-semibold text-[var(--text)]">{translate("No settings changes recorded yet")}</p>
+                        <p className="mt-1 max-w-sm text-[13px] text-[var(--muted)]">{translate("Updates to company, calendar or preference settings will show up here.")}</p>
                       </div>
                     ) : (
                       <>
@@ -2648,9 +2604,7 @@ export default function SettingsPage() {
                               </div>
                               <div className="mt-3 grid gap-2">
                                 <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2">
-                                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
-                                    Previous
-                                  </p>
+                                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">{translate("Previous")}</p>
                                   <p className="mt-0.5 truncate font-mono text-xs text-[var(--muted)]">
                                     {firstChange
                                       ? displayValue(firstChange[1].old)
@@ -2658,9 +2612,7 @@ export default function SettingsPage() {
                                   </p>
                                 </div>
                                 <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2">
-                                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
-                                    New
-                                  </p>
+                                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">{translate("New")}</p>
                                   <p className="mt-0.5 truncate font-mono text-xs font-medium text-[var(--text)]">
                                     {firstChange
                                       ? displayValue(firstChange[1].new)
@@ -2678,21 +2630,11 @@ export default function SettingsPage() {
                           <table className="w-full min-w-[760px] text-left text-sm">
                             <thead className="bg-[var(--bg)] text-[11px] uppercase tracking-[0.08em] text-[var(--muted)]">
                               <tr>
-                                <th className="px-4 py-3 font-semibold">
-                                  Date & Time
-                                </th>
-                                <th className="px-4 py-3 font-semibold">
-                                  User
-                                </th>
-                                <th className="px-4 py-3 font-semibold">
-                                  Action
-                                </th>
-                                <th className="px-4 py-3 font-semibold">
-                                  Previous Value
-                                </th>
-                                <th className="px-4 py-3 font-semibold">
-                                  New Value
-                                </th>
+                                <th className="px-4 py-3 font-semibold">{translate("Date & Time")}</th>
+                                <th className="px-4 py-3 font-semibold">{translate("User")}</th>
+                                <th className="px-4 py-3 font-semibold">{translate("Action")}</th>
+                                <th className="px-4 py-3 font-semibold">{translate("Previous Value")}</th>
+                                <th className="px-4 py-3 font-semibold">{translate("New Value")}</th>
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-[var(--border)]">

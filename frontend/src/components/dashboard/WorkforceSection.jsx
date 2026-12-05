@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 // components/dashboard/WorkforceSection.jsx
 
 import { useLanguage } from "../../hooks/useLanguage";
@@ -119,7 +120,7 @@ export default function WorkforceSection({ workforce, attendance }) {
                     {item.val}
                   </p>
                   <p className="text-[10px] text-[var(--muted)]">
-                    {item.label}
+                    {translate(item.label)}
                   </p>
                 </div>
               ))}

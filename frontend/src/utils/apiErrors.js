@@ -1,3 +1,4 @@
+import { translate } from "../i18n";
 const STATUS_MESSAGES = {
   400: "Please check the highlighted fields and try again.",
   401: "Your session has expired. Please log in again.",
@@ -99,12 +100,12 @@ function friendlyTechnicalMessage(value = "") {
 }
 
 function fieldLabel(key = "") {
-  if (key === "non_field_errors") return "Error";
-  return key
+  if (key === "non_field_errors") return translate("Error");
+  return translate(key
     .replaceAll("_", " ")
     .split(" ")
     .map((part) => ACRONYM_LABELS[part.toLowerCase()] || part.replace(/\b\w/g, (char) => char.toUpperCase()))
-    .join(" ");
+    .join(" "));
 }
 
 function getRequestConfig(error) {
@@ -178,10 +179,10 @@ function getPermissionDeniedMessage(error) {
   const resource = getPermissionResource(config);
 
   if (action && resource) {
-    return `You don't have permission to ${action} ${resource}.`;
+    return translate("You don't have permission to {{action}} {{resource}}.", { "action": action, "resource": resource });
   }
   if (resource) {
-    return `You don't have permission to access ${resource}.`;
+    return translate("You don't have permission to access {{resource}}.", { "resource": resource });
   }
 
   return STATUS_MESSAGES[403];
@@ -202,7 +203,7 @@ function pushReadable(messages, label, value) {
     return;
   }
 
-  const text = String(value).trim();
+  const text = translate(String(value).trim());
   if (!text) return;
   if (isTechnicalMessage(text)) {
     const replacement = friendlyTechnicalMessage(text);
@@ -223,7 +224,7 @@ function retryAfterSeconds(error) {
 
 export function formatRetryAfterMessage(seconds) {
   const minutes = Math.max(1, Math.ceil(Number(seconds || 0) / 60));
-  return `Too many login attempts. Please wait ${minutes} minute${minutes === 1 ? "" : "s"} before trying again.`;
+  return translate(minutes === 1 ? "Too many login attempts. Please wait {{minutes}} minute before trying again." : "Too many login attempts. Please wait {{minutes}} minutes before trying again.", { minutes });
 }
 
 export function extractValidationMessages(data) {
@@ -250,7 +251,7 @@ export function extractValidationMessages(data) {
   return [...new Set(messages)].slice(0, 4);
 }
 
-export function getFriendlyErrorMessage(error, fallback = "Unable to complete the request.") {
+function friendlyErrorMessage(error, fallback = "Unable to complete the request.") {
   if (typeof error === "string") {
     return isTechnicalMessage(error) ? fallback : error;
   }
@@ -294,6 +295,10 @@ export function getFriendlyErrorMessage(error, fallback = "Unable to complete th
   return STATUS_MESSAGES[status] || fallback;
 }
 
+export function getFriendlyErrorMessage(error, fallback) {
+  return translate(friendlyErrorMessage(error, fallback));
+}
+
 export function getFieldErrors(error) {
   const data = error?.response?.data;
   const source = isPlainObject(data?.errors) ? data.errors : data;
@@ -309,7 +314,7 @@ export function getFieldErrors(error) {
 }
 
 export function attachFriendlyError(error) {
-  const friendlyMessage = getFriendlyErrorMessage(error);
+  const friendlyMessage = translate(getFriendlyErrorMessage(error));
   error.userMessage = friendlyMessage;
   error.validationErrors = getFieldErrors(error);
   return error;

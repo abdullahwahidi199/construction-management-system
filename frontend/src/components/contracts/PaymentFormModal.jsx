@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 // src/components/contracts/PaymentFormModal.jsx
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
@@ -108,7 +109,7 @@ export default function PaymentFormModal({
                 type="button"
                 onClick={onClose}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-lg hover:bg-[var(--hover)] text-[var(--text)] sm:h-9 sm:w-9"
-                aria-label="Close"
+                aria-label={translate("Close")}
               >
                 <X size={20} />
               </button>

@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { Download, FileBarChart2 } from "lucide-react";
 
 import { useLanguage } from "../../hooks/useLanguage";
@@ -34,7 +35,7 @@ export default function ReportToolbar({
             {translateOrFallback(t, "reports.executiveReport", "Executive Report")}
           </p>
           <h1 className="mt-1 break-words text-2xl font-semibold leading-tight text-text">
-            {label}
+            {translate(label)}
           </h1>
           {description && (
             <p className="mt-1 max-w-3xl text-sm leading-6 text-muted">{description}</p>
@@ -57,7 +58,7 @@ export default function ReportToolbar({
         <Download size={16} />
         {exporting
           ? translateOrFallback(t, "reports.actions.exporting", "Exporting...")
-          : translateOrFallback(t, "reports.actions.exportPdf", "Export PDF")}
+          : translateOrFallback(t, "reports.actions.exportPdf", translate("Export PDF"))}
       </button>
     </div>
   );

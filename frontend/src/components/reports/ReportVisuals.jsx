@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import {
   Bar,
   BarChart,
@@ -203,6 +204,7 @@ function StatusPie({ data, t }) {
 }
 
 function CategoryDonutSet({ groups }) {
+  useLanguage();
   const activeGroups = groups
     .map((group) => ({
       ...group,
@@ -221,7 +223,7 @@ function CategoryDonutSet({ groups }) {
       {activeGroups.map((group) => (
         <div key={group.label} className="flex min-h-0 flex-col">
           <p className="px-1 text-xs font-semibold uppercase tracking-wide text-muted">
-            {group.label}
+            {translate(group.label)}
           </p>
           <div className="min-h-0 flex-1">
             <ResponsiveContainer width="100%" height="100%">
@@ -257,6 +259,7 @@ function CategoryDonutSet({ groups }) {
 }
 
 function ProgressComparison({ items, t, accent = CHART_COLORS.primary }) {
+  useLanguage();
   const rows = items.filter((item) => item.name).slice(0, 6);
 
   if (rows.length === 0) return <EmptyChart />;
@@ -381,6 +384,7 @@ function ProjectVisuals({ data, rows, t }) {
 }
 
 function ExpenseVisuals({ data, t }) {
+  useLanguage();
   const monthly = getArrayData(data, "monthly_trend").map((item) => ({
     month: item.month
       ? new Date(item.month).toLocaleDateString(undefined, {
@@ -470,6 +474,7 @@ function ExpenseVisuals({ data, t }) {
 }
 
 function PayrollVisuals({ data, rows, t }) {
+  useLanguage();
   const currency = normalizeCurrency(getArrayData(data, "by_currency"), t);
   const source = getArrayData(data, "by_source").map((item) => ({
     name: translateReportKey(
@@ -591,6 +596,7 @@ function PayrollVisuals({ data, rows, t }) {
 }
 
 function AttendanceVisuals({ data, t }) {
+  useLanguage();
   const status = getArrayData(data, "status_breakdown");
   const source = getArrayData(data, "by_source").map((item) => ({
     name: translateReportKey(
@@ -612,8 +618,8 @@ function AttendanceVisuals({ data, t }) {
       name: item.name ||
         `${item.employee__first_name || ""} ${
           item.employee__last_name || ""
-        }`.trim() || "Employee",
-      source: item.source_type || "Employee",
+        }`.trim() || translate("Employee"),
+      source: item.source_type || translate("Employee"),
       present: toNumber(item.present),
       absent: toNumber(item.absent),
       halfDay: toNumber(item.half_day),
@@ -700,6 +706,7 @@ function AttendanceVisuals({ data, t }) {
 }
 
 function EmployeeVisuals({ data, t }) {
+  useLanguage();
   const departments = getArrayData(data, "department_breakdown").map((item) => ({
     name: translateReportKey(t, "values", item.department, formatLabel(item.department)),
     employees: toNumber(item.count),
@@ -757,6 +764,7 @@ function EmployeeVisuals({ data, t }) {
 }
 
 function ContractVisuals({ data, rows, t }) {
+  useLanguage();
   const currency = normalizeCurrency(getArrayData(data, "by_currency"), t);
   const status = getArrayData(data, "status_breakdown");
   const progress = [...rows]
@@ -799,7 +807,7 @@ function ContractVisuals({ data, rows, t }) {
       </ChartFrame>
 
       <ChartFrame
-        title={chartText(t, "contractStatus", "Contract Status")}
+        title={chartText(t, "contractStatus", translate("Contract Status"))}
         subtitle={chartText(t, "countByContractStatus", "Count by contract status")}
       >
         <StatusPie data={status} t={t} />
@@ -843,6 +851,7 @@ function ContractVisuals({ data, rows, t }) {
 }
 
 function FinancialVisuals({ data, t }) {
+  useLanguage();
   const summary = data?.summary || {};
   const costMix = getArrayData(data, "cost_mix_by_currency");
   const payrollSource = getArrayData(data, "payroll_by_source").map((item) => ({
@@ -923,7 +932,7 @@ function FinancialVisuals({ data, t }) {
           >
             <div className="flex items-start justify-between gap-3">
               <p className="min-w-0 text-[11px] font-semibold uppercase leading-5 tracking-wide text-muted">
-                {card.label}
+                {translate(card.label)}
               </p>
               <span
                 className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${toneClasses[card.tone]}`}
@@ -974,11 +983,11 @@ function FinancialVisuals({ data, t }) {
         >
           <div className="h-full overflow-y-auto pr-1 mobile-scrollbar">
             {[
-              [translateReportKey(t, "metrics", "total_projects", "Projects"), summary.total_projects],
-              [translateReportKey(t, "metrics", "expense_records", "Expenses"), summary.expense_records],
+              [translateReportKey(t, "metrics", "total_projects", translate("Projects")), summary.total_projects],
+              [translateReportKey(t, "metrics", "expense_records", translate("Expenses")), summary.expense_records],
               [translateReportKey(t, "metrics", "employee_payroll_records", "Employee Payroll"), summary.employee_payroll_records],
               [translateReportKey(t, "metrics", "daily_worker_payroll_records", "Worker Payroll"), summary.daily_worker_payroll_records],
-              [translateReportKey(t, "metrics", "contract_count", "Contracts"), summary.contract_count],
+              [translateReportKey(t, "metrics", "contract_count", translate("Contracts")), summary.contract_count],
               [translateReportKey(t, "metrics", "budget_usd", "Budget USD"), summary.budget_usd],
               [translateReportKey(t, "metrics", "budget_afn", "Budget AFN"), summary.budget_afn],
               [translateReportKey(t, "metrics", "contract_paid_usd", "Paid USD"), summary.contract_paid_usd],
@@ -987,7 +996,7 @@ function FinancialVisuals({ data, t }) {
                 key={label}
                 className="flex items-center justify-between gap-4 border-b border-[color:color-mix(in_srgb,var(--border)_58%,transparent)] py-3 last:border-0"
               >
-                <p className="min-w-0 text-sm text-muted">{label}</p>
+                <p className="min-w-0 text-sm text-muted">{translate(label)}</p>
                 <p className="shrink-0 text-sm font-semibold text-text">
                   {formatValue(value)}
                 </p>

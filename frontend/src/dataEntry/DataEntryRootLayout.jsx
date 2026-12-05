@@ -1,3 +1,4 @@
+import { translate } from "../i18n";
 import {
   ClipboardPenLine,
   Receipt,
@@ -11,10 +12,11 @@ import {
   HardHat,
   Building2,
   CreditCard,
+  WalletCards,
 } from "lucide-react";
 
 import { useAuth } from "../auth/AuthContext";
-import { APARTMENT_MANAGEMENT_PERMISSIONS } from "../auth/roles";
+import { APARTMENT_MANAGEMENT_PERMISSIONS, SERVICE_EXPENSE_PERMISSIONS } from "../auth/roles";
 import NotificationBell from "../components/notifications/NotificationBell";
 import { useLanguage } from "../hooks/useLanguage";
 import { hasAnyPermission } from "../../utils/permissions";
@@ -37,7 +39,7 @@ export default function DataEntryRootLayout() {
     },
 
     {
-      label: t("dataEntry.nav.projects") || "Projects",
+      label: t("dataEntry.nav.projects") || translate("Projects"),
       to: "/data-entry/projects",
       icon: FolderKanban,
       visible: hasAnyPermission(permissions, [
@@ -49,26 +51,43 @@ export default function DataEntryRootLayout() {
     },
 
     {
-      label: t("dataEntry.nav.apartmentManagement") || "Apartment Management",
+      label: t("dataEntry.nav.apartmentManagement") || translate("Apartment Management"),
       to: "/data-entry/apartment-management",
       icon: Building2,
       visible: hasAnyPermission(permissions, APARTMENT_MANAGEMENT_PERMISSIONS),
     },
 
     {
-      label: t("dataEntry.nav.apartmentSales") || "Apartment Sales",
+      label: t("dataEntry.nav.apartmentSales") || translate("Apartment Sales"),
       to: "/data-entry/apartment-sales",
       icon: Building2,
       visible: hasAnyPermission(permissions, ["apartment_sales.view"]),
     },
 
     {
-      label: t("dataEntry.nav.outstandingPayments") || "Outstanding Payments",
+      label: t("dataEntry.nav.outstandingPayments") || translate("Outstanding Payments"),
       to: "/data-entry/outstanding-apartment-payments",
       icon: CreditCard,
       visible: hasAnyPermission(permissions, ["apartment_sales.view"]),
     },
 
+    {
+      label: t("dataEntry.nav.services") || translate("Services"),
+      to: "/data-entry/services",
+      icon: WalletCards,
+      visible: hasAnyPermission(permissions, [
+        "services.view",
+        "service_payments.record",
+        "service_payments.view",
+      ]),
+    },
+
+    {
+      label: translate("Service Expenses"),
+      to: "/data-entry/service-expenses",
+      icon: Receipt,
+      visible: hasAnyPermission(permissions, SERVICE_EXPENSE_PERMISSIONS),
+    },
     {
       label: t("dataEntry.nav.expenses"),
       to: "/data-entry/expenses",
@@ -94,7 +113,7 @@ export default function DataEntryRootLayout() {
     },
 
     {
-      label: t("dataEntry.nav.contracts") || "Contracts",
+      label: t("dataEntry.nav.contracts") || translate("Contracts"),
       to: "/data-entry/contracts",
       icon: FileText,
       visible: hasAnyPermission(permissions, [
@@ -106,7 +125,7 @@ export default function DataEntryRootLayout() {
     },
 
     {
-      label: t("dataEntry.nav.subcontractors") || "Subcontractors",
+      label: t("dataEntry.nav.subcontractors") || translate("Subcontractors"),
       to: "/data-entry/subcontractors",
       icon: ClipboardList,
       visible: hasAnyPermission(permissions, [
@@ -118,7 +137,7 @@ export default function DataEntryRootLayout() {
     },
 
     {
-      label: t("dataEntry.nav.employees") || "Employees",
+      label: t("dataEntry.nav.employees") || translate("Employees"),
       to: "/data-entry/employees",
       icon: Users,
       visible: hasAnyPermission(permissions, [
@@ -149,7 +168,7 @@ export default function DataEntryRootLayout() {
     },
 
     {
-      label: t("dataEntry.nav.payrolls") || "Payrolls",
+      label: t("dataEntry.nav.payrolls") || translate("Payrolls"),
       to: "/data-entry/payrolls",
       icon: Wallet,
       visible: hasAnyPermission(permissions, [
@@ -161,7 +180,7 @@ export default function DataEntryRootLayout() {
     },
 
     {
-      label: t("dataEntry.nav.reports") || "Reports",
+      label: t("dataEntry.nav.reports") || translate("Reports"),
       to: "/data-entry/reports",
       icon: BarChart3,
       visible: hasAnyPermission(permissions, [

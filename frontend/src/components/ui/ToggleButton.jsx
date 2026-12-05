@@ -1,3 +1,5 @@
+import { translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 import React from "react";
 import { HardHat, Moon, Sun } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
@@ -9,6 +11,7 @@ const OPTIONS = [
 ];
 
 export default function ThemeToggle() {
+  useLanguage();
   const { theme, setTheme } = useTheme();
 
   return (
@@ -31,8 +34,8 @@ export default function ThemeToggle() {
             backgroundColor: theme === value ? "var(--hover)" : "transparent",
             color: "var(--text)",
           }}
-          title={label}
-          aria-label={label}
+          title={translate(label)}
+          aria-label={translate(label)}
           aria-pressed={theme === value}
         >
           <Icon size={18} />

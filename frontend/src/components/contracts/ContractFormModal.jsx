@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 // src/components/contracts/ContractFormModal.jsx
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
@@ -70,11 +71,11 @@ export default function ContractFormModal({
   const CURRENCY_OPTIONS = [
     {
       value: "AFN",
-      label: "AFN (Afghan Afghani)",
+      label: translate("AFN (Afghan Afghani)"),
     },
     {
       value: "USD",
-      label: "USD (US Dollar)",
+      label: translate("USD (US Dollar)"),
     },
   ];
 
@@ -195,7 +196,7 @@ export default function ContractFormModal({
 
   const projectOptions = projects.map((p) => ({
     value: p.id,
-    label: p.name || `Project ${p.id}`,
+    label: p.name || translate("Project {{id}}", { "id": p.id }),
   }));
 
   const subcontractorOptions = subcontractors.map((s) => ({
@@ -400,7 +401,7 @@ export default function ContractFormModal({
                     type="submit"
                     variant="primary"
                     disabled
-                    title="You do not have permission for this action"
+                    title={translate("You do not have permission for this action")}
                   >
                     {isEdit
                       ? t("ContractFormModal.buttons.update")

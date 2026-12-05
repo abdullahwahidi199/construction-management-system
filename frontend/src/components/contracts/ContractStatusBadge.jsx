@@ -1,3 +1,5 @@
+import { translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 // src/components/contracts/ContractStatusBadge.jsx
 const STATUS_STYLES = {
   draft: "bg-[var(--muted)] text-[var(--text)]",
@@ -16,6 +18,7 @@ const STATUS_LABELS = {
 };
 
 export default function ContractStatusBadge({ status }) {
+  useLanguage();
   const styles = STATUS_STYLES[status] || STATUS_STYLES.draft;
   const label = STATUS_LABELS[status] || status;
 
@@ -23,7 +26,7 @@ export default function ContractStatusBadge({ status }) {
     <span
       className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${styles}`}
     >
-      {label}
+      {translate(label)}
     </span>
   );
 }

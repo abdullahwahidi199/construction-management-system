@@ -206,3 +206,8 @@ class ServicePayment(models.Model):
     def __str__(self):
         return self.receipt_number
 
+
+from .expense_models import (  # noqa: E402,F401
+    ServiceExpense, ServiceExpenseCategory, ServiceExpenseAllocation,
+    ServiceExpensePayment, ServiceExpenseAttachment,
+)

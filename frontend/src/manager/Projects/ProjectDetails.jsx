@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
@@ -151,6 +152,7 @@ const capitalize = (str) => {
 
 /* ── Detail Item component ──────────────────────── */
 function DetailItem({ icon: Icon, label, value, muted = false }) {
+  useLanguage();
   if (!value && value !== 0) return null;
   return (
     <div className="flex items-start gap-3">
@@ -159,7 +161,7 @@ function DetailItem({ icon: Icon, label, value, muted = false }) {
       </div>
       <div className="min-w-0">
         <p className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
-          {label}
+          {translate(label)}
         </p>
         <p
           className={`mt-0.5 text-sm font-medium ${
@@ -175,6 +177,7 @@ function DetailItem({ icon: Icon, label, value, muted = false }) {
 
 /* ── Stat Card component ────────────────────────── */
 function StatCard({ icon: Icon, label, value, color = "primary" }) {
+  useLanguage();
   const colorMap = {
     primary: "bg-[var(--primary)]/10 text-[var(--primary)]",
     success: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
@@ -190,7 +193,7 @@ function StatCard({ icon: Icon, label, value, color = "primary" }) {
         <Icon className="h-5 w-5" strokeWidth={1.8} />
       </div>
       <div>
-        <p className="text-xs text-[var(--muted)]">{label}</p>
+        <p className="text-xs text-[var(--muted)]">{translate(label)}</p>
         <p className="text-base font-semibold text-[var(--text)]">
           {value || "—"}
         </p>
@@ -253,7 +256,7 @@ export default function ProjectDetails() {
       setDeleting(true);
       await instance.delete(`/projects/${id}/`);
       setDeleteOpen(false);
-      toast.success("Project deleted.");
+      toast.success(translate("Project deleted."));
       navigate("/manager/projects");
     } catch {
       // Central axios handling shows the user-facing error.
@@ -278,7 +281,7 @@ export default function ProjectDetails() {
       link.click();
       link.remove();
       window.URL.revokeObjectURL(url);
-      toast.success("Project PDF downloaded.");
+      toast.success(translate("Project PDF downloaded."));
     } catch {
       // Central axios handling shows the user-facing error.
     }
@@ -402,7 +405,7 @@ export default function ProjectDetails() {
                   type="submit"
                   variant="primary"
                   disabled
-                  title="You do not have permission for this action"
+                  title={translate("You do not have permission for this action")}
                 >
                   {t("ProjectDetails.delete")}
                 </Button>
@@ -460,7 +463,7 @@ export default function ProjectDetails() {
               className={`inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium ${status.bg} ${status.text} ${status.border}`}
             >
               <StatusIcon className="h-4 w-4" strokeWidth={2} />
-              {status.label}
+              {translate(status.label)}
             </span>
           </div>
 
@@ -537,7 +540,7 @@ export default function ProjectDetails() {
               [t("ProjectDetails.soldApartments"), apartmentSummary.sold],
             ].map(([label, value]) => (
               <div key={label} className="rounded-lg bg-[var(--hover)] p-3">
-                <p className="text-xs text-[var(--muted)]">{label}</p>
+                <p className="text-xs text-[var(--muted)]">{translate(label)}</p>
                 <p className="mt-1 text-xl font-semibold text-[var(--text)]">{value ?? 0}</p>
               </div>
             ))}
@@ -555,7 +558,7 @@ export default function ProjectDetails() {
                       [t("ProjectDetails.totalOutstanding"), totals.outstanding],
                     ].map(([label, value]) => (
                       <div key={label} className="flex items-center justify-between gap-3">
-                        <dt className="text-[var(--muted)]">{label}</dt>
+                        <dt className="text-[var(--muted)]">{translate(label)}</dt>
                         <dd className="font-semibold tabular-nums text-[var(--text)]">
                           {formatAmount(value)} {currency}
                         </dd>
@@ -654,33 +657,23 @@ export default function ProjectDetails() {
 
         <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-sm">
           <h3 className="mb-5 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-[var(--muted)]">
-            <DollarSign className="h-4 w-4" />
-            Project Employee Payroll
-          </h3>
+            <DollarSign className="h-4 w-4" />{translate("Project Employee Payroll")}</h3>
 
           <div className="mb-5 grid grid-cols-1 gap-4 md:grid-cols-3">
             <div className="rounded-xl border border-[var(--border)] p-4">
-              <p className="text-xs font-semibold uppercase text-[var(--muted)]">
-                Assigned Employees
-              </p>
+              <p className="text-xs font-semibold uppercase text-[var(--muted)]">{translate("Assigned Employees")}</p>
               <p className="mt-2 text-2xl font-bold text-[var(--text)]">
                 {project.assigned_employee_count || 0}
               </p>
             </div>
             <div className="rounded-xl border border-[var(--border)] p-4">
-              <p className="text-xs font-semibold uppercase text-[var(--muted)]">
-                Payroll Paid AFN
-              </p>
-              <p className="mt-2 text-xl font-bold text-emerald-600">
-                AFN {formatAmount(project.employee_payroll_summary?.AFN?.paid)}
+              <p className="text-xs font-semibold uppercase text-[var(--muted)]">{translate("Payroll Paid AFN")}</p>
+              <p className="mt-2 text-xl font-bold text-emerald-600">{"" + "AFN" + " "}{formatAmount(project.employee_payroll_summary?.AFN?.paid)}
               </p>
             </div>
             <div className="rounded-xl border border-[var(--border)] p-4">
-              <p className="text-xs font-semibold uppercase text-[var(--muted)]">
-                Payroll Paid USD
-              </p>
-              <p className="mt-2 text-xl font-bold text-emerald-600">
-                USD {formatAmount(project.employee_payroll_summary?.USD?.paid)}
+              <p className="text-xs font-semibold uppercase text-[var(--muted)]">{translate("Payroll Paid USD")}</p>
+              <p className="mt-2 text-xl font-bold text-emerald-600">{"" + "USD" + " "}{formatAmount(project.employee_payroll_summary?.USD?.paid)}
               </p>
             </div>
           </div>
@@ -690,7 +683,7 @@ export default function ProjectDetails() {
               <table className="w-full min-w-[760px]">
                 <thead className="bg-[var(--hover)]">
                   <tr>
-                    {["Employee", "Period", "Paid", "Payment Date", "Status"].map((header) => (
+                    {[translate("Employee"), translate("Period"), translate("Paid"), translate("Payment Date"), translate("Status")].map((header) => (
                       <th
                         key={header}
                         className="px-4 py-3 text-start text-xs font-semibold uppercase text-[var(--muted)]"
@@ -725,9 +718,7 @@ export default function ProjectDetails() {
                   ))}
                   {(project.payroll_records || []).length === 0 && (
                     <tr>
-                      <td colSpan={5} className="px-4 py-6 text-center text-sm text-[var(--muted)]">
-                        No project employee payroll recorded yet.
-                      </td>
+                      <td colSpan={5} className="px-4 py-6 text-center text-sm text-[var(--muted)]">{translate("No project employee payroll recorded yet.")}</td>
                     </tr>
                   )}
                 </tbody>
@@ -747,9 +738,7 @@ export default function ProjectDetails() {
                 </article>
               ))}
               {(project.payroll_records || []).length === 0 && (
-                <p className="p-4 text-sm text-[var(--muted)]">
-                  No project employee payroll recorded yet.
-                </p>
+                <p className="p-4 text-sm text-[var(--muted)]">{translate("No project employee payroll recorded yet.")}</p>
               )}
             </div>
           </div>
@@ -758,9 +747,7 @@ export default function ProjectDetails() {
         {/* ── Timeline Progress ────────────────────── */}
         <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-sm">
           <h3 className="mb-5 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-[var(--muted)]">
-            <DollarSign className="h-4 w-4" />
-            Daily Worker Payroll
-          </h3>
+            <DollarSign className="h-4 w-4" />{translate("Daily Worker Payroll")}</h3>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {["USD", "AFN"].map((currency) => {
@@ -775,30 +762,29 @@ export default function ProjectDetails() {
                       {currency}
                     </h4>
                     <span className="rounded-full bg-[var(--hover)] px-2 py-1 text-xs text-[var(--muted)]">
-                      {row.count || 0} records
-                    </span>
+                      {row.count || 0}{" "}{translate("records")}</span>
                   </div>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span>Gross</span>
+                      <span>{translate("Gross")}</span>
                       <span className="font-semibold">
                         {currency} {formatAmount(row.gross)}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Advances</span>
+                      <span>{translate("Advances")}</span>
                       <span className="font-semibold">
                         {currency} {formatAmount(row.advances)}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Deductions</span>
+                      <span>{translate("Deductions")}</span>
                       <span className="font-semibold">
                         {currency} {formatAmount(row.deductions)}
                       </span>
                     </div>
                     <div className="flex justify-between border-t border-[var(--border)] pt-2">
-                      <span>Net payroll</span>
+                      <span>{translate("Net payroll")}</span>
                       <span className="font-semibold text-emerald-600">
                         {currency} {formatAmount(row.net)}
                       </span>

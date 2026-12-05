@@ -25,7 +25,10 @@
     "noPagesFound": "پاڼه ونه موندل شوه",
     "openMenu": "مینو پرانیزئ",
     "closeMenu": "مینو بند کړئ",
-    "brand": "منیجر هب"
+    "brand": "منیجر هب",
+    "adminHome": "د مدیر کورپاڼه",
+    "services": "خدمتونه",
+    "serviceExpenses": "د خدمتونو لګښتونه"
   },
   "dashboard": {
     "title": "ډشبورډ",
@@ -85,7 +88,8 @@
     "remainingAfn": "پاتې (AFN)",
 
     "grandTotalOutflowUsd": "ټول مصرف (USD)",
-    "grandTotalOutflowAfn": "ټول مصرف (AFN)"
+    "grandTotalOutflowAfn": "ټول مصرف (AFN)",
+    "averageExchangeRate": "د لګښتونو د تبادلې منځنی نرخ"
   },
   "expenseSummary": {
     "title": "د لګښتونو لنډیز",
@@ -277,7 +281,9 @@
       "confirmNewPassword": "نوی پاسورډ تایید کړئ",
       "leaveBlankPassword": "د اوسني پاسورډ ساتلو لپاره دا برخه تشه پریږدئ.",
       "errors": {
-        "passwordMatch": "پاسورډونه سره ورته والی نلري."
+        "passwordMatch": "پاسورډونه سره ورته والی نلري.",
+        "username": "کارن نوم اړین دی",
+        "passwordLength": "پټنوم باید لږ تر لږه ۸ توري ولري"
       },
       "title": "د کارن مدیریت",
       "subtitle": "رولونه وټاکئ او د حساب حالت کنټرول کړئ.",
@@ -289,7 +295,9 @@
       "status": "حالت",
       "actions": "کړنې",
       "enable": "فعالول",
-      "disable": "غیرفعالول"
+      "disable": "غیرفعالول",
+      "create": "کارن جوړ کړئ",
+      "empty": "کارن ونه موندل شو"
     },
     "permissions": {
       "title": "د اجازو مدیریت",
@@ -319,7 +327,10 @@
       "payrolls": "معاشونه",
       "attendance": "حاضري",
       "reports": "راپورونه",
-      "brand": "منیجر هب"
+      "brand": "منیجر هب",
+      "services": "خدمتونه",
+      "serviceExpenses": "د خدمتونو لګښتونه",
+      "subcontractors": "فرعي قراردادیان"
     },
     "dashboard": {
       "title": "د معلوماتو ثبت پینل",
@@ -526,7 +537,55 @@
     "AVAILABLE": "شته",
     "SOLD": "پلورل شوی",
     "confirmDelete": "دا مورد ړنګ شي؟",
-    "deleted": "مورد ړنګ شو."
+    "deleted": "مورد ړنګ شو.",
+    "units": "واحدونه",
+    "sold": "پلورل شوي",
+    "available": "شته",
+    "inventoryTitle": "ټول اپارتمانونه",
+    "inventorySubtitle": "د پروژې په ټولو اپارتمانونو کې لټون وکړئ او هر یو پرانیزئ.",
+    "clearSelection": "ټاکنه پاکه کړئ",
+    "refresh": "بیا تازه کول",
+    "totalApartments": "ټول اپارتمانونه",
+    "availableApartments": "شته",
+    "soldApartments": "پلورل شوي",
+    "occupancy": "د نیولو کچه",
+    "clickRow": "د جزیاتو لپاره پر کتار کلیک وکړئ",
+    "active": "فعال",
+    "searchApartments": "اپارتمانونه ولټوئ",
+    "searchPlaceholder": "شمېره، ډول، ودانۍ یا پوړ",
+    "allBuildings": "ټولې ودانۍ",
+    "allFloors": "ټول پوړونه",
+    "allStatuses": "ټول حالتونه",
+    "clearFilters": "پاکول",
+    "noFilteredApartments": "له دې چاڼونو سره سم اپارتمانونه نشته.",
+    "changeFilters": "د نورو پایلو لپاره چاڼونه بدل یا پاک کړئ.",
+    "createFirstApartment": "د لومړي اپارتمان جوړولو لپاره لاندې ودانۍ او پوړ وټاکئ.",
+    "viewDetails": "جزیات وګورئ",
+    "showing": "ښودل کیږي",
+    "of": "څخه",
+    "buildingHelp": "د پوړونو او اپارتمانونو د مدیریت لپاره ودانۍ وټاکئ.",
+    "reset": "بیا تنظیمول",
+    "select": "ټاکل",
+    "waitingBuilding": "د ودانۍ ټاکلو ته منتظر",
+    "waitingFloor": "د پوړ ټاکلو ته منتظر",
+    "manage": "مدیریت",
+    "noBuildingsDesc": "د پوړونو او اپارتمانونو د تنظیم لپاره خپله لومړۍ ودانۍ جوړه کړئ.",
+    "selectBuildingFirst": "د پوړونو د مدیریت لپاره پورته ودانۍ وټاکئ",
+    "selectBuildingHint": "پوړونه په ودانۍ پورې اړه لري. د دوام لپاره یوه وټاکئ.",
+    "noFloorsDesc": "پوړونه یو په یو یا په ډله‌ییز ډول زیات کړئ.",
+    "noApartmentsDesc": "د دې پوړ لومړی اپارتمان زیات کړئ یا څو یوځای جوړ کړئ.",
+    "editBuilding": "ودانۍ سمه کړئ",
+    "requiredFields": "نوم اړین دی",
+    "cancel": "لغوه",
+    "buildingDescPh": "ننوتل، اړخ، یادښتونه…",
+    "editFloor": "پوړ سم کړئ",
+    "editApartment": "اپارتمان سم کړئ",
+    "aptRequired": "د اپارتمان شمېره اړینه ده",
+    "descPh": "لید، ځانګړنې، یادښتونه…",
+    "draftAutoSaved": "مسوده په خپله خوندي او بیا پرانیستل کېږي",
+    "draftSaved": "مسوده په خپله خوندي شوه",
+    "addRowApartment": "د اپارتمان کتار زیات کړئ",
+    "selected": "ټاکل شوی"
   },
   "ApartmentManagementPage": {
     "subtitle": "یوه پروژه وټاکئ، بیا ودانۍ، پوړونه، اپارتمانونه او پلور جوړ کړئ.",
@@ -534,7 +593,8 @@
     "loading": "پروژې بارېږي…",
     "loadError": "پروژې پورته نه شوې.",
     "noProjects": "د لاسرسي وړ پروژه ونه موندل شوه.",
-    "noPermission": "تاسو د اپارتمانونو مدیریت ته د لاسرسي اجازه نه لرئ."
+    "noPermission": "تاسو د اپارتمانونو مدیریت ته د لاسرسي اجازه نه لرئ.",
+    "workspace": "د ملکیت کاري چاپېریال"
   },
   "DashboardApartments": {
     "title": "د اپارتمان پلور عمومي کتنه",
@@ -547,7 +607,9 @@
     "paid": "تادیه شوی",
     "amountSold": "د پلور اندازه",
     "received": "ترلاسه شوي",
-    "outstanding": "پاتې"
+    "outstanding": "پاتې",
+    "cancelled": "لغوه شوی",
+    "cancelledWorth": "د لغوه شوو ارزښت"
   },
   "ApartmentSales": {
     "sellApartment": "اپارتمان پلورل",
@@ -618,7 +680,20 @@
     "customerSignature": "د پېرودونکي لاسلیک",
     "authorizedSignature": "د مسؤل لاسلیک",
     "invoiceFooter": "دا د سیستم له خوا جوړ شوی د اپارتمان د پلور فاکتور دی. له رسمي پلور اسنادو سره یې وساتئ.",
-    "receiptFooter": "دا رسید پورته ښودل شوې تادیه تاییدوي. د اپارتمان د پلور له اسنادو سره یې وساتئ."
+    "receiptFooter": "دا رسید پورته ښودل شوې تادیه تاییدوي. د اپارتمان د پلور له اسنادو سره یې وساتئ.",
+    "saleUpdated": "د اپارتمان پلور تازه شو.",
+    "cancellationReasonRequired": "د لغوه کولو دلیل اړین دی.",
+    "saleCancelled": "د اپارتمان پلور لغوه شو.",
+    "editSale": "پلور سم کړئ",
+    "cancelSale": "پلور لغوه کړئ",
+    "cancelledNotice": "دا پلور لغوه شوی او د فعال پلور او ورکړو په راپورونو کې نه شمېرل کېږي.",
+    "cancellationReason": "د لغوه کولو دلیل",
+    "closeEditSale": "د پلور د سمون فورمه وتړئ",
+    "saveChanges": "بدلونونه خوندي کړئ",
+    "cancelSaleMessage": "دا پلور لغوه شي؟ اپارتمان بیا د پلور وړ کېږي او دا پلور او ورکړې یې له فعالو راپورونو ایستل کېږي.",
+    "keepSale": "پلور وساتئ",
+    "confirmCancellation": "پلور لغوه کړئ",
+    "CANCELLED": "لغوه شوی"
   },
   "ApartmentSalesReport": {
     "manageApartments": "اپارتمانونه اداره / وپلورئ",
@@ -650,7 +725,12 @@
     "noSales": "د اپارتمان پلور ونه موندل شو.",
     "noOutstanding": "پاتې تادیه نشته.",
     "adjustFilters": "فلټرونه پاک یا بدل کړئ.",
-    "recordsAppear": "ثبت شوي پلورونه به دلته ښکاره شي."
+    "recordsAppear": "ثبت شوي پلورونه به دلته ښکاره شي.",
+    "soldAmount": "پلورل شوي",
+    "received": "ترلاسه شوي",
+    "cancelledSales": "لغوه شوي پلورونه",
+    "noPermission": "تاسو د اپارتمانونو د پلور لیدلو واک نه لرئ.",
+    "records": "د فعال پلور ثبتونه"
   },
   "ProjectEditView": {
     "title": "د پروژې سمون",
@@ -1399,7 +1479,9 @@
       "softwareSubscriptions": "Software & Subscriptions",
       "salaries": "Salaries",
       "miscellaneous": "Miscellaneous",
-      "other": "نور"
+      "other": "نور",
+      "repairing": "ترمیمونه",
+      "food_costs": "د خوړو لګښتونه"
     },
     "sortOptions": {
       "dateNewest": "نیټه (تر ټولو نوی)",
@@ -1989,7 +2071,9 @@
     "deleteWorker": "کارګر حذف کول",
     "couldNotLoadWorkerDetails": "د کارګر معلومات ترلاسه نه شول.",
     "deleteConfirmation": "ایا تاسو ډاډه یاست چې {{name}} حذف کړئ؟ دا عمل بېرته نه راګرځي.",
-    "couldNotDeleteWorker": "دا کارګر حذف نه شو. کېدای شي د معاش ریکارډونه ولري."
+    "couldNotDeleteWorker": "دا کارګر حذف نه شو. کېدای شي د معاش ریکارډونه ولري.",
+    "overtimeRate": "د اضافي وخت نرخ",
+    "searchWorkersPlaceholder": "کارګران ولټوئ"
   },
 
   "dailyWorkers": {
@@ -2000,7 +2084,8 @@
       "attendance": "ورځنی حاضري",
       "payroll": "د معاشونو مدیریت",
       "advances": "مخکینۍ تادیه"
-    }
+    },
+    "noPermission": "تاسو د ورځنیو کارګرانو ثبتونو ته د لاسرسي واک نه لرئ."
   },
 
   "AddWorkerModal": {
@@ -2134,5 +2219,14 @@
       "approved": "تأیید شوی",
       "paid": "پرداخت شوی"
     }
-  }
+  },
+  "refresh": "بیا تازه کول",
+  "active": "فعال",
+  "inactive": "غیرفعال",
+  "to": "تر",
+  "constructionWorkers": "ورځني کارګران",
+  "editWorker": "کارګر سمول",
+  "editWorkerAria": "کارګر سمول",
+  "deleteWorker": "کارګر حذف کول",
+  "deleteWorkerAria": "کارګر حذف کول"
 }

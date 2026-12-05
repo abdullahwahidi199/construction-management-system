@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useEffect, useState } from "react";
 import {
   Pencil,
@@ -117,7 +118,7 @@ export default function ProjectEditView({ projectId, open, onClose, onSaved }) {
       setHasChanges(false);
     } catch (err) {
       setError(
-        getFriendlyErrorMessage(err, "The requested item could not be found."),
+        getFriendlyErrorMessage(err, translate("The requested item could not be found.")),
       );
     } finally {
       setFetching(false);
@@ -162,7 +163,7 @@ export default function ProjectEditView({ projectId, open, onClose, onSaved }) {
 
       const payload = sanitizeForm(form);
       await instance.put(`/projects/${projectId}/`, payload);
-      toast.success("Project updated.");
+      toast.success(translate("Project updated."));
       onSaved && onSaved();
     } catch (err) {
       setError(getFriendlyErrorMessage(err, "Unable to save changes."));
@@ -254,7 +255,7 @@ export default function ProjectEditView({ projectId, open, onClose, onSaved }) {
                 onClick={handleClose}
                 disabled={loading}
                 className="w-9 h-9 rounded-lg flex items-center justify-center text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--hover)] transition-colors disabled:opacity-50"
-                aria-label="Close"
+                aria-label={translate("Close")}
               >
                 <X className="w-5 h-5" strokeWidth={2} />
               </button>
@@ -298,7 +299,7 @@ export default function ProjectEditView({ projectId, open, onClose, onSaved }) {
                 <Input
                   label={t("ProjectEditView.projectName")}
                   name="name"
-                  placeholder="e.g., Skyline Towers"
+                  placeholder={translate("e.g., Skyline Towers")}
                   value={form.name}
                   onChange={(v) => handleChange("name", v)}
                   className={fieldHighlight("name")}
@@ -353,7 +354,7 @@ export default function ProjectEditView({ projectId, open, onClose, onSaved }) {
                   >
                     {PROPERTY_TYPE_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
-                        {opt.label}
+                        {translate(opt.label)}
                       </option>
                     ))}
                   </select>
@@ -374,7 +375,7 @@ export default function ProjectEditView({ projectId, open, onClose, onSaved }) {
                   >
                     {STATUS_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
-                        {opt.label}
+                        {translate(opt.label)}
                       </option>
                     ))}
                   </select>
@@ -383,7 +384,7 @@ export default function ProjectEditView({ projectId, open, onClose, onSaved }) {
                 <Input
                   label={t("ProjectEditView.location")}
                   name="location"
-                  placeholder="City, State"
+                  placeholder={translate("City, State")}
                   value={form.location}
                   onChange={(v) => handleChange("location", v)}
                   className={fieldHighlight("location")}
@@ -452,7 +453,7 @@ export default function ProjectEditView({ projectId, open, onClose, onSaved }) {
                       )}`}
                     />
                   </div>
-                  <p className={helperClass}>In USD</p>
+                  <p className={helperClass}>{translate("In USD")}</p>
                 </div>
               </div>
             </section>
@@ -518,7 +519,7 @@ export default function ProjectEditView({ projectId, open, onClose, onSaved }) {
                     type="submit"
                     variant="primary"
                     disabled
-                    title="You do not have permission for this action"
+                    title={translate("You do not have permission for this action")}
                   >
                     {t("ProjectEditView.saveChanges")}
                   </Button>
@@ -536,9 +537,7 @@ export default function ProjectEditView({ projectId, open, onClose, onSaved }) {
                 >
                   {loading ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      Saving…
-                    </>
+                      <Loader2 className="w-4 h-4 animate-spin" />{translate("Saving…")}{" "}</>
                   ) : (
                     <>
                       <Save className="w-4 h-4" strokeWidth={2} />

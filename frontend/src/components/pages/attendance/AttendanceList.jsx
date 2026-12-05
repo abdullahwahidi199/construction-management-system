@@ -1,3 +1,4 @@
+import { translate } from "../../../i18n";
 import React, { useState, useEffect } from "react";
 import useAttendance from "../../../hooks/useAttendance";
 import { Download } from "lucide-react";
@@ -103,7 +104,7 @@ function AttendanceList() {
       link.remove();
 
       window.URL.revokeObjectURL(url);
-      toast.success("Attendance report exported.");
+      toast.success(translate("Attendance report exported."));
     } catch (error) {
       toast.error(t("AttendanceList.pdfDownloadFailed"));
     }
@@ -117,7 +118,7 @@ function AttendanceList() {
     if (!deleteTarget) return;
     try {
       await deleteAttendance(deleteTarget);
-      toast.success("Attendance record deleted.");
+      toast.success(translate("Attendance record deleted."));
       setDeleteTarget(null);
       loadAttendance();
     } catch (err) {
@@ -140,7 +141,7 @@ function AttendanceList() {
     try {
       await updateAttendance(id, editForm);
       setEditingId(null);
-      toast.success("Attendance updated.");
+      toast.success(translate("Attendance updated."));
       loadAttendance();
     } catch (err) {
       // Central axios handling shows the user-facing error.
@@ -208,10 +209,10 @@ function AttendanceList() {
         isOpen={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
         onConfirm={confirmDelete}
-        title="Delete attendance record"
+        title={translate("Delete attendance record")}
         message={t("AttendanceList.deleteConfirmation")}
         loading={loading}
-        confirmLabel="Delete"
+        confirmLabel={translate("Delete")}
       />
       <button
         onClick={handleDownloadAttendancePDF}
@@ -334,7 +335,7 @@ function AttendanceList() {
                 <option value="">{t("AttendanceList.allMonths")}</option>
                 {monthOptions.map((month) => (
                   <option key={month.value} value={month.value}>
-                    {month.label}
+                    {translate(month.label)}
                   </option>
                 ))}
               </select>

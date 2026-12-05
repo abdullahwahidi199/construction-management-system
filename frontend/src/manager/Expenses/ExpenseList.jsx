@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useState, useMemo } from "react";
 import {
   Edit2,
@@ -272,9 +273,7 @@ export default function ExpenseList({
                 <th className="px-4 py-3 text-start text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
                   {t("ExpenseList.type")}
                 </th>
-                <th className="px-4 py-3 text-start text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
-                  Status
-                </th>
+                <th className="px-4 py-3 text-start text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">{translate("Status")}</th>
                 <th
                   className="px-4 py-3 text-start text-xs font-semibold text-[var(--muted)] uppercase tracking-wider cursor-pointer hover:text-[var(--text)]"
                   onClick={() => handleSort("expense_date")}
@@ -331,13 +330,11 @@ export default function ExpenseList({
                             • {expense.expense_type || t("ExpenseList.general")}
                           </p>
                           {expense.contract_label && (
-                            <p className="text-xs text-[var(--muted)] mt-0.5">
-                              Contract: {expense.contract_label}
+                            <p className="text-xs text-[var(--muted)] mt-0.5">{translate("Contract:")}{" "}{expense.contract_label}
                             </p>
                           )}
                           {expense.created_by_name && (
-                            <p className="text-xs text-[var(--muted)] mt-0.5">
-                              Created by {expense.created_by_name}
+                            <p className="text-xs text-[var(--muted)] mt-0.5">{translate("Created by")}{" "}{expense.created_by_name}
                             </p>
                           )}
                         </div>
@@ -347,7 +344,7 @@ export default function ExpenseList({
                       <span className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium bg-gray-500/10 text-gray-600 dark:text-gray-400">
                         {isOfficeExpense(expense) && <Building2 className="h-3.5 w-3.5" />}
                         <span>
-                          {isOfficeExpense(expense) ? "Office" : "Project"} ·{" "}
+                          {isOfficeExpense(expense) ? "Office" : translate("Project")} ·{" "}
                           {expense.expense_type || t("ExpenseList.general")}
                         </span>
                       </span>
@@ -359,7 +356,7 @@ export default function ExpenseList({
                           approvalStyles.approved
                         }`}
                       >
-                        {expense.approval_status || "approved"}
+                        {translate(expense.approval_status || "approved")}
                       </span>
                       {expense.approval_status === "approved" && (
                         <p className="mt-1 text-xs text-[var(--muted)]">
@@ -369,7 +366,7 @@ export default function ExpenseList({
                       )}
                       {expense.approval_status === "rejected" && (
                         <p className="mt-1 max-w-44 truncate text-xs text-[var(--muted)]">
-                          {expense.approval_notes || "Rejected"}
+                          {expense.approval_notes || translate("Rejected")}
                         </p>
                       )}
                     </td>
@@ -422,7 +419,7 @@ export default function ExpenseList({
                           title={
                             expense.approval_status === "approved"
                               ? t("ExpenseList.printReceipt")
-                              : "Expense must be approved before printing."
+                              : translate("Expense must be approved before printing.")
                           }
                         >
                           {printingExpenseId === expense.id ? (
@@ -471,7 +468,7 @@ export default function ExpenseList({
                           approvalStyles.approved
                         }`}
                       >
-                        {expense.approval_status || "approved"}
+                        {translate(expense.approval_status || "approved")}
                       </span>
                     </div>
                     <h3 className="break-words text-base font-semibold leading-6 text-[var(--text)]">
@@ -485,7 +482,7 @@ export default function ExpenseList({
                   </div>
                   <div className="shrink-0 text-end">
                     <p className="text-base font-bold tabular-nums text-[var(--text)]">
-                      {displayAmount.currency === "USD" ? "$" : "AFN "}
+                      {displayAmount.currency === "USD" ? "$" : translate("AFN ")}
                       {displayAmount.value.toLocaleString()}
                     </p>
                     <p className="mt-1 text-xs text-[var(--muted)]">
@@ -506,7 +503,7 @@ export default function ExpenseList({
                       <span className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium ${category.color}`}>
                         {isOfficeExpense(expense) && <Building2 className="h-3.5 w-3.5" />}
                         <span>
-                          {isOfficeExpense(expense) ? "Office" : "Project"} ·{" "}
+                          {isOfficeExpense(expense) ? "Office" : translate("Project")} ·{" "}
                           {expense.expense_type || t("ExpenseList.general")}
                         </span>
                       </span>
@@ -523,9 +520,7 @@ export default function ExpenseList({
                   </div>
                   {expense.contract_label && (
                     <div>
-                      <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
-                        Contract
-                      </dt>
+                      <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">{translate("Contract")}</dt>
                       <dd className="mt-1 break-words text-sm font-medium text-[var(--text)]">
                         {expense.contract_label}
                       </dd>
@@ -533,9 +528,7 @@ export default function ExpenseList({
                   )}
                   {expense.created_by_name && (
                     <div>
-                      <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
-                        Created by
-                      </dt>
+                      <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">{translate("Created by")}</dt>
                       <dd className="mt-1 break-words text-sm font-medium text-[var(--text)]">
                         {expense.created_by_name}
                       </dd>
@@ -543,9 +536,7 @@ export default function ExpenseList({
                   )}
                   {expense.approval_status === "approved" && (
                     <div>
-                      <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
-                        Approved
-                      </dt>
+                      <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">{translate("Approved")}</dt>
                       <dd className="mt-1 break-words text-sm font-medium text-[var(--text)]">
                         {expense.approved_by_name || "-"} ·{" "}
                         {displayDateTime(expense.approved_at)}

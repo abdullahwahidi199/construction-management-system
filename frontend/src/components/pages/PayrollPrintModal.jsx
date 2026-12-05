@@ -1,3 +1,5 @@
+import { translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 import { Printer, X } from "lucide-react";
 import useFetch from "../../hooks/useFetch";
 import { useCalendar } from "../../hooks/useCalendar";
@@ -37,17 +39,18 @@ function formatNumber(value) {
 
 function payrollStatus(payroll) {
   if (hasValue(payroll.payment_status)) return labelize(payroll.payment_status);
-  if (hasValue(payroll.payment_date)) return "Paid";
+  if (hasValue(payroll.payment_date)) return translate("Paid");
   if (numeric(payroll.amount_paid) > 0 && numeric(payroll.balance_due) <= 0) {
-    return "Paid";
+    return translate("Paid");
   }
   if (numeric(payroll.amount_paid) > 0 && numeric(payroll.balance_due) > 0) {
-    return "partially paid";
+    return translate("partially paid");
   }
-  return "Recorded";
+  return translate("Recorded");
 }
 
 function LoadingOrEmptyModal({ loading, onClose }) {
+  useLanguage();
   return (
     <>
       <div className="fixed inset-0 z-[70] bg-black/50" onClick={onClose} />
@@ -66,10 +69,8 @@ function LoadingOrEmptyModal({ loading, onClose }) {
             style={{ borderColor: "var(--border)" }}
           >
             <div>
-              <h2 className="text-lg font-semibold">Employee Payroll Receipt</h2>
-              <p className="text-sm" style={{ color: "var(--muted)" }}>
-                Payroll print preview
-              </p>
+              <h2 className="text-lg font-semibold">{translate("Employee Payroll Receipt")}</h2>
+              <p className="text-sm" style={{ color: "var(--muted)" }}>{translate("Payroll print preview")}</p>
             </div>
             <div className="flex w-full items-center gap-2 sm:w-auto">
               <button
@@ -78,14 +79,12 @@ function LoadingOrEmptyModal({ loading, onClose }) {
                 className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white opacity-50 sm:flex-none"
                 style={{ backgroundColor: "var(--primary)" }}
               >
-                <Printer className="h-4 w-4" />
-                Print
-              </button>
+                <Printer className="h-4 w-4" />{translate("Print")}</button>
               <button
                 type="button"
                 onClick={onClose}
                 className="inline-flex h-12 w-12 items-center justify-center rounded-lg hover:bg-[var(--hover)]"
-                aria-label="Close receipt"
+                aria-label={translate("Close receipt")}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -96,14 +95,10 @@ function LoadingOrEmptyModal({ loading, onClose }) {
             {loading ? (
               <div className="flex flex-col items-center gap-3">
                 <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--primary)] border-t-transparent" />
-                <p className="text-sm text-[var(--muted)]">
-                  Loading payroll data...
-                </p>
+                <p className="text-sm text-[var(--muted)]">{translate("Loading payroll data...")}</p>
               </div>
             ) : (
-              <p className="text-sm text-[var(--muted)]">
-                No payroll data found.
-              </p>
+              <p className="text-sm text-[var(--muted)]">{translate("No payroll data found.")}</p>
             )}
           </div>
         </div>
@@ -113,6 +108,7 @@ function LoadingOrEmptyModal({ loading, onClose }) {
 }
 
 export default function PayrollPrintModal({ isOpen, onClose, payrollID }) {
+  useLanguage();
   const { formatDate, parseDate } = useCalendar("payroll");
   const { data: payroll, loading } = useFetch(
     isOpen && payrollID ? `/payrolls/${payrollID}/` : null,
@@ -144,7 +140,7 @@ export default function PayrollPrintModal({ isOpen, onClose, payrollID }) {
   const getPeriodLabel = (start, end) => {
     if (!hasValue(start)) return EMPTY_VALUE;
     return hasValue(end)
-      ? `${displayDate(start)} to ${displayDate(end)}`
+      ? translate("{{start}} to {{end}}", { "start": displayDate(start), "end": displayDate(end) })
       : displayDate(start);
   };
 
@@ -180,9 +176,9 @@ export default function PayrollPrintModal({ isOpen, onClose, payrollID }) {
   );
   const notes = [
     payroll.amount_in_words
-      ? `Amount in words: ${payroll.amount_in_words}`
+      ? translate("Amount in words: {{amount}}", { "amount": payroll.amount_in_words })
       : "",
-    payroll.notes ? `Notes: ${payroll.notes}` : "",
+    payroll.notes ? translate("Notes: {{notes}}", { "notes": payroll.notes }) : "",
   ]
     .filter(Boolean)
     .join(" | ");
@@ -191,7 +187,7 @@ export default function PayrollPrintModal({ isOpen, onClose, payrollID }) {
     <PrintableReceiptModal
       isOpen={isOpen}
       onClose={onClose}
-      title="Employee Payroll Receipt"
+      title={translate("Employee Payroll Receipt")}
       subtitle={payroll.project_name || payroll.employee_name || "Payroll payment"}
       receiptNumber={receiptNumber}
       receiptDate={displayDate(payroll.payment_date || payroll.payroll_period_end)}
@@ -200,52 +196,52 @@ export default function PayrollPrintModal({ isOpen, onClose, payrollID }) {
       amount={netPay}
       currency={currency}
       details={[
-        { label: "Employee", value: payroll.employee_name },
-        { label: "Employee ID", value: payroll.employee_id },
-        { label: "Position", value: payroll.position },
-        { label: "Project", value: payroll.project_name || "General" },
-        { label: "Payroll Period", value: periodLabel },
-        { label: "Payment Date", value: displayDate(payroll.payment_date) },
-        { label: "Payment Method", value: labelize(payroll.payment_method) },
-        { label: "Status", value: payrollStatus(payroll) },
+        { label: translate("Employee"), value: payroll.employee_name },
+        { label: translate("Employee ID"), value: payroll.employee_id },
+        { label: translate("Position"), value: payroll.position },
+        { label: translate("Project"), value: payroll.project_name || translate("General") },
+        { label: translate("Payroll Period"), value: periodLabel },
+        { label: translate("Payment Date"), value: displayDate(payroll.payment_date) },
+        { label: translate("Payment Method"), value: labelize(payroll.payment_method) },
+        { label: translate("Status"), value: payrollStatus(payroll) },
         {
-          label: "Payroll ID",
+          label: translate("Payroll ID"),
           value: payrollIdentifier ? `#${payrollIdentifier}` : EMPTY_VALUE,
         },
       ]}
       sections={[
         {
-          title: "Payroll Breakdown",
+          title: translate("Payroll Breakdown"),
           rows: [
-            { label: "Days Worked", value: formatNumber(daysWorked) },
-            { label: "Basic Salary", value: formatMoney(payroll.basic_salary, currency) },
-            { label: "Hourly Rate", value: formatMoney(hourlyRate, currency) },
-            { label: "Overtime Hours", value: formatNumber(payroll.overtime_hours) },
-            { label: "Overtime Amount", value: formatMoney(payroll.overtime_amount, currency) },
-            { label: "Bonus", value: formatMoney(payroll.bonus, currency) },
-            { label: "Allowances", value: formatMoney(payroll.allowances, currency) },
-            { label: "Gross Pay", value: formatMoney(grossPay, currency) },
-            { label: "Tax Deducted", value: formatMoney(payroll.tax_deducted, currency) },
-            { label: "Other Deductions", value: formatMoney(payroll.deductions, currency) },
+            { label: translate("Days Worked"), value: formatNumber(daysWorked) },
+            { label: translate("Basic Salary"), value: formatMoney(payroll.basic_salary, currency) },
+            { label: translate("Hourly Rate"), value: formatMoney(hourlyRate, currency) },
+            { label: translate("Overtime Hours"), value: formatNumber(payroll.overtime_hours) },
+            { label: translate("Overtime Amount"), value: formatMoney(payroll.overtime_amount, currency) },
+            { label: translate("Bonus"), value: formatMoney(payroll.bonus, currency) },
+            { label: translate("Allowances"), value: formatMoney(payroll.allowances, currency) },
+            { label: translate("Gross Pay"), value: formatMoney(grossPay, currency) },
+            { label: translate("Tax Deducted"), value: formatMoney(payroll.tax_deducted, currency) },
+            { label: translate("Other Deductions"), value: formatMoney(payroll.deductions, currency) },
             {
-              label: "Advance Deductions",
+              label: translate("Advance Deductions"),
               value: formatMoney(payroll.advance_deductions, currency),
             },
-            { label: "Total Deductions", value: formatMoney(totalDeductions, currency) },
-            { label: "Amount Paid", value: formatMoney(payroll.amount_paid, currency) },
-            { label: "Balance Due", value: formatMoney(payroll.balance_due, currency) },
-            { label: "Net Pay", value: formatMoney(netPay, currency) },
+            { label: translate("Total Deductions"), value: formatMoney(totalDeductions, currency) },
+            { label: translate("Amount Paid"), value: formatMoney(payroll.amount_paid, currency) },
+            { label: translate("Balance Due"), value: formatMoney(payroll.balance_due, currency) },
+            { label: translate("Net Pay"), value: formatMoney(netPay, currency) },
           ],
         },
       ]}
       notes={notes}
       signatures={[
-        "Prepared By",
-        "Approved By",
+        translate("Prepared By"),
+        translate("Approved By"),
         "Paid By",
         "Employee Signature",
       ]}
-      footer="This is a system-generated payroll receipt. Keep it with the payment records."
+      footer={translate("This is a system-generated payroll receipt. Keep it with the payment records.")}
     />
   );
 }

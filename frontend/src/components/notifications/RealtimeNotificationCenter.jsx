@@ -1,3 +1,5 @@
+import { translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 import {
   createContext,
   useCallback,
@@ -45,6 +47,7 @@ export function useRealtimeNotifications() {
 }
 
 export default function RealtimeNotificationCenter({ children }) {
+  useLanguage();
   const { permissions = [], user } = useAuth();
   const navigate = useNavigate();
   const [toasts, setToasts] = useState([]);
@@ -199,13 +202,9 @@ export default function RealtimeNotificationCenter({ children }) {
       playApprovalSound();
       pushToast({
         id: eventId,
-        title: "New Expense Approval Request",
-        primaryText: `Expense #${payload.serial_number} - ${
-          payload.project_name || "-"
-        }`,
-        secondaryText: `Submitted by ${
-          payload.created_by_name || "-"
-        } - ${formatAmount(payload)} - ${formatTime(payload.created_at)}`,
+        title: translate("New Expense Approval Request"),
+        primaryText: translate("Expense #{{number}} - {{project}}", { "number": payload.serial_number, "project": payload.project_name || "-" }),
+        secondaryText: translate("Submitted by {{name}} - {{amount}} - {{time}}", { "name": payload.created_by_name || "-", "amount": formatAmount(payload), "time": formatTime(payload.created_at) }),
         actionLabel: "Review",
         actionPath: `/manager/expense-approvals?expense=${payload.expense_id}`,
       });
@@ -263,15 +262,13 @@ export default function RealtimeNotificationCenter({ children }) {
                 onClick={() => removeToast(toast.id)}
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-[var(--muted)] hover:bg-[var(--hover)] hover:text-[var(--text)]"
               >
-                <X className="h-3.5 w-3.5" />
-                Close
-              </button>
+                <X className="h-3.5 w-3.5" />{translate("Close")}</button>
               <button
                 type="button"
                 onClick={() => openToastAction(toast)}
                 className="inline-flex min-h-10 items-center rounded-lg bg-[var(--primary)] px-3 text-xs font-semibold text-white hover:opacity-90"
               >
-                {toast.actionLabel || "Open"}
+                {toast.actionLabel || translate("Open")}
               </button>
             </div>
           </div>

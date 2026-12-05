@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useState } from "react";
 import instance from "../../api/axiosInstance";
 import Loading from "../common/Loading";
@@ -66,7 +67,7 @@ export default function EmployeeCard({ employee, onEdit, onView, onDelete }) {
             {t("EmployeeCard.department")}
           </span>
           <span style={{ color: "var(--text)" }}>
-            {employee.get_department_display || employee.department}
+            {translate(employee.get_department_display || employee.department)}
           </span>
         </div>
         <div className="flex justify-between text-sm">
@@ -76,17 +77,17 @@ export default function EmployeeCard({ employee, onEdit, onView, onDelete }) {
           <span style={{ color: "var(--text)" }}>{employee.position}</span>
         </div>
         <div className="flex justify-between gap-3 text-sm">
-          <span style={{ color: "var(--muted)" }}>Type</span>
+          <span style={{ color: "var(--muted)" }}>{translate("Type")}</span>
           <span className="text-right" style={{ color: "var(--text)" }}>
-            {employee.employment_type_display ||
+            {translate(employee.employment_type_display ||
               (employee.employment_type === "PROJECT"
-                ? "Project Employee"
-                : "Office Employee")}
+                ? translate("Project Employee")
+                : translate("Office Employee")))}
           </span>
         </div>
         {employee.employment_type === "PROJECT" && (
           <div className="flex justify-between gap-3 text-sm">
-            <span style={{ color: "var(--muted)" }}>Project</span>
+            <span style={{ color: "var(--muted)" }}>{translate("Project")}</span>
             <span className="text-right" style={{ color: "var(--text)" }}>
               {employee.project_name || "-"}
             </span>
@@ -142,7 +143,7 @@ export default function EmployeeCard({ employee, onEdit, onView, onDelete }) {
           }}
         >
           <Trash2 size={16} />
-          {t("EmployeeCard.delete") || "Delete"}
+          {t("EmployeeCard.delete") || translate("Delete")}
         </button>
       </div>
     </div>

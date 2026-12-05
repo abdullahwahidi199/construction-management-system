@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 // src/components/contracts/SubcontractorFormModal.jsx
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
@@ -139,7 +140,7 @@ export default function SubcontractorFormModal({
                 type="button"
                 onClick={onClose}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-lg hover:bg-[var(--hover)] text-[var(--text)] sm:h-9 sm:w-9"
-                aria-label="Close"
+                aria-label={translate("Close")}
               >
                 <X size={20} />
               </button>
@@ -289,7 +290,7 @@ export default function SubcontractorFormModal({
                     type="submit"
                     variant="primary"
                     disabled
-                    title="You do not have permission for this action"
+                    title={translate("You do not have permission for this action")}
                   >
                     {isEdit
                       ? t("SubcontractorFormModal.buttons.update_permission")

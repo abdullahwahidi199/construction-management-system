@@ -1,3 +1,4 @@
+import { translate } from "../i18n";
 import { useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import instance from "../api/axiosInstance";
@@ -101,7 +102,7 @@ export default function UserManagement() {
       await instance.patch(`auth/users/${user.id}/`, {
         is_active: !user.is_active,
       });
-      toast.success(!user.is_active ? "User enabled." : "User disabled.");
+      toast.success(!user.is_active ? translate("User enabled.") : translate("User disabled."));
       await load();
     } catch (err) {
       toast.error(getFriendlyErrorMessage(err, "Unable to save changes."));
@@ -230,7 +231,7 @@ export default function UserManagement() {
                     >
                       {roles.map((role) => (
                         <option key={role.value} value={role.value}>
-                          {role.label}
+                          {translate(role.label)}
                         </option>
                       ))}
                     </select>
@@ -365,7 +366,7 @@ export default function UserManagement() {
                   >
                     {roles.map((role) => (
                       <option key={role.value} value={role.value}>
-                        {role.label}
+                        {translate(role.label)}
                       </option>
                     ))}
                   </select>
@@ -439,6 +440,7 @@ export default function UserManagement() {
    EDIT USER MODAL
 ========================= */
 function EditUserModal({ user, roles, onClose, onUpdated, t }) {
+  useLanguage();
   const [form, setForm] = useState({
     username: user.username || "",
     email: user.email || "",
@@ -485,7 +487,7 @@ function EditUserModal({ user, roles, onClose, onUpdated, t }) {
         });
       }
 
-      toast.success("User updated.");
+      toast.success(translate("User updated."));
       onUpdated();
     } catch (err) {
       setError(getFriendlyErrorMessage(err, t("common.error")));
@@ -549,7 +551,7 @@ function EditUserModal({ user, roles, onClose, onUpdated, t }) {
             disabled={saving}
             className="inline-flex h-11 w-11 items-center justify-center rounded-lg transition hover:bg-[var(--hover)]"
             style={{ color: "var(--text)" }}
-            aria-label="Close"
+            aria-label={translate("Close")}
           >
             <CloseIcon />
           </button>
@@ -612,7 +614,7 @@ function EditUserModal({ user, roles, onClose, onUpdated, t }) {
               >
                 {roles.map((role) => (
                   <option key={role.value} value={role.value}>
-                    {role.label}
+                    {translate(role.label)}
                   </option>
                 ))}
               </select>
@@ -748,6 +750,7 @@ function CreateUserModal({
   createError,
   t,
 }) {
+  useLanguage();
   const [form, setForm] = useState({
     username: "",
     email: "",
@@ -777,7 +780,7 @@ function CreateUserModal({
         password: form.password,
         role: form.role,
       });
-      toast.success("User created.");
+      toast.success(translate("User created."));
       onCreated();
     } catch (err) {
       setLocalError(getFriendlyErrorMessage(err, t("common.error")));
@@ -845,7 +848,7 @@ function CreateUserModal({
             disabled={creating}
             className="inline-flex h-11 w-11 items-center justify-center rounded-lg transition hover:bg-[var(--hover)]"
             style={{ color: "var(--text)" }}
-            aria-label="Close"
+            aria-label={translate("Close")}
           >
             <CloseIcon />
           </button>
@@ -905,7 +908,7 @@ function CreateUserModal({
               >
                 {roles.map((role) => (
                   <option key={role.value} value={role.value}>
-                    {role.label}
+                    {translate(role.label)}
                   </option>
                 ))}
               </select>

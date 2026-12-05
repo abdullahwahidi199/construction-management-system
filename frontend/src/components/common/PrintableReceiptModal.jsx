@@ -1,3 +1,5 @@
+import { getLanguage, translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 import { useMemo } from "react";
 import { Printer, X } from "lucide-react";
 import useBodyScrollLock from "../../hooks/useBodyScrollLock";
@@ -33,7 +35,7 @@ function formatMoney(amount, currency) {
 
 function normalizedRows(rows = []) {
   return rows.map((row) => ({
-    label: text(row.label),
+    label: text(translate(row.label)),
     value: text(row.value),
   }));
 }
@@ -43,7 +45,7 @@ function renderPrintRows(rows) {
     .map(
       (row) => `
         <div class="info-cell">
-          <div class="label">${escapeHtml(row.label)}</div>
+          <div class="label">${escapeHtml(translate(row.label))}</div>
           <div class="value">${escapeHtml(row.value)}</div>
         </div>
       `,
@@ -58,7 +60,7 @@ function renderPrintSections(sections = []) {
         .map(
           (row) => `
             <tr>
-              <td>${escapeHtml(row.label)}</td>
+              <td>${escapeHtml(translate(row.label))}</td>
               <td>${escapeHtml(row.value)}</td>
             </tr>
           `,
@@ -66,7 +68,7 @@ function renderPrintSections(sections = []) {
         .join("");
       return `
         <section class="section">
-          <h2>${escapeHtml(section.title)}</h2>
+          <h2>${escapeHtml(translate(section.title))}</h2>
           <table>${rows}</table>
         </section>
       `;
@@ -77,7 +79,7 @@ function renderPrintSections(sections = []) {
 function normalizedTableColumns(columns = []) {
   return columns.map((column) => ({
     key: text(column.key),
-    label: text(column.label),
+    label: text(translate(column.label)),
     align: column.align || "left",
   }));
 }
@@ -98,7 +100,7 @@ function renderPrintTables(tables = []) {
         .map(
           (column) => `
             <th class="${column.align === "right" ? "numeric" : ""}">
-              ${escapeHtml(column.label)}
+              ${escapeHtml(translate(column.label))}
             </th>
           `,
         )
@@ -120,7 +122,7 @@ function renderPrintTables(tables = []) {
 
       return `
         <section class="section">
-          <h2>${escapeHtml(table.title)}</h2>
+          <h2>${escapeHtml(translate(table.title))}</h2>
           <table class="data-table">
             <thead><tr>${header}</tr></thead>
             <tbody>${body}</tbody>
@@ -137,7 +139,7 @@ function renderPrintSignatures(signatures = []) {
       (signature) => `
         <div class="signature">
           <div class="line"></div>
-          <div class="role">${escapeHtml(signature)}</div>
+          <div class="role">${escapeHtml(translate(signature))}</div>
         </div>
       `,
     )
@@ -149,11 +151,11 @@ export default function PrintableReceiptModal({
   onClose,
   title,
   subtitle,
-  numberLabel = "Receipt No.",
+  numberLabel = translate("Receipt No."),
   receiptNumber,
   receiptDate,
   status,
-  amountLabel = "Amount",
+  amountLabel = translate("Amount"),
   amount,
   currency,
   details = [],
@@ -161,8 +163,9 @@ export default function PrintableReceiptModal({
   tables = [],
   notes,
   signatures = [],
-  footer = "This is a system-generated receipt. Keep it with the payment records.",
+  footer = translate("This is a system-generated receipt. Keep it with the payment records."),
 }) {
+  useLanguage();
   useBodyScrollLock(isOpen);
   const { company } = useCompany();
 
@@ -179,9 +182,9 @@ export default function PrintableReceiptModal({
 
     printWindow.document.write(`
       <!DOCTYPE html>
-      <html>
+      <html lang="${getLanguage()}" dir="${getLanguage() === "en" ? "ltr" : "rtl"}">
       <head>
-        <title>${escapeHtml(title)} ${escapeHtml(receiptNumber)}</title>
+        <title>${escapeHtml(translate(title))} ${escapeHtml(receiptNumber)}</title>
         <style>
           * { box-sizing: border-box; }
           body {
@@ -218,7 +221,7 @@ export default function PrintableReceiptModal({
             text-transform: uppercase;
             letter-spacing: 0.8px;
           }
-          .meta { text-align: right; min-width: 210px; }
+          .meta { text-align: end; min-width: 210px; }
           .meta .number {
             font-size: 20px;
             font-weight: 800;
@@ -322,7 +325,7 @@ export default function PrintableReceiptModal({
             color: #374151;
             font-size: 10px;
             font-weight: 800;
-            text-align: left;
+            text-align: start;
             text-transform: uppercase;
             letter-spacing: 0.5px;
           }
@@ -386,16 +389,16 @@ export default function PrintableReceiptModal({
             title,
             subtitle,
             metaHtml: `
-              <div class="small">${escapeHtml(numberLabel)}</div>
+              <div class="small">${escapeHtml(translate(numberLabel))}</div>
               <div class="number">${escapeHtml(receiptNumber)}</div>
               <div class="small">${escapeHtml(receiptDate)}</div>
-              <div class="status">${escapeHtml(status)}</div>
+              <div class="status">${escapeHtml(translate(status))}</div>
             `,
           })}
           <section class="amount-box">
             <div>
-              <div class="label">${escapeHtml(amountLabel)}</div>
-              <div>Currency: ${escapeHtml(currency || EMPTY_VALUE)}</div>
+              <div class="label">${escapeHtml(translate(amountLabel))}</div>
+              <div>${escapeHtml(translate("Currency"))}: ${escapeHtml(currency || EMPTY_VALUE)}</div>
             </div>
             <div class="amount">${escapeHtml(amountText)}</div>
           </section>
@@ -435,7 +438,7 @@ export default function PrintableReceiptModal({
             style={{ borderColor: "var(--border)" }}
           >
             <div>
-              <h2 className="text-lg font-semibold">{title}</h2>
+              <h2 className="text-lg font-semibold">{translate(title)}</h2>
               <p className="text-sm" style={{ color: "var(--muted)" }}>
                 {receiptNumber}
               </p>
@@ -447,14 +450,12 @@ export default function PrintableReceiptModal({
                 className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white sm:flex-none"
                 style={{ backgroundColor: "var(--primary)" }}
               >
-                <Printer className="h-4 w-4" />
-                Print
-              </button>
+                <Printer className="h-4 w-4" />{translate("Print")}</button>
               <button
                 type="button"
                 onClick={onClose}
                 className="inline-flex h-12 w-12 items-center justify-center rounded-lg hover:bg-[var(--hover)]"
-                aria-label="Close receipt"
+                aria-label={translate("Close receipt")}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -464,15 +465,15 @@ export default function PrintableReceiptModal({
           <div className="flex-1 overflow-auto bg-[var(--bg)] p-4 mobile-scrollbar sm:p-5">
             <div className="mx-auto max-w-3xl rounded-lg bg-white p-4 text-slate-900 shadow-sm sm:p-7">
               <PrintBrandHeader
-                title={title}
-                subtitle={subtitle}
+                title={translate(title)}
+                subtitle={translate(subtitle)}
                 meta={
                   <div className="text-right">
-                  <p className="text-xs text-slate-500">{numberLabel}</p>
+                  <p className="text-xs text-slate-500">{translate(numberLabel)}</p>
                   <p className="text-lg font-extrabold">{receiptNumber}</p>
                   <p className="text-xs text-slate-500">{receiptDate}</p>
                   <p className="mt-2 inline-flex rounded-full border border-slate-900 px-3 py-1 text-[11px] font-bold uppercase">
-                    {status}
+                    {translate(status)}
                   </p>
                 </div>
                 }
@@ -481,10 +482,9 @@ export default function PrintableReceiptModal({
               <div className="mb-5 flex flex-col gap-3 rounded-lg bg-slate-900 px-5 py-4 text-white sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wide text-slate-300">
-                    {amountLabel}
+                    {translate(amountLabel)}
                   </p>
-                  <p className="text-xs text-slate-300">
-                    Currency: {currency || EMPTY_VALUE}
+                  <p className="text-xs text-slate-300">{translate("Currency:")}{" "}{currency || EMPTY_VALUE}
                   </p>
                 </div>
                 <p className="text-2xl font-black">{amountText}</p>
@@ -497,7 +497,7 @@ export default function PrintableReceiptModal({
                     className="min-h-[68px] border-b border-r border-slate-200 p-3"
                   >
                     <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">
-                      {row.label}
+                      {translate(row.label)}
                     </p>
                     <p className="text-sm font-semibold">{row.value}</p>
                   </div>
@@ -505,18 +505,18 @@ export default function PrintableReceiptModal({
               </div>
 
               {sections.map((section) => (
-                <div key={section.title} className="mb-5">
+                <div key={translate(section.title)} className="mb-5">
                   <h3 className="mb-2 border-b border-slate-300 pb-1 text-xs font-extrabold uppercase tracking-wide text-slate-700">
-                    {section.title}
+                    {translate(section.title)}
                   </h3>
                   <div className="overflow-hidden rounded-lg border border-slate-200">
                     {normalizedRows(section.rows).map((row) => (
                       <div
-                        key={`${section.title}-${row.label}`}
+                        key={`${translate(section.title)}-${row.label}`}
                         className="grid grid-cols-1 border-b border-slate-200 last:border-b-0 sm:grid-cols-[38%_1fr]"
                       >
                         <div className="bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-500">
-                          {row.label}
+                          {translate(row.label)}
                         </div>
                         <div className="px-3 py-2 text-sm font-semibold">
                           {row.value}
@@ -532,9 +532,9 @@ export default function PrintableReceiptModal({
                 const rows = normalizedTableRows(table.rows);
 
                 return (
-                  <div key={table.title} className="mb-5">
+                  <div key={translate(table.title)} className="mb-5">
                     <h3 className="mb-2 border-b border-slate-300 pb-1 text-xs font-extrabold uppercase tracking-wide text-slate-700">
-                      {table.title}
+                      {translate(table.title)}
                     </h3>
                     <div className="overflow-x-auto rounded-lg border border-slate-200">
                       <table className="w-full min-w-[620px] border-collapse text-sm">
@@ -547,7 +547,7 @@ export default function PrintableReceiptModal({
                                   column.align === "right" ? "text-right" : ""
                                 }`}
                               >
-                                {column.label}
+                                {translate(column.label)}
                               </th>
                             ))}
                           </tr>
@@ -555,14 +555,14 @@ export default function PrintableReceiptModal({
                         <tbody>
                           {rows.map((row, rowIndex) => (
                             <tr
-                              key={`${table.title}-${rowIndex}`}
+                              key={`${translate(table.title)}-${rowIndex}`}
                               className={`border-t border-slate-200 ${
                                 row.isSummary ? "bg-slate-50 font-extrabold" : ""
                               }`}
                             >
                               {columns.map((column) => (
                                 <td
-                                  key={`${table.title}-${rowIndex}-${column.key}`}
+                                  key={`${translate(table.title)}-${rowIndex}-${column.key}`}
                                   className={`px-3 py-2 ${
                                     column.align === "right" ? "text-right" : ""
                                   }`}
@@ -587,10 +587,10 @@ export default function PrintableReceiptModal({
 
               <div className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-4">
                 {signatures.map((signature) => (
-                  <div key={signature} className="text-center">
+                  <div key={translate(signature)} className="text-center">
                     <div className="mb-2 h-12 border-b border-slate-900" />
                     <p className="text-[11px] font-extrabold uppercase tracking-wide">
-                      {signature}
+                      {translate(signature)}
                     </p>
                   </div>
                 ))}

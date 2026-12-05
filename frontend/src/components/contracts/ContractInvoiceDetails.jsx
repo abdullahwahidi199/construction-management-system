@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 // src/components/contracts/ContractInvoiceDetails.jsx
 import React, { useState, useCallback, useRef, useEffect } from "react";
 import useFetch from "../../hooks/useFetch";
@@ -428,6 +429,7 @@ export default function ContractInvoiceDetails({ id, onClose, currency }) {
 
 // Reusable detail row component
 function DetailItem({ label, value }) {
+  useLanguage();
   return (
     <div>
       <span
@@ -441,7 +443,7 @@ function DetailItem({ label, value }) {
           letterSpacing: "0.03em",
         }}
       >
-        {label}
+        {translate(label)}
       </span>
       <span
         style={{

@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useState, useEffect } from "react";
 import {
   Wallet,
@@ -136,7 +137,7 @@ export default function ExpensesMain({ dataEntryMode = false }) {
     try {
       await deleteData(`expenses/${id}/`);
       refetch();
-      toast.success("Expense deleted.");
+      toast.success(translate("Expense deleted."));
     } catch (err) {
       // Central axios handling shows the user-facing error.
     }
@@ -149,7 +150,7 @@ export default function ExpensesMain({ dataEntryMode = false }) {
       if (response.status === 202 || response.data?.edit_request) {
         toast.success("Expense edit submitted for approval.");
       } else {
-        toast.success("Expense updated.");
+        toast.success(translate("Expense updated."));
       }
     } catch (err) {
       // Central axios handling shows the user-facing error.
@@ -158,7 +159,7 @@ export default function ExpensesMain({ dataEntryMode = false }) {
 
   const handleExportPdf = async () => {
     if (filterStatus && filterStatus !== "approved") {
-      toast.error("Only approved expenses can be exported.");
+      toast.error(translate("Only approved expenses can be exported."));
       return;
     }
 
@@ -181,7 +182,7 @@ export default function ExpensesMain({ dataEntryMode = false }) {
       link.click();
       link.remove();
       window.URL.revokeObjectURL(url);
-      toast.success("Expense report exported.");
+      toast.success(translate("Expense report exported."));
     } catch (error) {
       // Central axios handling shows the user-facing error.
     }
@@ -409,7 +410,7 @@ export default function ExpensesMain({ dataEntryMode = false }) {
             onClick={handleExportPdf}
             disabled={exportBlocked}
             title={
-              exportBlocked ? "Only approved expenses can be exported." : ""
+              exportBlocked ? translate("Only approved expenses can be exported.") : ""
             }
             leftIcon={<Download className="h-4 w-4" />}
           >
@@ -621,7 +622,7 @@ export default function ExpensesMain({ dataEntryMode = false }) {
             >
               {sortOptions.map((opt) => (
                 <option key={opt.value} value={opt.value}>
-                  {opt.label}
+                  {translate(opt.label)}
                 </option>
               ))}
             </select>
@@ -699,7 +700,7 @@ export default function ExpensesMain({ dataEntryMode = false }) {
                 <option value="">{t("ExpensesMain.filters.type.all")}</option>
                 {visibleExpenseTypes.map((type) => (
                   <option key={type.value} value={type.value}>
-                    {type.label}
+                    {translate(type.label)}
                   </option>
                 ))}
               </select>
@@ -707,9 +708,7 @@ export default function ExpensesMain({ dataEntryMode = false }) {
 
             {/* Approval Status Filter */}
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[var(--muted)]">
-                Approval Status
-              </label>
+              <label className="mb-1.5 block text-xs font-medium text-[var(--muted)]">{translate("Approval Status")}</label>
               <select
                 value={filterStatus}
                 onChange={(e) => {
@@ -718,10 +717,10 @@ export default function ExpensesMain({ dataEntryMode = false }) {
                 }}
                 className="h-10 w-full appearance-none rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] transition-all focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20 cursor-pointer"
               >
-                <option value="">All statuses</option>
-                <option value="approved">Approved</option>
-                <option value="pending">Pending</option>
-                <option value="rejected">Rejected</option>
+                <option value="">{translate("All statuses")}</option>
+                <option value="approved">{translate("Approved")}</option>
+                <option value="pending">{translate("Pending")}</option>
+                <option value="rejected">{translate("Rejected")}</option>
               </select>
             </div>
 
@@ -817,7 +816,7 @@ export default function ExpensesMain({ dataEntryMode = false }) {
             {filterScope && (
               <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--primary)]/10 px-2.5 py-1 text-xs font-medium text-[var(--primary)]">
                 {t("ExpensesMain.activeFilters.scope")}{" "}
-                {filterScope === "office" ? "Office" : "Project"}
+                {filterScope === "office" ? "Office" : translate("Project")}
                 <button
                   onClick={() => {
                     setFilterScope("");
@@ -843,8 +842,7 @@ export default function ExpensesMain({ dataEntryMode = false }) {
               </span>
             )}
             {filterStatus && (
-              <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--primary)]/10 px-2.5 py-1 text-xs font-medium text-[var(--primary)]">
-                Status {filterStatus}
+              <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--primary)]/10 px-2.5 py-1 text-xs font-medium text-[var(--primary)]">{translate("Status")}{" "}{filterStatus}
                 <button
                   onClick={() => setFilterStatus("")}
                   className="ms-1 hover:text-[var(--primary)]/70"

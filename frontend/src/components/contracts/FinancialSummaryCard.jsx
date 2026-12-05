@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 // src/components/contracts/FinancialSummaryCard.jsx
 import Card from "../ui/Card";
 import {
@@ -17,6 +18,7 @@ function SummaryItem({
   currency,
   color = "var(--primary)",
 }) {
+  useLanguage();
   const hasValue = value !== null && value !== undefined && value !== "";
   const formatter = new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -33,7 +35,7 @@ function SummaryItem({
         <Icon size={20} style={{ color }} />
       </div>
       <div className="min-w-0">
-        <p className="text-xs text-[var(--muted)] truncate">{label}</p>
+        <p className="text-xs text-[var(--muted)] truncate">{translate(label)}</p>
         <p className="text-lg font-bold text-[var(--text)] mt-0.5">
           {hasValue ? formatter.format(value) : "-"}
         </p>

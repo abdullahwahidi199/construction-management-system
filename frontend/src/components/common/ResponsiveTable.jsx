@@ -1,3 +1,5 @@
+import { translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 function cx(...classes) {
   return classes.filter(Boolean).join(" ");
 }
@@ -6,10 +8,11 @@ const emptyRender = (value) =>
   value === null || value === undefined || value === "" ? "-" : value;
 
 function MobileField({ label, children, align = "start" }) {
+  useLanguage();
   return (
     <div className={cx("min-w-0", align === "end" && "text-end")}>
       <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
-        {label}
+        {translate(label)}
       </dt>
       <dd className="mt-1 break-words text-sm font-medium text-[var(--text)]">
         {children}

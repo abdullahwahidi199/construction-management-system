@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useState } from "react";
 import { Edit, Trash2, DollarSign, Printer } from "lucide-react";
 import { useLanguage } from "../../hooks/useLanguage";
@@ -133,7 +134,7 @@ export default function PaymentTable({
       return {
         date: displayDate(historyPayment),
         type: paymentTypeLabel(historyPayment),
-        reference: isReceiptPayment ? `${reference} (this receipt)` : reference,
+        reference: isReceiptPayment ? translate("{{reference}} (this receipt)", { "reference": reference }) : reference,
         amount: formatAmount(historyPayment.amount, paymentCurrency(historyPayment)),
         running_total: formatAmount(runningTotal, currencyCode),
       };
@@ -178,7 +179,7 @@ export default function PaymentTable({
     );
 
     return {
-      title: "Contract Payment Receipt",
+      title: translate("Contract Payment Receipt"),
       subtitle: contractTitle,
       receiptNumber:
         payment.reference_number || `CP-${String(payment.id || "").padStart(6, "0")}`,
@@ -188,42 +189,42 @@ export default function PaymentTable({
       amount: payment.amount,
       currency: currencyCode,
       details: [
-        { label: "Contract No.", value: contractNumber },
-        { label: "Contract Title", value: contractTitle },
-        { label: "Project", value: projectName },
-        { label: "Subcontractor", value: subcontractorName },
-        { label: "Payment Type", value: paymentTypeLabel(payment) },
-        { label: "Payment Date", value: displayDate(payment) },
-        { label: "Reference", value: payment.reference_number || "-" },
-        { label: "Recorded At", value: formatDateTime(payment.created_at) || "-" },
-        { label: "Payment ID", value: payment.id ? `#${payment.id}` : "-" },
+        { label: translate("Contract No."), value: contractNumber },
+        { label: translate("Contract Title"), value: contractTitle },
+        { label: translate("Project"), value: projectName },
+        { label: translate("Subcontractor"), value: subcontractorName },
+        { label: translate("Payment Type"), value: paymentTypeLabel(payment) },
+        { label: translate("Payment Date"), value: displayDate(payment) },
+        { label: translate("Reference"), value: payment.reference_number || "-" },
+        { label: translate("Recorded At"), value: formatDateTime(payment.created_at) || "-" },
+        { label: translate("Payment ID"), value: payment.id ? `#${payment.id}` : "-" },
       ],
       sections: [
         {
-          title: "Payment Details",
+          title: translate("Payment Details"),
           rows: [
-            { label: "Amount", value: formatAmount(payment.amount, currencyCode) },
-            { label: "Currency", value: currencyCode || "-" },
-            { label: "Reference Number", value: payment.reference_number || "-" },
-            { label: "Notes", value: payment.notes || "-" },
+            { label: translate("Amount"), value: formatAmount(payment.amount, currencyCode) },
+            { label: translate("Currency"), value: currencyCode || "-" },
+            { label: translate("Reference Number"), value: payment.reference_number || "-" },
+            { label: translate("Notes"), value: payment.notes || "-" },
           ],
         },
       ],
       tables: [
         {
-          title: "Contract Payment History",
+          title: translate("Contract Payment History"),
           columns: [
-            { key: "date", label: "Date" },
-            { key: "type", label: "Type" },
-            { key: "reference", label: "Reference" },
-            { key: "amount", label: "Amount", align: "right" },
-            { key: "running_total", label: "Running Total", align: "right" },
+            { key: "date", label: translate("Date") },
+            { key: "type", label: translate("Type") },
+            { key: "reference", label: translate("Reference") },
+            { key: "amount", label: translate("Amount"), align: "right" },
+            { key: "running_total", label: translate("Running Total"), align: "right" },
           ],
           rows: historyRows,
         },
       ],
       notes: payment.notes,
-      signatures: ["Prepared By", "Approved By", "Paid By", "Received By"],
+      signatures: [translate("Prepared By"), translate("Approved By"), "Paid By", translate("Received By")],
     };
   };
 
@@ -313,9 +314,9 @@ export default function PaymentTable({
                       disabled={receiptLoading}
                       className="p-1.5 rounded-lg hover:bg-[var(--hover)] text-[var(--muted)] hover:text-[var(--primary)] transition-colors"
                       title={
-                        receiptLoading ? "Loading receipt" : "Print receipt"
+                        receiptLoading ? translate("Loading receipt") : translate("Print receipt")
                       }
-                      aria-label="Print payment receipt"
+                      aria-label={translate("Print payment receipt")}
                     >
                       <Printer size={16} />
                     </button>
@@ -372,8 +373,8 @@ export default function PaymentTable({
                 onClick={() => openReceipt(payment)}
                 disabled={receiptLoading}
                 className="p-2 rounded-lg hover:bg-[var(--hover)] text-[var(--muted)] hover:text-[var(--primary)]"
-                title={receiptLoading ? "Loading receipt" : "Print receipt"}
-                aria-label="Print payment receipt"
+                title={receiptLoading ? translate("Loading receipt") : translate("Print receipt")}
+                aria-label={translate("Print payment receipt")}
               >
                 <Printer size={16} />
               </button>

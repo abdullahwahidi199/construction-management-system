@@ -1,3 +1,4 @@
+import { translate } from "../i18n";
 import React, { useEffect, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Building2, LogIn } from "lucide-react";
@@ -33,7 +34,7 @@ export default function LoginPage() {
     event.preventDefault();
     if (loading) return;
     if (!form.username.trim() || !form.password) {
-      setError("Please enter your username and password.");
+      setError(translate("Please enter your username and password."));
       return;
     }
     setLoading(true);

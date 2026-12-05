@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useState, useEffect } from "react";
 import { X, Save, DollarSign, User, Calendar, Building2 } from "lucide-react";
 import PermissionWrapper from "../../auth/PermissionWrapper";
@@ -215,7 +216,7 @@ export default function ExpenseCreateModal({
             <button
               onClick={onClose}
               className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--hover)] hover:text-[var(--text)] transition-colors sm:h-10 sm:w-10"
-              aria-label="Close"
+              aria-label={translate("Close")}
             >
               <X className="h-5 w-5" />
             </button>

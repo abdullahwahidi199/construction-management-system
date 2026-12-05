@@ -37,6 +37,8 @@ import SubcontractorDetails from "./components/pages/contracts/SubctractorsDetai
 import Dashboard from "./components/pages/Dashboard";
 import ReportsPage from "./components/pages/reports/ReportsPage";
 import DailyWorkersLayout from "./components/pages/DailyWorkersLayout";
+import ServicesPage from "./manager/Services/ServicesPage";
+import ServiceExpensesPage from "./manager/Services/ServiceExpensesPage";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -79,6 +81,9 @@ const router = createBrowserRouter(
           <Route path="projects/:id" element={<ProjectDetails />} />
           <Route path="apartment-management" element={<ApartmentManagementPage />} />
           <Route path="apartment-sales" element={<ApartmentSalesPage />} />
+          <Route path="services" element={<ServicesPage />} />
+          <Route path="service-expenses" element={<ServiceExpensesPage />} />
+          <Route path="service-expenses/:id" element={<ServiceExpensesPage />} />
           <Route
             path="outstanding-apartment-payments"
             element={<ApartmentSalesPage outstandingOnly />}
@@ -120,6 +125,9 @@ const router = createBrowserRouter(
           <Route path="projects/:id" element={<ProjectDetails />} />
           <Route path="apartment-management" element={<ApartmentManagementPage />} />
           <Route path="apartment-sales" element={<ApartmentSalesPage />} />
+          <Route path="services" element={<ServicesPage />} />
+          <Route path="service-expenses" element={<ServiceExpensesPage />} />
+          <Route path="service-expenses/:id" element={<ServiceExpensesPage />} />
           <Route
             path="outstanding-apartment-payments"
             element={<ApartmentSalesPage outstandingOnly />}

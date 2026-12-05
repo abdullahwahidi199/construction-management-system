@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { Building2, Phone, Mail, User, MapPin } from "lucide-react";
 import { useLanguage } from "../../hooks/useLanguage";
 
@@ -57,9 +58,10 @@ export default function SubcontractorInfo({ subcontractor }) {
 }
 
 function InfoItem({ icon, label, value }) {
+  useLanguage();
   return (
     <div>
-      <p className="text-xs text-[var(--muted)] mb-1">{label}</p>
+      <p className="text-xs text-[var(--muted)] mb-1">{translate(label)}</p>
 
       <div className="flex items-center gap-2 text-[var(--text)]">
         {icon}

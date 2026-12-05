@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 // components/dashboard/AlertsPanel.jsx
 
 import { useLanguage } from "../../hooks/useLanguage";
@@ -38,7 +39,7 @@ export default function AlertsPanel({ alerts, compact = false }) {
   if (!alerts || alerts.total_alerts === 0) {
     if (compact) return null;
     return (
-      <Card title="Alerts & Notifications">
+      <Card title={translate("Alerts & Notifications")}>
         <div className="flex flex-col items-center justify-center py-8 text-[var(--muted)]">
           <span className="text-4xl mb-2">✅</span>
           <p className="text-sm">{t("alerts.empty")}</p>

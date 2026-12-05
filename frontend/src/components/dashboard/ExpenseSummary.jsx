@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 // components/dashboard/ExpenseSummary.jsx
 
 import { useLanguage } from "../../hooks/useLanguage";
@@ -80,10 +81,11 @@ export default function ExpenseSummary({ data }) {
   }));
 
   const CustomTooltip = ({ active, payload, label }) => {
+  useLanguage();
     if (!active || !payload?.length) return null;
     return (
       <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 shadow-lg">
-        <p className="text-xs font-semibold text-[var(--text)] mb-1">{label}</p>
+        <p className="text-xs font-semibold text-[var(--text)] mb-1">{translate(label)}</p>
         {payload.map((p, i) => (
           <p key={i} className="text-xs text-[var(--muted)]">
             {p.name}:{" "}
@@ -185,9 +187,7 @@ export default function ExpenseSummary({ data }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* By Type */}
         <div>
-          <h4 className="text-sm font-medium text-[var(--muted)] mb-3">
-            By Category
-          </h4>
+          <h4 className="text-sm font-medium text-[var(--muted)] mb-3">{translate("By Category")}</h4>
           <div className="space-y-2">
             {(data.by_expense_type || []).slice(0, 6).map((item) => {
               const maxVal = Math.max(
@@ -226,9 +226,7 @@ export default function ExpenseSummary({ data }) {
 
         {/* By Project */}
         <div>
-          <h4 className="text-sm font-medium text-[var(--muted)] mb-3">
-            By Project / Office
-          </h4>
+          <h4 className="text-sm font-medium text-[var(--muted)] mb-3">{translate("By Project / Office")}</h4>
           <div className="space-y-2">
             {visibleProjectRows.map((item) => {
               const maxVal = Math.max(

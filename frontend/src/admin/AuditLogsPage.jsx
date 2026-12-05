@@ -1,4 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
+import { translate } from "../i18n";
+import { useLanguage } from "../hooks/useLanguage";
 import { useEffect, useMemo, useState } from "react";
 import {
   Activity,
@@ -91,16 +93,16 @@ const getActionPart = (action = "") => action.split(".").pop() || action;
 
 const getAreaLabel = (log = {}) => {
   const modelKey = String(log.model_name || "").replace(/\s+/g, "").toLowerCase();
-  if (AREA_LABELS[modelKey]) return AREA_LABELS[modelKey];
+  if (AREA_LABELS[modelKey]) return translate(AREA_LABELS[modelKey]);
   const actionArea = String(log.action || "").split(".")[0];
-  return titleCase(log.model_name || actionArea || "System");
+  return titleCase(log.model_name || actionArea || translate("System"));
 };
 
 const getActionLabel = (action = "") => {
-  if (ACTION_LABELS[action]) return ACTION_LABELS[action];
+  if (ACTION_LABELS[action]) return translate(ACTION_LABELS[action]);
   const actionPart = getActionPart(action);
   const area = action.split(".")[0];
-  const verb = VERB_BY_ACTION[actionPart] || titleCase(actionPart || "Changed");
+  const verb = translate(VERB_BY_ACTION[actionPart]) || titleCase(actionPart || translate("Changed"));
   if (!area || area === actionPart) return verb;
   return `${verb} ${titleCase(area)}`;
 };
@@ -115,7 +117,7 @@ const getActivityText = (log = {}) => {
 
 const getChangeSummary = (log = {}) => {
   const count = log.changed_field_count ?? Object.keys(log.field_changes || {}).length;
-  if (count > 0) return `${count} detail${count === 1 ? "" : "s"} changed`;
+  if (count > 0) return translate(count === 1 ? "{{count}} detail changed" : "{{count}} details changed", { count });
   if (log.is_financial) return "Financial activity";
   return "No detailed changes";
 };
@@ -123,17 +125,18 @@ const getChangeSummary = (log = {}) => {
 const getStatusMeta = (status) =>
   status === "failed"
     ? {
-        label: "Needs attention",
+        label: translate("Needs attention"),
         icon: XCircle,
         className: "bg-red-500/10 text-red-600",
       }
     : {
-        label: "Completed",
+        label: translate("Completed"),
         icon: CheckCircle2,
         className: "bg-green-500/10 text-green-600",
       };
 
 function SummaryCard({ icon: Icon, label, value, tone = "var(--primary)" }) {
+  useLanguage();
   return (
     <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm">
       <div className="flex items-center gap-3">
@@ -145,7 +148,7 @@ function SummaryCard({ icon: Icon, label, value, tone = "var(--primary)" }) {
         </span>
         <div className="min-w-0">
           <div className="text-2xl font-bold text-[var(--text)]">{value ?? 0}</div>
-          <div className="text-sm text-[var(--muted)]">{label}</div>
+          <div className="text-sm text-[var(--muted)]">{translate(label)}</div>
         </div>
       </div>
     </div>
@@ -161,10 +164,11 @@ function Pill({ children, className = "" }) {
 }
 
 function InfoRow({ label, value, wrap = false }) {
+  useLanguage();
   return (
     <div className="grid gap-1 border-b border-[var(--border)] py-2 last:border-b-0 sm:grid-cols-[150px_1fr]">
       <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
-        {label}
+        {translate(label)}
       </dt>
       <dd className={`text-sm font-medium text-[var(--text)] ${wrap ? "break-all" : ""}`}>
         {value || "-"}
@@ -174,6 +178,7 @@ function InfoRow({ label, value, wrap = false }) {
 }
 
 function ChangeRow({ field, change, financial }) {
+  useLanguage();
   const highlighted = financial || field.toLowerCase().includes("currency");
 
   return (
@@ -187,23 +192,19 @@ function ChangeRow({ field, change, financial }) {
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div className="text-sm font-semibold text-[var(--text)]">{titleCase(field)}</div>
         {highlighted && (
-          <Pill className="bg-yellow-500/15 text-yellow-700 dark:text-yellow-300">
-            Financial
-          </Pill>
+          <Pill className="bg-yellow-500/15 text-yellow-700 dark:text-yellow-300">{translate("Financial")}</Pill>
         )}
       </div>
       <div className="grid gap-2 text-sm lg:grid-cols-[1fr_auto_1fr] lg:items-stretch">
         <div className="rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2">
-          <div className="mb-1 text-xs font-semibold uppercase text-[var(--muted)]">Before</div>
+          <div className="mb-1 text-xs font-semibold uppercase text-[var(--muted)]">{translate("Before")}</div>
           <pre className="max-h-36 overflow-auto whitespace-pre-wrap font-sans text-[var(--text)]">
             {formatValue(change.old)}
           </pre>
         </div>
-        <div className="flex items-center justify-center text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
-          changed to
-        </div>
+        <div className="flex items-center justify-center text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">{translate("changed to")}</div>
         <div className="rounded-lg border border-green-500/20 bg-green-500/10 px-3 py-2">
-          <div className="mb-1 text-xs font-semibold uppercase text-[var(--muted)]">After</div>
+          <div className="mb-1 text-xs font-semibold uppercase text-[var(--muted)]">{translate("After")}</div>
           <pre className="max-h-36 overflow-auto whitespace-pre-wrap font-sans text-[var(--text)]">
             {formatValue(change.new)}
           </pre>
@@ -214,6 +215,7 @@ function ChangeRow({ field, change, financial }) {
 }
 
 function DetailPanel({ log, onClose }) {
+  useLanguage();
   if (!log) return null;
 
   const changes = log.field_changes || {};
@@ -229,24 +231,22 @@ function DetailPanel({ log, onClose }) {
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <Pill className={status.className}>
                 <StatusIcon className="h-3.5 w-3.5" />
-                {status.label}
+                {translate(status.label)}
               </Pill>
               {log.is_financial || Object.keys(log.financial_changes || {}).length > 0 ? (
-                <Pill className="bg-yellow-500/15 text-yellow-700 dark:text-yellow-300">
-                  Financial
-                </Pill>
+                <Pill className="bg-yellow-500/15 text-yellow-700 dark:text-yellow-300">{translate("Financial")}</Pill>
               ) : null}
             </div>
             <h2 className="text-xl font-bold text-[var(--text)]">{getActivityText(log)}</h2>
             <p className="mt-1 text-sm text-[var(--muted)]">
-              {log.username || "System"} in {getAreaLabel(log)} on {formatDateTime(log.timestamp)}
+              {log.username || translate("System")}{" " + translate("in") + " "}{getAreaLabel(log)}{" " + translate("on") + " "}{formatDateTime(log.timestamp)}
             </p>
           </div>
           <button
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[var(--muted)] transition hover:bg-[var(--hover)] hover:text-[var(--text)] sm:h-9 sm:w-9"
             onClick={onClose}
-            title="Close"
-            aria-label="Close"
+            title={translate("Close")}
+            aria-label={translate("Close")}
           >
             <X className="h-5 w-5" />
           </button>
@@ -265,34 +265,32 @@ function DetailPanel({ log, onClose }) {
           )}
 
           <div className="mb-4 grid gap-4 lg:grid-cols-2">
-            <Card title="Activity Summary">
+            <Card title={translate("Activity Summary")}>
               <dl>
-                <InfoRow label="Person" value={log.username || "System"} />
-                <InfoRow label="Activity" value={getActionLabel(log.action)} />
-                <InfoRow label="Area" value={getAreaLabel(log)} />
-                <InfoRow label="When" value={formatDateTime(log.timestamp)} />
-                <InfoRow label="Result" value={status.label} />
+                <InfoRow label={translate("Person")} value={log.username || "System"} />
+                <InfoRow label={translate("Activity")} value={getActionLabel(log.action)} />
+                <InfoRow label={translate("Area")} value={getAreaLabel(log)} />
+                <InfoRow label={translate("When")} value={formatDateTime(log.timestamp)} />
+                <InfoRow label={translate("Result")} value={translate(status.label)} />
               </dl>
             </Card>
 
-            <Card title="Record Affected">
+            <Card title={translate("Record Affected")}>
               <dl>
-                <InfoRow label="Name" value={log.object_repr || getAreaLabel(log)} wrap />
-                <InfoRow label="Notes" value={log.description || "No extra note was recorded."} wrap />
-                <InfoRow label="Changed" value={getChangeSummary(log)} />
-                <InfoRow label="Location" value={log.ip_address ? `IP ${log.ip_address}` : "Not recorded"} />
+                <InfoRow label={translate("Name")} value={log.object_repr || getAreaLabel(log)} wrap />
+                <InfoRow label={translate("Notes")} value={log.description || "No extra note was recorded."} wrap />
+                <InfoRow label={translate("Changed")} value={getChangeSummary(log)} />
+                <InfoRow label={translate("Location")} value={log.ip_address ? `IP ${log.ip_address}` : translate("Not recorded")} />
               </dl>
             </Card>
           </div>
 
           <Card
-            title="What Changed"
-            right={<span className="text-sm text-[var(--muted)]">{Object.keys(changes).length} changes</span>}
+            title={translate("What Changed")}
+            right={<span className="text-sm text-[var(--muted)]">{Object.keys(changes).length}{" " + "changes" + ""}</span>}
           >
             {Object.keys(changes).length === 0 ? (
-              <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 text-sm text-[var(--muted)]">
-                This activity did not record individual field changes.
-              </div>
+              <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 text-sm text-[var(--muted)]">{translate("This activity did not record individual field changes.")}</div>
             ) : (
               <div className="space-y-3">
                 {Object.entries(changes).map(([field, change]) => (
@@ -308,17 +306,15 @@ function DetailPanel({ log, onClose }) {
           </Card>
 
           <details className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--card)]">
-            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[var(--text)]">
-              Technical information
-            </summary>
+            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[var(--text)]">{translate("Technical information")}</summary>
             <div className="border-t border-[var(--border)] p-4">
               <dl>
-                <InfoRow label="Action code" value={log.action} wrap />
-                <InfoRow label="Method" value={log.request_method || "-"} />
-                <InfoRow label="Endpoint" value={log.endpoint || "-"} wrap />
-                <InfoRow label="Internal type" value={log.model_name || "-"} />
-                <InfoRow label="Record ID" value={log.object_id || "-"} wrap />
-                <InfoRow label="User agent" value={log.user_agent || "-"} wrap />
+                <InfoRow label={translate("Action code")} value={log.action} wrap />
+                <InfoRow label={translate("Method")} value={log.request_method || "-"} />
+                <InfoRow label={translate("Endpoint")} value={log.endpoint || "-"} wrap />
+                <InfoRow label={translate("Internal type")} value={log.model_name || "-"} />
+                <InfoRow label={translate("Record ID")} value={log.object_id || "-"} wrap />
+                <InfoRow label={translate("User agent")} value={log.user_agent || "-"} wrap />
               </dl>
             </div>
           </details>
@@ -329,6 +325,7 @@ function DetailPanel({ log, onClose }) {
 }
 
 export default function AuditLogsPage() {
+  useLanguage();
   const [logs, setLogs] = useState([]);
   const [summary, setSummary] = useState(null);
   const [options, setOptions] = useState({ actions: [], models: [], users: [] });
@@ -432,10 +429,8 @@ export default function AuditLogsPage() {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[var(--text)]">Activity History</h1>
-          <p className="text-sm text-[var(--muted)]">
-            A readable timeline of important work, security events, and financial changes.
-          </p>
+          <h1 className="text-2xl font-bold text-[var(--text)]">{translate("Activity History")}</h1>
+          <p className="text-sm text-[var(--muted)]">{translate("A readable timeline of important work, security events, and financial changes.")}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button onClick={() => exportFile("csv")}>
@@ -450,18 +445,16 @@ export default function AuditLogsPage() {
       </div>
 
       <div className="grid gap-3 md:grid-cols-4">
-        <SummaryCard icon={ShieldCheck} label="Total activities" value={summary?.total_logs} />
-        <SummaryCard icon={AlertTriangle} label="Needs attention" value={summary?.failed_actions} tone="var(--danger)" />
-        <SummaryCard icon={CalendarClock} label="Financial changes today" value={summary?.financial_modifications_today} tone="var(--warning)" />
-        <SummaryCard icon={Activity} label="Recent activity" value={summary?.recent_activity?.length} tone="var(--success)" />
+        <SummaryCard icon={ShieldCheck} label={translate("Total activities")} value={summary?.total_logs} />
+        <SummaryCard icon={AlertTriangle} label={translate("Needs attention")} value={summary?.failed_actions} tone="var(--danger)" />
+        <SummaryCard icon={CalendarClock} label={translate("Financial changes today")} value={summary?.financial_modifications_today} tone="var(--warning)" />
+        <SummaryCard icon={Activity} label={translate("Recent activity")} value={summary?.recent_activity?.length} tone="var(--success)" />
       </div>
 
       <Card
-        title="Find Activity"
+        title={translate("Find Activity")}
         right={
-          <button className="text-sm font-medium text-[var(--primary)]" onClick={resetFilters}>
-            Reset
-          </button>
+          <button className="text-sm font-medium text-[var(--primary)]" onClick={resetFilters}>{translate("Reset")}</button>
         }
       >
         <div className="grid gap-3 md:grid-cols-4">
@@ -469,7 +462,7 @@ export default function AuditLogsPage() {
             <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[var(--muted)]" />
             <input
               className={`${inputClass} pl-9`}
-              placeholder="Search by person, activity, record, or page..."
+              placeholder={translate("Search by person, activity, record, or page...")}
               value={filters.search}
               onChange={(e) => updateFilter("search", e.target.value)}
             />
@@ -479,21 +472,21 @@ export default function AuditLogsPage() {
             value={filters.start_date}
             onChange={(value) => updateFilter("start_date", value)}
             module="reports"
-            title="From date"
+            title={translate("From date")}
           />
           <CalendarDatePicker
             className={inputClass}
             value={filters.end_date}
             onChange={(value) => updateFilter("end_date", value)}
             module="reports"
-            title="To date"
+            title={translate("To date")}
           />
           <select
             className={inputClass}
             value={filters.user}
             onChange={(e) => updateFilter("user", e.target.value)}
           >
-            <option value="">Everyone</option>
+            <option value="">{translate("Everyone")}</option>
             {options.users.map((user) => (
               <option key={user.id} value={user.id}>
                 {user.username}
@@ -505,7 +498,7 @@ export default function AuditLogsPage() {
             value={filters.action}
             onChange={(e) => updateFilter("action", e.target.value)}
           >
-            <option value="">Any activity</option>
+            <option value="">{translate("Any activity")}</option>
             {options.actions.map((action) => (
               <option key={action} value={action}>
                 {getActionLabel(action)}
@@ -517,7 +510,7 @@ export default function AuditLogsPage() {
             value={filters.model}
             onChange={(e) => updateFilter("model", e.target.value)}
           >
-            <option value="">Any area</option>
+            <option value="">{translate("Any area")}</option>
             {options.models.map((model) => (
               <option key={model} value={model}>
                 {getAreaLabel({ model_name: model })}
@@ -529,31 +522,26 @@ export default function AuditLogsPage() {
             value={filters.status}
             onChange={(e) => updateFilter("status", e.target.value)}
           >
-            <option value="">Any result</option>
-            <option value="success">Completed</option>
-            <option value="failed">Needs attention</option>
+            <option value="">{translate("Any result")}</option>
+            <option value="success">{translate("Completed")}</option>
+            <option value="failed">{translate("Needs attention")}</option>
           </select>
         </div>
       </Card>
 
       <Card
-        title="Activity Timeline"
+        title={translate("Activity Timeline")}
         right={
           <div className="flex items-center gap-2 text-sm text-[var(--muted)]">
             <Filter className="h-4 w-4" />
-            {count} records
-          </div>
+            {count}{" " + "records" + ""}</div>
         }
       >
         <div className="space-y-2">
           {loading ? (
-            <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-8 text-center text-sm text-[var(--muted)]">
-              Loading activity...
-            </div>
+            <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-8 text-center text-sm text-[var(--muted)]">{translate("Loading activity...")}</div>
           ) : logs.length === 0 ? (
-            <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-8 text-center text-sm text-[var(--muted)]">
-              No activity found.
-            </div>
+            <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-8 text-center text-sm text-[var(--muted)]">{translate("No activity found.")}</div>
           ) : (
             logs.map((log) => {
               const status = getStatusMeta(log.status);
@@ -570,12 +558,10 @@ export default function AuditLogsPage() {
                     <div className="mb-2 flex flex-wrap items-center gap-2">
                       <Pill className={status.className}>
                         <StatusIcon className="h-3.5 w-3.5" />
-                        {status.label}
+                        {translate(status.label)}
                       </Pill>
                       {log.is_financial ? (
-                        <Pill className="bg-yellow-500/15 text-yellow-700 dark:text-yellow-300">
-                          Financial
-                        </Pill>
+                        <Pill className="bg-yellow-500/15 text-yellow-700 dark:text-yellow-300">{translate("Financial")}</Pill>
                       ) : null}
                     </div>
                     <div className="text-sm font-semibold text-[var(--text)]">
@@ -584,7 +570,7 @@ export default function AuditLogsPage() {
                     <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--muted)]">
                       <span className="inline-flex items-center gap-1">
                         <User className="h-3.5 w-3.5" />
-                        {log.username || "System"}
+                        {log.username || translate("System")}
                       </span>
                       <span>{getAreaLabel(log)}</span>
                       <span>{getChangeSummary(log)}</span>
@@ -594,14 +580,12 @@ export default function AuditLogsPage() {
                   <div className="text-sm text-[var(--text)]">
                     <div className="font-medium">{formatDateTime(log.timestamp)}</div>
                     <div className="mt-1 text-xs text-[var(--muted)]">
-                      {log.ip_address ? `From ${log.ip_address}` : "Location not recorded"}
+                      {log.ip_address ? translate("From {{address}}", { "address": log.ip_address }) : translate("Location not recorded")}
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2 text-xs text-[var(--muted)] lg:justify-end">
-                    <Info className="h-4 w-4" />
-                    View details
-                  </div>
+                    <Info className="h-4 w-4" />{translate("View details")}</div>
                 </button>
               );
             })
@@ -609,15 +593,10 @@ export default function AuditLogsPage() {
         </div>
 
         <div className="mt-4 flex items-center justify-between">
-          <Button disabled={page <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>
-            Previous
-          </Button>
-          <span className="text-sm text-[var(--muted)]">
-            Page {page} of {totalPages}
+          <Button disabled={page <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>{translate("Previous")}</Button>
+          <span className="text-sm text-[var(--muted)]">{translate("Page")}{" "}{page}{" " + translate("of") + " "}{totalPages}
           </span>
-          <Button disabled={page >= totalPages} onClick={() => setPage((p) => Math.min(totalPages, p + 1))}>
-            Next
-          </Button>
+          <Button disabled={page >= totalPages} onClick={() => setPage((p) => Math.min(totalPages, p + 1))}>{translate("Next")}</Button>
         </div>
       </Card>
 

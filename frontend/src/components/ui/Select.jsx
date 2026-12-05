@@ -1,3 +1,5 @@
+import { translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 import {
   fieldControlClass,
   fieldControlErrorClass,
@@ -17,11 +19,12 @@ export default function Select({
   error,
   required = false,
 }) {
+  useLanguage();
   return (
     <label className={`block ${className}`}>
       {label && (
         <div className={fieldLabelClass}>
-          {label} {required && <RequiredMark />}
+          {translate(label)} {required && <RequiredMark />}
         </div>
       )}
 
@@ -43,7 +46,7 @@ export default function Select({
               text-[var(--text)]
             "
           >
-            {o.label}
+            {translate(o.label)}
           </option>
         ))}
       </select>

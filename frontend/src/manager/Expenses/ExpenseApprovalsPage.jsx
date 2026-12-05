@@ -1,3 +1,5 @@
+import { translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
@@ -42,10 +44,11 @@ function money(value, currency) {
 }
 
 function DetailItem({ label, value }) {
+  useLanguage();
   return (
     <div>
       <p className="text-xs font-medium uppercase tracking-wide text-[var(--muted)]">
-        {label}
+        {translate(label)}
       </p>
       <p className="mt-1 break-words text-sm font-medium text-[var(--text)]">
         {value || "-"}
@@ -74,7 +77,7 @@ function approvalActionEndpoint(expense, mode) {
 }
 
 function reviewItemLabel(expense) {
-  return isEditRequest(expense) ? "Expense edit" : "Expense";
+  return isEditRequest(expense) ? translate("Expense edit") : translate("Expense");
 }
 
 function expenseFromRealtimePayload(payload = {}) {
@@ -150,6 +153,7 @@ function rowMatchesFilters(expense, filters) {
 }
 
 export default function ExpenseApprovalsPage() {
+  useLanguage();
   const [searchParams] = useSearchParams();
   const highlightedExpenseId = Number(searchParams.get("expense") || 0);
   const seenRealtimeEventsRef = useRef(new Set());
@@ -256,7 +260,7 @@ export default function ExpenseApprovalsPage() {
       })
       .catch(() => {
         if (active) fetchedHighlightRef.current = null;
-        toast.error("The requested item could not be found.");
+        toast.error(translate("The requested item could not be found."));
       });
 
     return () => {
@@ -362,9 +366,9 @@ export default function ExpenseApprovalsPage() {
   const formatReviewValue = (field, value) => {
     if (value === null || value === undefined || value === "") return "-";
     if (field === "expense_date") return formatDate(value) || value;
-    if (field === "project") return value ? `Project #${value}` : "Office";
+    if (field === "project") return value ? translate("Project #{{id}}", { "id": value }) : "Office";
     if (field === "expense_scope") {
-      return value === "office" ? "Office expense" : "Project expense";
+      return value === "office" ? translate("Office expense") : translate("Project expense");
     }
     if (field === "amount_usd") return money(value, "USD");
     if (field === "amount_afn") return money(value, "AFN");
@@ -374,8 +378,8 @@ export default function ExpenseApprovalsPage() {
   const submitAction = async () => {
     if (!actionTarget || !actionMode) return;
     if (actionMode === "reject" && !notes.trim()) {
-      setError("A rejection reason is required.");
-      toast.error("A rejection reason is required.");
+      setError(translate("A rejection reason is required."));
+      toast.error(translate("A rejection reason is required."));
       return;
     }
     setSaving(true);
@@ -386,14 +390,14 @@ export default function ExpenseApprovalsPage() {
       });
       toast.success(
         actionMode === "approve"
-          ? `${reviewItemLabel(actionTarget)} approved.`
-          : `${reviewItemLabel(actionTarget)} rejected.`,
+          ? translate("{{item}} approved.", { "item": reviewItemLabel(actionTarget) })
+          : translate("{{item}} rejected.", { "item": reviewItemLabel(actionTarget) }),
       );
       closeAction();
       await fetchQueue();
     } catch (err) {
       setError(
-        getFriendlyErrorMessage(err, `Unable to ${actionMode} expense.`),
+        getFriendlyErrorMessage(err, translate("Unable to {{action}} expense.", { "action": actionMode })),
       );
     } finally {
       setSaving(false);
@@ -404,9 +408,7 @@ export default function ExpenseApprovalsPage() {
     <PermissionWrapper
       permissions={["expenses.approve"]}
       fallback={
-        <InlineAlert type="warning" title="Permission required">
-          You do not have permission to approve expenses. Please contact an administrator if you need access.
-        </InlineAlert>
+        <InlineAlert type="warning" title={translate("Permission required")}>{translate("You do not have permission to approve expenses. Please contact an administrator if you need access.")}</InlineAlert>
       }
     >
       <div className="space-y-6">
@@ -416,13 +418,11 @@ export default function ExpenseApprovalsPage() {
               <ClipboardCheck className="h-6 w-6 text-[var(--primary)]" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-[var(--text)]">
-                Expense Approvals
-              </h1>
+              <h1 className="text-2xl font-bold text-[var(--text)]">{translate("Expense Approvals")}</h1>
               <p className="text-sm text-[var(--muted)]">
                 {summary.approval_enabled
-                  ? "Approval workflow is enabled"
-                  : "Approval workflow is disabled"}
+                  ? translate("Approval workflow is enabled")
+                  : translate("Approval workflow is disabled")}
               </p>
             </div>
           </div>
@@ -432,9 +432,7 @@ export default function ExpenseApprovalsPage() {
             disabled={loading}
             className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 text-sm font-medium text-[var(--text)] hover:bg-[var(--hover)]"
           >
-            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
-            Refresh
-          </button>
+            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />{translate("Refresh")}</button>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -447,7 +445,7 @@ export default function ExpenseApprovalsPage() {
                 filters.status === option.value ? "ring-2 ring-[var(--primary)]/30" : ""
               }`}
             >
-              <p className="text-sm text-[var(--muted)]">{option.label}</p>
+              <p className="text-sm text-[var(--muted)]">{translate(option.label)}</p>
               <p className="mt-1 text-2xl font-bold text-[var(--text)]">
                 {summary[option.value] || 0}
               </p>
@@ -462,7 +460,7 @@ export default function ExpenseApprovalsPage() {
               <input
                 value={filters.search}
                 onChange={(event) => updateFilter("search", event.target.value)}
-                placeholder="Search expenses"
+                placeholder={translate("Search expenses")}
                 className="h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] pl-9 pr-3 text-sm text-[var(--text)] outline-none focus:border-[var(--primary)]"
               />
             </div>
@@ -471,7 +469,7 @@ export default function ExpenseApprovalsPage() {
               onChange={(event) => updateFilter("project", event.target.value)}
               className="h-10 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] outline-none focus:border-[var(--primary)]"
             >
-              <option value="">All projects</option>
+              <option value="">{translate("All projects")}</option>
               {projects.map((project) => (
                 <option key={project.id} value={project.id}>
                   {project.name}
@@ -483,16 +481,16 @@ export default function ExpenseApprovalsPage() {
               onChange={(event) => updateFilter("expense_scope", event.target.value)}
               className="h-10 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] outline-none focus:border-[var(--primary)]"
             >
-              <option value="">All expenses</option>
-              <option value="project">Project expenses</option>
-              <option value="office">Office expenses</option>
+              <option value="">{translate("All expenses")}</option>
+              <option value="project">{translate("Project expenses")}</option>
+              <option value="office">{translate("Office expenses")}</option>
             </select>
             <div className="relative">
               <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
               <input
                 value={filters.creator}
                 onChange={(event) => updateFilter("creator", event.target.value)}
-                placeholder="Creator ID"
+                placeholder={translate("Creator ID")}
                 className="h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] pl-9 pr-3 text-sm text-[var(--text)] outline-none focus:border-[var(--primary)]"
               />
             </div>
@@ -521,18 +519,14 @@ export default function ExpenseApprovalsPage() {
               onClick={fetchQueue}
               className="inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--primary)] px-3 text-sm font-medium text-white hover:opacity-90"
             >
-              <Filter className="h-4 w-4" />
-              Apply Filters
-            </button>
+              <Filter className="h-4 w-4" />{translate("Apply Filters")}</button>
             {activeFilters > 1 && (
               <button
                 type="button"
                 onClick={resetFilters}
                 className="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border)] px-3 text-sm text-[var(--text)] hover:bg-[var(--hover)]"
               >
-                <X className="h-4 w-4" />
-                Reset
-              </button>
+                <X className="h-4 w-4" />{translate("Reset")}</button>
             )}
           </div>
         </div>
@@ -545,41 +539,25 @@ export default function ExpenseApprovalsPage() {
           <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)]">
             {loading ? (
               <div className="flex items-center justify-center py-20 text-[var(--muted)]">
-                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                Loading approvals
-              </div>
+                <Loader2 className="mr-2 h-5 w-5 animate-spin" />{translate("Loading approvals")}</div>
             ) : (
               <>
               <div className="hidden overflow-x-auto md:block mobile-scrollbar">
                 <table className="w-full">
                   <thead className="border-b border-[var(--border)] bg-[var(--bg)]/60">
                     <tr>
-                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-[var(--muted)]">
-                        Expense
-                      </th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-[var(--muted)]">
-                        Project
-                      </th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-[var(--muted)]">
-                        Creator
-                      </th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-[var(--muted)]">
-                        Amount
-                      </th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-[var(--muted)]">
-                        Status
-                      </th>
-                      <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-[var(--muted)]">
-                        Actions
-                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-[var(--muted)]">{translate("Expense")}</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-[var(--muted)]">{translate("Project")}</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-[var(--muted)]">{translate("Creator")}</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-[var(--muted)]">{translate("Amount")}</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-[var(--muted)]">{translate("Status")}</th>
+                      <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-[var(--muted)]">{translate("Actions")}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--border)]">
                     {rows.length === 0 ? (
                       <tr>
-                        <td colSpan={6} className="px-4 py-12 text-center text-sm text-[var(--muted)]">
-                          No expenses found
-                        </td>
+                        <td colSpan={6} className="px-4 py-12 text-center text-sm text-[var(--muted)]">{translate("No expenses found")}</td>
                       </tr>
                     ) : (
                       rows.map((expense) => (
@@ -594,9 +572,7 @@ export default function ExpenseApprovalsPage() {
                                 #{expense.serial_number}
                               </p>
                               {isEditRequest(expense) && (
-                                <span className="inline-flex rounded-full bg-[var(--primary)]/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--primary)]">
-                                  Edit request
-                                </span>
+                                <span className="inline-flex rounded-full bg-[var(--primary)]/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--primary)]">{translate("Edit request")}</span>
                               )}
                             </div>
                             <p className="max-w-sm truncate text-xs text-[var(--muted)]">
@@ -617,7 +593,7 @@ export default function ExpenseApprovalsPage() {
                           </td>
                           <td className="px-4 py-3">
                             <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${statusClass[expense.approval_status]}`}>
-                              {expense.approval_status}
+                              {translate(expense.approval_status)}
                             </span>
                             {expense.approval_status === "approved" && (
                               <p className="mt-1 text-xs text-[var(--muted)]">
@@ -643,9 +619,7 @@ export default function ExpenseApprovalsPage() {
                                     }}
                                     className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-emerald-600 px-3 text-xs font-semibold text-white hover:opacity-90"
                                   >
-                                    <CheckCircle2 className="h-4 w-4" />
-                                    Approve
-                                  </button>
+                                    <CheckCircle2 className="h-4 w-4" />{translate("Approve")}</button>
                                   <button
                                     type="button"
                                     onClick={(event) => {
@@ -654,9 +628,7 @@ export default function ExpenseApprovalsPage() {
                                     }}
                                     className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-red-600 px-3 text-xs font-semibold text-white hover:opacity-90"
                                   >
-                                    <XCircle className="h-4 w-4" />
-                                    Reject
-                                  </button>
+                                    <XCircle className="h-4 w-4" />{translate("Reject")}</button>
                                 </>
                               )}
                             </div>
@@ -669,9 +641,7 @@ export default function ExpenseApprovalsPage() {
               </div>
               <div className="divide-y divide-[var(--border)] md:hidden">
                 {rows.length === 0 ? (
-                  <div className="px-4 py-12 text-center text-sm text-[var(--muted)]">
-                    No expenses found
-                  </div>
+                  <div className="px-4 py-12 text-center text-sm text-[var(--muted)]">{translate("No expenses found")}</div>
                 ) : (
                   rows.map((expense) => (
                     <article
@@ -686,9 +656,7 @@ export default function ExpenseApprovalsPage() {
                               #{expense.serial_number}
                             </h3>
                             {isEditRequest(expense) && (
-                              <span className="inline-flex rounded-full bg-[var(--primary)]/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--primary)]">
-                                Edit request
-                              </span>
+                              <span className="inline-flex rounded-full bg-[var(--primary)]/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--primary)]">{translate("Edit request")}</span>
                             )}
                           </div>
                           <p className="mt-1 break-words text-sm text-[var(--muted)]">
@@ -696,19 +664,19 @@ export default function ExpenseApprovalsPage() {
                           </p>
                         </div>
                         <span className={`inline-flex shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${statusClass[expense.approval_status]}`}>
-                          {expense.approval_status}
+                          {translate(expense.approval_status)}
                         </span>
                       </div>
 
                       <dl className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
-                        <DetailItem label="Project" value={projectLabel(expense)} />
-                        <DetailItem label="Creator" value={expense.created_by_name} />
+                        <DetailItem label={translate("Project")} value={projectLabel(expense)} />
+                        <DetailItem label={translate("Creator")} value={expense.created_by_name} />
                         <DetailItem
-                          label="Amount USD"
+                          label={translate("Amount USD")}
                           value={money(expense.total_usd, "USD")}
                         />
                         <DetailItem
-                          label="Amount AFN"
+                          label={translate("Amount AFN")}
                           value={money(expense.total_afn, "AFN")}
                         />
                       </dl>
@@ -723,9 +691,7 @@ export default function ExpenseApprovalsPage() {
                             }}
                             className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 text-sm font-semibold text-white"
                           >
-                            <CheckCircle2 className="h-4 w-4" />
-                            Approve
-                          </button>
+                            <CheckCircle2 className="h-4 w-4" />{translate("Approve")}</button>
                           <button
                             type="button"
                             onClick={(event) => {
@@ -734,9 +700,7 @@ export default function ExpenseApprovalsPage() {
                             }}
                             className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-red-600 px-3 text-sm font-semibold text-white"
                           >
-                            <XCircle className="h-4 w-4" />
-                            Reject
-                          </button>
+                            <XCircle className="h-4 w-4" />{translate("Reject")}</button>
                         </div>
                       )}
                     </article>
@@ -748,13 +712,9 @@ export default function ExpenseApprovalsPage() {
           </div>
 
           <aside className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--muted)]">
-              Expense Details
-            </h2>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--muted)]">{translate("Expense Details")}</h2>
             {!selectedExpense ? (
-              <p className="mt-6 text-sm text-[var(--muted)]">
-                Select an expense to review its full details.
-              </p>
+              <p className="mt-6 text-sm text-[var(--muted)]">{translate("Select an expense to review its full details.")}</p>
             ) : (
               <div className="mt-4 space-y-5">
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
@@ -765,9 +725,7 @@ export default function ExpenseApprovalsPage() {
                           #{selectedExpense.serial_number}
                         </p>
                         {isEditRequest(selectedExpense) && (
-                          <span className="inline-flex rounded-full bg-[var(--primary)]/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--primary)]">
-                            Edit request
-                          </span>
+                          <span className="inline-flex rounded-full bg-[var(--primary)]/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--primary)]">{translate("Edit request")}</span>
                         )}
                       </div>
                       <p className="mt-1 text-sm text-[var(--muted)]">
@@ -775,7 +733,7 @@ export default function ExpenseApprovalsPage() {
                       </p>
                     </div>
                     <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${statusClass[selectedExpense.approval_status]}`}>
-                      {selectedExpense.approval_status || "approved"}
+                      {translate(selectedExpense.approval_status || "approved")}
                     </span>
                   </div>
                   <p className="mt-4 whitespace-pre-wrap text-sm text-[var(--text)]">
@@ -785,17 +743,13 @@ export default function ExpenseApprovalsPage() {
 
                 {isEditRequest(selectedExpense) && (
                   <div className="rounded-xl border border-[var(--primary)]/20 bg-[var(--primary)]/5 p-4">
-                    <p className="text-sm font-semibold text-[var(--text)]">
-                      Requested Changes
-                    </p>
-                    <p className="mt-1 text-sm text-[var(--muted)]">
-                      The approved expense remains unchanged until this request is approved.
-                    </p>
+                    <p className="text-sm font-semibold text-[var(--text)]">{translate("Requested Changes")}</p>
+                    <p className="mt-1 text-sm text-[var(--muted)]">{translate("The approved expense remains unchanged until this request is approved.")}</p>
                     <div className="mt-4 overflow-hidden rounded-lg border border-[var(--border)]">
                       <div className="grid grid-cols-[1fr_1fr_1fr] border-b border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
-                        <span>Field</span>
-                        <span>Before</span>
-                        <span>After</span>
+                        <span>{translate("Field")}</span>
+                        <span>{translate("Before")}</span>
+                        <span>{translate("After")}</span>
                       </div>
                       <div className="divide-y divide-[var(--border)]">
                         {(selectedExpense.field_changes || []).map((change) => (
@@ -804,20 +758,18 @@ export default function ExpenseApprovalsPage() {
                             className="grid grid-cols-1 gap-2 px-3 py-3 text-sm sm:grid-cols-[1fr_1fr_1fr]"
                           >
                             <p className="font-semibold text-[var(--text)]">
-                              {change.label}
+                              {translate(change.label)}
                             </p>
                             <p className="break-words text-[var(--muted)]">
-                              {change.before_display || formatReviewValue(change.field, change.before)}
+                              {translate(change.before_display || formatReviewValue(change.field, change.before))}
                             </p>
                             <p className="break-words rounded-md bg-[var(--primary)]/10 px-2 py-1 font-medium text-[var(--text)]">
-                              {change.after_display || formatReviewValue(change.field, change.after)}
+                              {translate(change.after_display || formatReviewValue(change.field, change.after))}
                             </p>
                           </div>
                         ))}
                         {(selectedExpense.field_changes || []).length === 0 && (
-                          <p className="px-3 py-4 text-sm text-[var(--muted)]">
-                            No changed fields were provided with this request.
-                          </p>
+                          <p className="px-3 py-4 text-sm text-[var(--muted)]">{translate("No changed fields were provided with this request.")}</p>
                         )}
                       </div>
                     </div>
@@ -825,24 +777,22 @@ export default function ExpenseApprovalsPage() {
                 )}
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <DetailItem label="Expense Date" value={formatDate(selectedExpense.expense_date)} />
-                  <DetailItem label="Type" value={selectedExpense.expense_type} />
-                  <DetailItem label="Paid To" value={selectedExpense.paid_to} />
-                  <DetailItem label="Prepared By" value={selectedExpense.created_by_name} />
-                  <DetailItem label="Created" value={formatDateTime(selectedExpense.created_at)} />
-                  <DetailItem label="Updated" value={formatDateTime(selectedExpense.updated_at)} />
+                  <DetailItem label={translate("Expense Date")} value={formatDate(selectedExpense.expense_date)} />
+                  <DetailItem label={translate("Type")} value={selectedExpense.expense_type} />
+                  <DetailItem label={translate("Paid To")} value={selectedExpense.paid_to} />
+                  <DetailItem label={translate("Prepared By")} value={selectedExpense.created_by_name} />
+                  <DetailItem label={translate("Created")} value={formatDateTime(selectedExpense.created_at)} />
+                  <DetailItem label={translate("Updated")} value={formatDateTime(selectedExpense.updated_at)} />
                 </div>
 
                 <div className="rounded-xl border border-[var(--border)] p-4">
-                  <p className="mb-3 text-sm font-semibold text-[var(--text)]">
-                    Financial Details
-                  </p>
+                  <p className="mb-3 text-sm font-semibold text-[var(--text)]">{translate("Financial Details")}</p>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <DetailItem label="Amount USD" value={money(selectedExpense.amount_usd, "USD")} />
-                    <DetailItem label="Amount AFN" value={money(selectedExpense.amount_afn, "AFN")} />
-                    <DetailItem label="Exchange Rate" value={selectedExpense.exchange_rate} />
-                    <DetailItem label="Total USD" value={money(selectedExpense.total_usd, "USD")} />
-                    <DetailItem label="Total AFN" value={money(selectedExpense.total_afn, "AFN")} />
+                    <DetailItem label={translate("Amount USD")} value={money(selectedExpense.amount_usd, "USD")} />
+                    <DetailItem label={translate("Amount AFN")} value={money(selectedExpense.amount_afn, "AFN")} />
+                    <DetailItem label={translate("Exchange Rate")} value={selectedExpense.exchange_rate} />
+                    <DetailItem label={translate("Total USD")} value={money(selectedExpense.total_usd, "USD")} />
+                    <DetailItem label={translate("Total AFN")} value={money(selectedExpense.total_afn, "AFN")} />
                   </div>
                 </div>
 
@@ -850,9 +800,7 @@ export default function ExpenseApprovalsPage() {
                   <div className="space-y-3">
                     {selectedExpense.remarks && (
                       <div className="rounded-xl border border-[var(--border)] p-4">
-                        <p className="text-xs font-medium uppercase tracking-wide text-[var(--muted)]">
-                          Remarks
-                        </p>
+                        <p className="text-xs font-medium uppercase tracking-wide text-[var(--muted)]">{translate("Remarks")}</p>
                         <p className="mt-2 whitespace-pre-wrap text-sm text-[var(--text)]">
                           {selectedExpense.remarks}
                         </p>
@@ -860,9 +808,7 @@ export default function ExpenseApprovalsPage() {
                     )}
                     {selectedExpense.approval_notes && (
                       <div className="rounded-xl border border-[var(--border)] p-4">
-                        <p className="text-xs font-medium uppercase tracking-wide text-[var(--muted)]">
-                          Approval Notes / Rejection Reason
-                        </p>
+                        <p className="text-xs font-medium uppercase tracking-wide text-[var(--muted)]">{translate("Approval Notes / Rejection Reason")}</p>
                         <p className="mt-2 whitespace-pre-wrap text-sm text-[var(--text)]">
                           {selectedExpense.approval_notes}
                         </p>
@@ -872,10 +818,10 @@ export default function ExpenseApprovalsPage() {
                 )}
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <DetailItem label="Approved By" value={selectedExpense.approved_by_name} />
-                  <DetailItem label="Approved At" value={formatDateTime(selectedExpense.approved_at)} />
-                  <DetailItem label="Rejected By" value={selectedExpense.rejected_by_name} />
-                  <DetailItem label="Rejected At" value={formatDateTime(selectedExpense.rejected_at)} />
+                  <DetailItem label={translate("Approved By")} value={selectedExpense.approved_by_name} />
+                  <DetailItem label={translate("Approved At")} value={formatDateTime(selectedExpense.approved_at)} />
+                  <DetailItem label={translate("Rejected By")} value={selectedExpense.rejected_by_name} />
+                  <DetailItem label={translate("Rejected At")} value={formatDateTime(selectedExpense.rejected_at)} />
                 </div>
 
                 {selectedExpense.approval_status === "pending" && (
@@ -885,24 +831,18 @@ export default function ExpenseApprovalsPage() {
                       onClick={() => openAction(selectedExpense, "approve")}
                       className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-3 text-sm font-semibold text-white hover:opacity-90"
                     >
-                      <CheckCircle2 className="h-4 w-4" />
-                      Approve
-                    </button>
+                      <CheckCircle2 className="h-4 w-4" />{translate("Approve")}</button>
                     <button
                       type="button"
                       onClick={() => openAction(selectedExpense, "reject")}
                       className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-red-600 px-3 text-sm font-semibold text-white hover:opacity-90"
                     >
-                      <XCircle className="h-4 w-4" />
-                      Reject
-                    </button>
+                      <XCircle className="h-4 w-4" />{translate("Reject")}</button>
                   </div>
                 )}
 
                 <div className="rounded-xl border border-[var(--border)] p-4">
-                  <p className="mb-3 text-sm font-semibold text-[var(--text)]">
-                    Approval History
-                  </p>
+                  <p className="mb-3 text-sm font-semibold text-[var(--text)]">{translate("Approval History")}</p>
                   <div className="space-y-4">
                 {(selectedExpense.approval_history || []).map((entry, index) => (
                   <div key={`${entry.status}-${index}`} className="border-l-2 border-[var(--border)] pl-3">
@@ -920,9 +860,7 @@ export default function ExpenseApprovalsPage() {
                   </div>
                 ))}
                     {(selectedExpense.approval_history || []).length === 0 && (
-                      <p className="text-sm text-[var(--muted)]">
-                        No approval history available.
-                      </p>
+                      <p className="text-sm text-[var(--muted)]">{translate("No approval history available.")}</p>
                     )}
                   </div>
                 </div>
@@ -947,7 +885,7 @@ export default function ExpenseApprovalsPage() {
                   type="button"
                   onClick={closeAction}
                   className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--hover)] sm:h-9 sm:w-9"
-                  aria-label="Close"
+                  aria-label={translate("Close")}
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -956,15 +894,15 @@ export default function ExpenseApprovalsPage() {
                 {isEditRequest(actionTarget) && (
                   <InlineAlert type={actionMode === "approve" ? "info" : "warning"} className="mb-4">
                     {actionMode === "approve"
-                      ? "Approving this request will apply the proposed values to the approved expense and update reports immediately."
-                      : "Rejecting this request keeps the approved expense unchanged. Add a reason so the requester knows what to fix."}
+                      ? translate("Approving this request will apply the proposed values to the approved expense and update reports immediately.")
+                      : translate("Rejecting this request keeps the approved expense unchanged. Add a reason so the requester knows what to fix.")}
                   </InlineAlert>
                 )}
                 <textarea
                   value={notes}
                   onChange={(event) => setNotes(event.target.value)}
                   rows={4}
-                  placeholder={actionMode === "reject" ? "Reject reason" : "Approval notes"}
+                  placeholder={actionMode === "reject" ? translate("Reject reason") : translate("Approval notes")}
                   className="min-h-32 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-3 text-base text-[var(--text)] outline-none focus:border-[var(--primary)] sm:text-sm"
                 />
               </div>
@@ -973,9 +911,7 @@ export default function ExpenseApprovalsPage() {
                   type="button"
                   onClick={closeAction}
                   className="min-h-12 rounded-lg border border-[var(--border)] px-4 py-2 text-sm text-[var(--text)] hover:bg-[var(--hover)]"
-                >
-                  Cancel
-                </button>
+                >{translate("Cancel")}</button>
                 <button
                   type="button"
                   disabled={saving}
@@ -985,7 +921,7 @@ export default function ExpenseApprovalsPage() {
                   }`}
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-                  {actionMode === "approve" ? "Approve" : "Reject"}
+                  {actionMode === "approve" ? translate("Approve") : translate("Reject")}
                 </button>
               </div>
             </div>

@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { useDailyWorkers } from "../../hooks/useDailyWorkers";
@@ -77,10 +78,10 @@ function AddWorkerModal({ isOpen, onClose, onSuccess, worker, projects = [] }) {
     try {
       if (worker?.id) {
         await updateWorker(worker.id, payload);
-        toast.success("Worker updated.");
+        toast.success(translate("Worker updated."));
       } else {
         await createWorker(payload);
-        toast.success("Worker created.");
+        toast.success(translate("Worker created."));
       }
       onSuccess();
       onClose();
@@ -260,8 +261,8 @@ function AddWorkerModal({ isOpen, onClose, onSuccess, worker, projects = [] }) {
                 className={inputClass}
                 style={inputStyle}
               >
-                <option value="AFN">AFN</option>
-                <option value="USD">USD</option>
+                <option value="AFN">{"AFN"}</option>
+                <option value="USD">{"USD"}</option>
               </select>
             </Field>
             <Field label={t("AddWorkerModal.assignedProject")}>
@@ -336,13 +337,14 @@ function AddWorkerModal({ isOpen, onClose, onSuccess, worker, projects = [] }) {
 }
 
 function Field({ label, children }) {
+  useLanguage();
   return (
     <label className="block">
       <span
         className="mb-1 block text-xs font-medium"
         style={{ color: "var(--muted)" }}
       >
-        {label}
+        {translate(label)}
       </span>
       {children}
     </label>

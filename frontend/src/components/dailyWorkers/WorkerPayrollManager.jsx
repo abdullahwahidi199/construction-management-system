@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useState, useEffect } from "react";
 import { AlertTriangle, CalendarCheck, Edit2, Plus, Printer, Trash2 } from "lucide-react";
 import { useDailyWorkers } from "../../hooks/useDailyWorkers";
@@ -135,10 +136,10 @@ function WorkerPayrollManager({ onOpenAttendance }) {
   const handleFormSubmit = async (payload) => {
     if (selectedPayroll?.id) {
       await updatePayroll(selectedPayroll.id, payload);
-      toast.success("Payroll updated.");
+      toast.success(translate("Payroll updated."));
     } else {
       await createPayroll(payload);
-      toast.success("Payroll created.");
+      toast.success(translate("Payroll created."));
     }
     setIsFormOpen(false);
     setSelectedPayroll(null);
@@ -158,7 +159,7 @@ function WorkerPayrollManager({ onOpenAttendance }) {
     if (!deleteTarget) return;
     try {
       await deletePayroll(deleteTarget.id);
-      toast.success("Payroll deleted.");
+      toast.success(translate("Payroll deleted."));
       setDeleteTarget(null);
       await loadPayrolls();
     } catch (err) {
@@ -169,7 +170,7 @@ function WorkerPayrollManager({ onOpenAttendance }) {
   const handleApprove = async (id) => {
     try {
       await approvePayroll(id);
-      toast.success("Payroll approved.");
+      toast.success(translate("Payroll approved."));
       await loadPayrolls();
     } catch {
       // Central axios handling shows the user-facing error.
@@ -256,48 +257,48 @@ function WorkerPayrollManager({ onOpenAttendance }) {
       Number(payroll.advances || 0) + Number(payroll.deductions || 0);
 
     return {
-      title: "Daily Worker Payroll Receipt",
+      title: translate("Daily Worker Payroll Receipt"),
       subtitle: payroll.project_name || "Daily worker payment",
       receiptNumber: `DWP-${String(payroll.id || "").padStart(6, "0")}`,
       receiptDate: displayDate(payroll.payment_date || payroll.period_end),
-      status: payroll.is_paid ? "Paid" : labelize(payroll.status),
+      status: payroll.is_paid ? translate("Paid") : labelize(payroll.status),
       amountLabel: "Net Payment",
       amount: netPay,
       currency,
       details: [
-        { label: "Worker", value: payroll.worker_name },
-        { label: "Worker ID", value: payroll.worker_id_code },
-        { label: "Project", value: payroll.project_name || "General" },
+        { label: translate("Worker"), value: payroll.worker_name },
+        { label: translate("Worker ID"), value: payroll.worker_id_code },
+        { label: translate("Project"), value: payroll.project_name || translate("General") },
         {
-          label: "Payroll Period",
-          value: `${displayDate(payroll.period_start)} to ${displayDate(payroll.period_end)}`,
+          label: translate("Payroll Period"),
+          value: translate("{{start}} to {{end}}", { "start": displayDate(payroll.period_start), "end": displayDate(payroll.period_end) }),
         },
-        { label: "Payment Date", value: displayDate(payroll.payment_date) },
-        { label: "Payment Method", value: labelize(payroll.payment_method) },
-        { label: "Status", value: payroll.is_paid ? "Paid" : labelize(payroll.status) },
-        { label: "Recorded At", value: formatDateTime(payroll.created_at) || "-" },
-        { label: "Payroll ID", value: payroll.id ? `#${payroll.id}` : "-" },
+        { label: translate("Payment Date"), value: displayDate(payroll.payment_date) },
+        { label: translate("Payment Method"), value: labelize(payroll.payment_method) },
+        { label: translate("Status"), value: payroll.is_paid ? translate("Paid") : labelize(payroll.status) },
+        { label: translate("Recorded At"), value: formatDateTime(payroll.created_at) || "-" },
+        { label: translate("Payroll ID"), value: payroll.id ? `#${payroll.id}` : "-" },
       ],
       sections: [
         {
-          title: "Payroll Breakdown",
+          title: translate("Payroll Breakdown"),
           rows: [
-            { label: "Days Worked", value: payroll.total_days_worked || "0" },
-            { label: "Overtime Hours", value: payroll.total_overtime_hours || "0" },
-            { label: "Daily Rate", value: money(payroll.daily_rate_applied, currency) },
-            { label: "Overtime Rate", value: money(payroll.overtime_rate_applied, currency) },
-            { label: "Gross Amount", value: money(payroll.gross_amount, currency) },
-            { label: "Advances Deducted", value: money(payroll.advances, currency) },
-            { label: "Other Deductions", value: money(payroll.deductions, currency) },
-            { label: "Total Deductions", value: money(totalDeductions, currency) },
-            { label: "Net Payment", value: money(netPay, currency) },
+            { label: translate("Days Worked"), value: payroll.total_days_worked || "0" },
+            { label: translate("Overtime Hours"), value: payroll.total_overtime_hours || "0" },
+            { label: translate("Daily Rate"), value: money(payroll.daily_rate_applied, currency) },
+            { label: translate("Overtime Rate"), value: money(payroll.overtime_rate_applied, currency) },
+            { label: translate("Gross Amount"), value: money(payroll.gross_amount, currency) },
+            { label: translate("Advances Deducted"), value: money(payroll.advances, currency) },
+            { label: translate("Other Deductions"), value: money(payroll.deductions, currency) },
+            { label: translate("Total Deductions"), value: money(totalDeductions, currency) },
+            { label: translate("Net Payment"), value: money(netPay, currency) },
           ],
         },
       ],
       notes: payroll.notes,
       signatures: [
-        "Prepared By",
-        "Approved By",
+        translate("Prepared By"),
+        translate("Approved By"),
         "Paid By",
         "Worker Signature",
       ],
@@ -336,16 +337,16 @@ function WorkerPayrollManager({ onOpenAttendance }) {
           name: deleteTarget?.worker_name || "",
         })}
         loading={loading}
-        confirmLabel="Delete"
+        confirmLabel={translate("Delete")}
       />
       <ConfirmDialog
         isOpen={Boolean(markPaidTarget)}
         onClose={() => setMarkPaidTarget(null)}
         onConfirm={confirmMarkPaid}
-        title="Mark payroll paid"
+        title={translate("Mark payroll paid")}
         message={t("WorkerPayrollManager.confirmPayment")}
         loading={loading}
-        confirmLabel="Mark paid"
+        confirmLabel={translate("Mark paid")}
         destructive={false}
       />
       <MissingAttendanceModal
@@ -469,9 +470,7 @@ function WorkerPayrollManager({ onOpenAttendance }) {
               htmlFor="worker-payroll-project"
               className="block text-sm mb-1"
               style={{ color: "var(--muted)" }}
-            >
-              Project
-            </label>
+            >{translate("Project")}</label>
             <select
               id="worker-payroll-project"
               value={generationProject}
@@ -483,7 +482,7 @@ function WorkerPayrollManager({ onOpenAttendance }) {
                 color: "var(--text)",
               }}
             >
-              <option value="">General / no project</option>
+              <option value="">{translate("General / no project")}</option>
               {projects.map((project) => (
                 <option key={project.id} value={project.id}>
                   {project.name}
@@ -627,8 +626,8 @@ function WorkerPayrollManager({ onOpenAttendance }) {
                         onClick={() => setReceiptPayroll(pay)}
                         className="rounded border p-2"
                         style={{ borderColor: "var(--border)" }}
-                        title="Print receipt"
-                        aria-label="Print payroll receipt"
+                        title={translate("Print receipt")}
+                        aria-label={translate("Print payroll receipt")}
                       >
                         <Printer className="h-4 w-4" />
                       </button>
@@ -725,17 +724,13 @@ function WorkerPayrollManager({ onOpenAttendance }) {
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>
-                        Gross
-                      </dt>
+                      <dt className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>{translate("Gross")}</dt>
                       <dd className="mt-1 text-sm font-medium">
                         {pay.gross_amount} {pay.currency}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>
-                        Net
-                      </dt>
+                      <dt className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>{translate("Net")}</dt>
                       <dd className="mt-1 text-sm font-bold" style={{ color: "var(--success)" }}>
                         {pay.net_pay} {pay.currency}
                       </dd>
@@ -749,9 +744,7 @@ function WorkerPayrollManager({ onOpenAttendance }) {
                       style={{ borderColor: "var(--border)" }}
                       type="button"
                     >
-                      <Printer className="h-4 w-4" />
-                      Print
-                    </button>
+                      <Printer className="h-4 w-4" />{translate("Print")}</button>
                     {canUpdate && !pay.is_paid && pay.status === "draft" && (
                       <button
                         onClick={() => handleApprove(pay.id)}
@@ -811,6 +804,7 @@ function MissingAttendanceModal({
   missingDates,
   t,
 }) {
+  useLanguage();
   const firstMissingDate = missingDates[0];
 
   return (
@@ -824,13 +818,10 @@ function MissingAttendanceModal({
         <div className="flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
           <div className="space-y-2">
-            <p className="text-sm font-medium">
-              Attendance has not been recorded for {firstMissingDate}. Please complete attendance before generating payroll.
-            </p>
+            <p className="text-sm font-medium">{translate("Attendance has not been recorded for")}{" "}{firstMissingDate}{translate(". Please complete attendance before generating payroll.")}</p>
             {missingDates.length > 1 && (
               <p className="text-sm leading-6">
-                {missingDates.length} working days are missing attendance.
-              </p>
+                {missingDates.length}{" "}{translate("working days are missing attendance.")}</p>
             )}
           </div>
         </div>
@@ -1195,13 +1186,14 @@ function PayrollFormModal({
 }
 
 function Field({ label, children }) {
+  useLanguage();
   return (
     <label className="block">
       <span
         className="mb-1 block text-xs font-medium"
         style={{ color: "var(--muted)" }}
       >
-        {label}
+        {translate(label)}
       </span>
       {children}
     </label>

@@ -1,3 +1,5 @@
+import { translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 import Modal from "./Modal";
 
 export default function ConfirmDialog({
@@ -11,6 +13,7 @@ export default function ConfirmDialog({
   cancelLabel = "Cancel",
   destructive = true,
 }) {
+  useLanguage();
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title} size="sm">
       <p className="mb-6 break-words text-sm leading-6" style={{ color: "var(--muted)" }}>
@@ -36,7 +39,7 @@ export default function ConfirmDialog({
           className="min-h-12 rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors disabled:opacity-50 sm:min-h-0"
           style={{ backgroundColor: destructive ? "var(--danger)" : "var(--primary)" }}
         >
-          {loading ? "Processing..." : confirmLabel}
+          {loading ? translate("Processing...") : confirmLabel}
         </button>
       </div>
     </Modal>

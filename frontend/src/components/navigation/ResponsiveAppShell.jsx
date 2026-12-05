@@ -1,3 +1,5 @@
+import { translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 import { useEffect, useMemo, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { LogOut, Menu, Settings, X } from "lucide-react";
@@ -22,6 +24,7 @@ export default function ResponsiveAppShell({
   logoutLabel = "Logout",
   maxWidth = "max-w-9xl",
 }) {
+  useLanguage();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
   const visibleLinks = useMemo(() => links.filter(Boolean), [links]);
@@ -83,7 +86,7 @@ export default function ResponsiveAppShell({
                 }
               >
                 {Icon && <Icon className="h-4 w-4 shrink-0" />}
-                <span className="truncate">{label}</span>
+                <span className="truncate">{translate(label)}</span>
               </NavLink>
             ))}
           </div>
@@ -121,7 +124,7 @@ export default function ResponsiveAppShell({
               type="button"
               onClick={() => setDrawerOpen(true)}
               className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-(--muted) transition active:bg-(--hover) md:hidden"
-              aria-label="Open navigation"
+              aria-label={translate("Open navigation")}
               aria-expanded={drawerOpen}
               aria-controls="mobile-app-drawer"
             >
@@ -170,7 +173,7 @@ export default function ResponsiveAppShell({
             type="button"
             onClick={() => setDrawerOpen(false)}
             className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-(--muted) active:bg-(--hover)"
-            aria-label="Close navigation"
+            aria-label={translate("Close navigation")}
           >
             <X className="h-5 w-5" />
           </button>
@@ -192,7 +195,7 @@ export default function ResponsiveAppShell({
                 }
               >
                 {Icon && <Icon className="h-5 w-5 shrink-0" />}
-                <span className="truncate">{label}</span>
+                <span className="truncate">{translate(label)}</span>
               </NavLink>
             ))}
           </div>

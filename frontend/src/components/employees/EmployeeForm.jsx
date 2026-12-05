@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import usePost from "../../hooks/usePost";
@@ -60,7 +61,7 @@ export default function EmployeeForm({
       setLocalError(
         getFriendlyErrorMessage(
           error,
-          "The requested item could not be found.",
+          translate("The requested item could not be found."),
         ),
       );
     } finally {
@@ -140,10 +141,10 @@ export default function EmployeeForm({
       setSaving(true);
       if (currentEmployee?.id) {
         await instance.put(`/employees/${currentEmployee.id}/`, payload);
-        toast.success("Employee updated.");
+        toast.success(translate("Employee updated."));
       } else {
         await postData("/employees/", payload);
-        toast.success("Employee created.");
+        toast.success(translate("Employee created."));
       }
       onSuccess?.();
     } catch (err) {
@@ -349,14 +350,13 @@ export default function EmployeeForm({
             }}
             required
           >
-            <option value="PROJECT">Project Employee</option>
-            <option value="OFFICE">Office Employee</option>
+            <option value="PROJECT">{translate("Project Employee")}</option>
+            <option value="OFFICE">{translate("Office Employee")}</option>
           </select>
         </div>
         {formData.employment_type === "PROJECT" && (
           <div>
-            <label className={labelClass} style={{ color: "var(--text)" }}>
-              Project <span className="text-red-500">*</span>
+            <label className={labelClass} style={{ color: "var(--text)" }}>{translate("Project")}{" "}<span className="text-red-500">*</span>
             </label>
             <select
               name="project"
@@ -370,7 +370,7 @@ export default function EmployeeForm({
               }}
               required
             >
-              <option value="">Select Project</option>
+              <option value="">{translate("Select Project")}</option>
               {projects.map((project) => (
                 <option key={project.id} value={project.id}>
                   {project.name}

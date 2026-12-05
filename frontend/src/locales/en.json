@@ -26,7 +26,9 @@
     "noPagesFound": "No pages found",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "brand": "ManagerHub"
+    "brand": "ManagerHub",
+    "services": "Services",
+    "serviceExpenses": "Service Expenses"
   },
 
   "dashboard": {
@@ -281,7 +283,9 @@
       "confirmNewPassword": "Confirm New Password",
       "leaveBlankPassword": "Leave blank to keep the current password.",
       "errors": {
-        "passwordMatch": "Passwords do not match."
+        "passwordMatch": "Passwords do not match.",
+        "username": "Username is required",
+        "passwordLength": "Password must be at least 8 characters"
       },
       "title": "User Management",
       "subtitle": "Assign roles and control account status.",
@@ -293,7 +297,9 @@
       "status": "Status",
       "actions": "Actions",
       "enable": "Enable",
-      "disable": "Disable"
+      "disable": "Disable",
+      "empty": "No users found",
+      "create": "Create User"
     },
     "permissions": {
       "title": "Permission Management",
@@ -323,7 +329,10 @@
       "payrolls": "Payrolls",
       "attendance": "Attendance",
       "reports": "Reports",
-      "brand": "ManagerHub"
+      "brand": "ManagerHub",
+      "services": "Services",
+      "serviceExpenses": "Service Expenses",
+      "subcontractors": "Subcontractors"
     },
     "dashboard": {
       "title": "Data Entry Panel",
@@ -529,7 +538,55 @@
     "AVAILABLE": "Available",
     "SOLD": "Sold",
     "confirmDelete": "Delete this record?",
-    "deleted": "Record deleted."
+    "deleted": "Record deleted.",
+    "units": "units",
+    "sold": "sold",
+    "available": "available",
+    "inventoryTitle": "All Apartments",
+    "inventorySubtitle": "Search the complete project inventory and open any apartment.",
+    "clearSelection": "Clear selection",
+    "refresh": "Refresh",
+    "totalApartments": "Total Apartments",
+    "availableApartments": "Available",
+    "soldApartments": "Sold",
+    "occupancy": "Occupancy",
+    "clickRow": "Click any row to open details",
+    "active": "active",
+    "searchApartments": "Search apartments",
+    "searchPlaceholder": "Number, type, building, or floor",
+    "allBuildings": "All buildings",
+    "allFloors": "All floors",
+    "allStatuses": "All statuses",
+    "clearFilters": "Clear",
+    "noFilteredApartments": "No apartments match these filters.",
+    "changeFilters": "Change or clear the filters to see more results.",
+    "createFirstApartment": "Select a building and floor below to create the first apartment.",
+    "viewDetails": "View Details",
+    "showing": "Showing",
+    "of": "of",
+    "buildingHelp": "Select a building to manage its floors and apartments.",
+    "reset": "Reset",
+    "select": "Select",
+    "waitingBuilding": "Waiting for building",
+    "waitingFloor": "Waiting for floor",
+    "selected": "Selected",
+    "manage": "Manage",
+    "noBuildingsDesc": "Create your first building to start organizing floors and apartments.",
+    "selectBuildingFirst": "Select a building above to manage floors",
+    "selectBuildingHint": "Floors belong to a building. Pick one to continue.",
+    "noFloorsDesc": "Add floors one by one or bulk-create a whole range at once.",
+    "noApartmentsDesc": "Add the first apartment on this floor or bulk-create many at once.",
+    "editBuilding": "Edit Building",
+    "requiredFields": "Name is required",
+    "cancel": "Cancel",
+    "buildingDescPh": "Entrance, side, notes…",
+    "editFloor": "Edit Floor",
+    "editApartment": "Edit Apartment",
+    "aptRequired": "Apartment number is required",
+    "descPh": "View, features, notes…",
+    "draftAutoSaved": "Draft auto-saves & resumes",
+    "draftSaved": "Draft auto-saved",
+    "addRowApartment": "Add Apartment Row"
   },
   "ApartmentManagementPage": {
     "subtitle": "Select a project, then create buildings, floors, apartments, and sales.",
@@ -537,7 +594,8 @@
     "loading": "Loading projects…",
     "loadError": "Unable to load projects.",
     "noProjects": "No accessible projects were found.",
-    "noPermission": "You do not have permission to access apartment management."
+    "noPermission": "You do not have permission to access apartment management.",
+    "workspace": "Property workspace"
   },
   "DashboardApartments": {
     "title": "Apartment Sales Overview",
@@ -670,7 +728,10 @@
     "adjustFilters": "Try clearing or changing the filters.",
     "recordsAppear": "Recorded sales will appear here.",
     "records": "Active sales records",
-    "cancelledSales": "Cancelled sales"
+    "cancelledSales": "Cancelled sales",
+    "soldAmount": "Sold",
+    "received": "Received",
+    "noPermission": "You do not have permission to view apartment sales."
   },
   "ProjectEditView": {
     "title": "Edit Project",
@@ -1419,7 +1480,9 @@
       "softwareSubscriptions": "Software & Subscriptions",
       "salaries": "Salaries",
       "miscellaneous": "Miscellaneous",
-      "other": "Other"
+      "other": "Other",
+      "food_costs": "Food Costs",
+      "repairing": "Repairs"
     },
     "sortOptions": {
       "dateNewest": "Date (Newest)",
@@ -2009,7 +2072,9 @@
     "deleteWorker": "Delete worker",
     "couldNotLoadWorkerDetails": "Could not load worker details.",
     "deleteConfirmation": "Delete {{name}}? This cannot be undone.",
-    "couldNotDeleteWorker": "Could not delete this worker. They may already have payroll records."
+    "couldNotDeleteWorker": "Could not delete this worker. They may already have payroll records.",
+    "searchWorkersPlaceholder": "Search workers",
+    "overtimeRate": "Overtime Rate"
   },
 
   "dailyWorkers": {
@@ -2020,7 +2085,8 @@
       "attendance": "Daily Attendance",
       "payroll": "Payroll Management",
       "advances": "Advance Payments"
-    }
+    },
+    "noPermission": "You do not have permission to access daily worker records."
   },
 
   "AddWorkerModal": {
@@ -2154,5 +2220,14 @@
       "approved": "Approved",
       "paid": "Paid"
     }
-  }
+  },
+  "refresh": "Refresh",
+  "active": "Active",
+  "inactive": "Inactive",
+  "to": "To",
+  "constructionWorkers": "Daily Workers",
+  "editWorker": "Edit Worker",
+  "editWorkerAria": "Edit Worker",
+  "deleteWorker": "Delete Worker",
+  "deleteWorkerAria": "Delete Worker"
 }

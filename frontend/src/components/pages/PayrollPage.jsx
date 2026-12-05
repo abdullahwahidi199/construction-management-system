@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import useFetch from "../../hooks/useFetch";
@@ -57,12 +58,12 @@ function getAdvanceAmountDeducted(advance) {
 
 function getAdvanceStatusLabel(advance) {
   if (advance?.advance_status_label) return advance.advance_status_label;
-  if (advance?.status === "cancelled") return "Cancelled";
+  if (advance?.status === "cancelled") return translate("Cancelled");
   if (numeric(advance?.remaining_balance) <= 0) return "Fully Deducted";
   if (numeric(advance?.remaining_balance) < numeric(advance?.amount)) {
     return "Partially Deducted";
   }
-  return "Outstanding";
+  return translate("Outstanding");
 }
 
 function groupAdvancesByMonth(advances, calendar) {
@@ -134,7 +135,7 @@ export default function PayrollPage() {
         await deleteData(`/payrolls/${deleteConfirm.id}/`);
         setDeleteConfirm(null);
         await refetch();
-        toast.success("Payroll record deleted.");
+        toast.success(translate("Payroll record deleted."));
       } catch {
         // Central API handling displays the user-facing error toast.
       }
@@ -151,21 +152,21 @@ export default function PayrollPage() {
   const handlePaymentRecorded = async () => {
     setPaymentTarget(null);
     await refetch();
-    toast.success("Payment recorded.");
+    toast.success(translate("Payment recorded."));
   };
 
   const handleAdvanceSaved = async () => {
     setShowAdvanceForm(false);
     setEditingAdvance(null);
     await refetchAdvances();
-    toast.success("Salary advance saved.");
+    toast.success(translate("Salary advance saved."));
   };
 
   const handleCancelAdvance = async (advance) => {
     try {
       await instance.patch(`/salary-advances/${advance.id}/`, { status: "cancelled" });
       await refetchAdvances();
-      toast.success("Salary advance cancelled.");
+      toast.success(translate("Salary advance cancelled."));
     } catch (err) {
       toast.error(getFriendlyErrorMessage(err, "Unable to cancel advance."));
     }
@@ -177,7 +178,7 @@ export default function PayrollPage() {
         payment_status: newStatus,
       });
       await refetch();
-      toast.success("Payroll status updated.");
+      toast.success(translate("Payroll status updated."));
     } catch (err) {
       toast.error(getFriendlyErrorMessage(err, "Unable to save changes."));
     }
@@ -204,7 +205,7 @@ export default function PayrollPage() {
       link.click();
       link.remove();
       window.URL.revokeObjectURL(url);
-      toast.success("Payroll PDF exported.");
+      toast.success(translate("Payroll PDF exported."));
     } catch (error) {
       toast.error(getFriendlyErrorMessage(error, "Unable to export PDF."));
     } finally {
@@ -343,8 +344,8 @@ export default function PayrollPage() {
 
       <div className="mb-6 grid grid-cols-1 gap-2 sm:grid-cols-3">
         {[
-          ["payrolls", "Payrolls", ListChecks],
-          ["advances", "Salary Advances", HandCoins],
+          ["payrolls", translate("Payrolls"), ListChecks],
+          ["advances", translate("Salary Advances"), HandCoins],
           ["employees", "Employee Summary", UserRound],
         ].map(([id, label, Icon]) => (
           <button
@@ -359,7 +360,7 @@ export default function PayrollPage() {
             }}
           >
             <Icon className="h-4 w-4" />
-            {label}
+            {translate(label)}
           </button>
         ))}
       </div>
@@ -416,9 +417,9 @@ export default function PayrollPage() {
             borderColor: "var(--border)",
           }}
         >
-          <option value="">All Payroll Types</option>
-          <option value="PROJECT">Project Payroll</option>
-          <option value="OFFICE">Office Payroll</option>
+          <option value="">{translate("All Payroll Types")}</option>
+          <option value="PROJECT">{translate("Project Payroll")}</option>
+          <option value="OFFICE">{translate("Office Payroll")}</option>
         </select>
         <select
           value={projectFilter}
@@ -430,7 +431,7 @@ export default function PayrollPage() {
             borderColor: "var(--border)",
           }}
         >
-          <option value="">All Projects</option>
+          <option value="">{translate("All Projects")}</option>
           {Array.isArray(projects) &&
             projects.map((project) => (
               <option key={project.id} value={project.id}>
@@ -525,36 +526,28 @@ export default function PayrollPage() {
                 </div>
 
                 <div className="flex justify-between text-sm">
-                  <span style={{ color: "var(--muted)" }}>
-                    Advances paid
-                  </span>
+                  <span style={{ color: "var(--muted)" }}>{translate("Advances paid")}</span>
                   <span style={{ color: "var(--danger)" }}>
                     {currency} {data.advancesPaid.toLocaleString()}
                   </span>
                 </div>
 
                 <div className="flex justify-between text-sm">
-                  <span style={{ color: "var(--muted)" }}>
-                    Advance deductions
-                  </span>
+                  <span style={{ color: "var(--muted)" }}>{translate("Advance deductions")}</span>
                   <span style={{ color: "var(--warning)" }}>
                     {currency} {data.advanceDeductions.toLocaleString()}
                   </span>
                 </div>
 
                 <div className="flex justify-between text-sm">
-                  <span style={{ color: "var(--muted)" }}>
-                    Cash outflow
-                  </span>
+                  <span style={{ color: "var(--muted)" }}>{translate("Cash outflow")}</span>
                   <span style={{ color: "var(--primary)" }}>
                     {currency} {data.cashOutflow.toLocaleString()}
                   </span>
                 </div>
 
                 <div className="flex justify-between text-sm">
-                  <span style={{ color: "var(--muted)" }}>
-                    Paid / balance
-                  </span>
+                  <span style={{ color: "var(--muted)" }}>{translate("Paid / balance")}</span>
                   <span style={{ color: "var(--text)" }}>
                     {currency} {data.amountPaid.toLocaleString()} / {data.balanceDue.toLocaleString()}
                   </span>
@@ -574,13 +567,13 @@ export default function PayrollPage() {
                   <span style={{ color: "var(--success)" }}>{data.paid}</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span style={{ color: "var(--muted)" }}>Project Payroll</span>
+                  <span style={{ color: "var(--muted)" }}>{translate("Project Payroll")}</span>
                   <span style={{ color: "var(--text)" }}>
                     {currency} {(data.projectPayroll || 0).toLocaleString()}
                   </span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span style={{ color: "var(--muted)" }}>Office Payroll</span>
+                  <span style={{ color: "var(--muted)" }}>{translate("Office Payroll")}</span>
                   <span style={{ color: "var(--text)" }}>
                     {currency} {(data.officePayroll || 0).toLocaleString()}
                   </span>
@@ -621,14 +614,14 @@ export default function PayrollPage() {
               <tr>
                 {[
                   t("PayrollPage.table.employee"),
-                  "Allocation",
+                  translate("Allocation"),
                   t("PayrollPage.table.period"),
                   t("PayrollPage.table.paymentDate"),
                   t("PayrollPage.table.grossPay"),
-                  "Advances",
+                  translate("Advances"),
                   t("PayrollPage.table.netPay"),
-                  "Payment Status",
-                  "Paid / Balance",
+                  translate("Payment Status"),
+                  translate("Paid / Balance"),
                   t("PayrollPage.table.actions"),
                 ].map((header) => (
                   <th
@@ -723,8 +716,7 @@ export default function PayrollPage() {
                   </td>
                   <td className="px-4 py-3 text-sm">
                     <div>{money(payroll.amount_paid, payroll.currency)}</div>
-                    <div className="text-xs text-[var(--muted)]">
-                      Due {money(payroll.balance_due, payroll.currency)}
+                    <div className="text-xs text-[var(--muted)]">{translate("Due")}{" "}{money(payroll.balance_due, payroll.currency)}
                     </div>
                   </td>
 
@@ -735,9 +727,7 @@ export default function PayrollPage() {
                           onClick={() => setPaymentTarget(payroll)}
                           className="text-xs font-medium"
                           style={{ color: "var(--success)" }}
-                        >
-                          Record payment
-                        </button>
+                        >{translate("Record payment")}</button>
                       )}
                       <button
                         onClick={() => {
@@ -766,9 +756,7 @@ export default function PayrollPage() {
                           }}
                           className="text-xs font-medium"
                           style={{ color: "var(--success)" }}
-                        >
-                          Details
-                        </button>
+                        >{translate("Details")}</button>
                       </div>
                     </div>
                   </td>
@@ -793,15 +781,13 @@ export default function PayrollPage() {
                     className="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold capitalize"
                     style={getStatusBadge(payroll.payment_status)}
                   >
-                    {payroll.payment_status || "pending"}
+                    {translate(payroll.payment_status || "pending")}
                   </span>
                 </div>
 
                 <dl className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
                   <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
-                      Allocation
-                    </dt>
+                    <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">{translate("Allocation")}</dt>
                     <dd className="mt-1 text-sm font-medium text-[var(--text)]">
                       {payroll.allocation_type_display ||
                         payroll.employment_type_display ||
@@ -836,9 +822,7 @@ export default function PayrollPage() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
-                      Advances
-                    </dt>
+                    <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">{translate("Advances")}</dt>
                     <dd className="mt-1 text-sm font-medium text-[var(--danger)]">
                       {money(payroll.advance_deductions, payroll.currency)}
                     </dd>
@@ -852,13 +836,10 @@ export default function PayrollPage() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
-                      Paid / Balance
-                    </dt>
+                    <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">{translate("Paid / Balance")}</dt>
                     <dd className="mt-1 text-sm font-medium text-[var(--text)]">
                       {money(payroll.amount_paid, payroll.currency)}
-                      <span className="block text-xs text-[var(--muted)]">
-                        Due {money(payroll.balance_due, payroll.currency)}
+                      <span className="block text-xs text-[var(--muted)]">{translate("Due")}{" "}{money(payroll.balance_due, payroll.currency)}
                       </span>
                     </dd>
                   </div>
@@ -870,9 +851,7 @@ export default function PayrollPage() {
                       type="button"
                       onClick={() => setPaymentTarget(payroll)}
                       className="h-12 rounded-xl border border-[var(--border)] px-4 text-sm font-medium text-[var(--success)]"
-                    >
-                      Record payment
-                    </button>
+                    >{translate("Record payment")}</button>
                   )}
                   <button
                     type="button"
@@ -900,9 +879,7 @@ export default function PayrollPage() {
                       setShowPrintModal(true);
                     }}
                     className="h-12 rounded-xl border border-[var(--border)] px-4 text-sm font-medium text-[var(--success)]"
-                  >
-                    Details
-                  </button>
+                  >{translate("Details")}</button>
                 </div>
               </article>
             ))}
@@ -976,7 +953,7 @@ export default function PayrollPage() {
           setShowAdvanceForm(false);
           setEditingAdvance(null);
         }}
-        title={editingAdvance ? "Edit Salary Advance" : "New Salary Advance"}
+        title={editingAdvance ? translate("Edit Salary Advance") : translate("New Salary Advance")}
         size="md"
       >
         <SalaryAdvanceForm
@@ -993,7 +970,7 @@ export default function PayrollPage() {
       <Modal
         isOpen={Boolean(paymentTarget)}
         onClose={() => setPaymentTarget(null)}
-        title="Record Payroll Payment"
+        title={translate("Record Payroll Payment")}
         size="md"
       >
         {paymentTarget && (
@@ -1038,6 +1015,7 @@ function SalaryAdvancesPanel({
   onCancelAdvance,
   calendar,
 }) {
+  useLanguage();
   const totals = advances.reduce(
     (acc, advance) => {
       if (advance.status !== "cancelled") {
@@ -1058,42 +1036,36 @@ function SalaryAdvancesPanel({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-[var(--text)]">
-            Salary Advances
-          </h2>
-          <p className="text-sm text-[var(--muted)]">
-            Track employee advances until they are deducted from payroll.
-          </p>
+          <h2 className="text-lg font-semibold text-[var(--text)]">{translate("Salary Advances")}</h2>
+          <p className="text-sm text-[var(--muted)]">{translate("Track employee advances until they are deducted from payroll.")}</p>
         </div>
         <button
           type="button"
           onClick={onCreate}
           className="rounded-lg px-4 py-2 text-sm font-medium text-white"
           style={{ backgroundColor: "var(--primary)" }}
-        >
-          New Advance
-        </button>
+        >{translate("New Advance")}</button>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
-        <SummaryTile label="Total Given" value={money(totals.given)} />
-        <SummaryTile label="Deducted Through Payroll" value={money(totals.deducted)} />
-        <SummaryTile label="Outstanding" value={money(totals.outstanding)} tone="danger" />
-        <SummaryTile label="Outstanding Advances" value={totals.active} />
+        <SummaryTile label={translate("Total Given")} value={money(totals.given)} />
+        <SummaryTile label={translate("Deducted Through Payroll")} value={money(totals.deducted)} />
+        <SummaryTile label={translate("Outstanding")} value={money(totals.outstanding)} tone="danger" />
+        <SummaryTile label={translate("Outstanding Advances")} value={totals.active} />
       </div>
 
       <div className="overflow-hidden rounded-xl border" style={{ borderColor: "var(--border)" }}>
         {loading ? (
-          <div className="p-5 text-sm text-[var(--muted)]">Loading advances...</div>
+          <div className="p-5 text-sm text-[var(--muted)]">{translate("Loading advances...")}</div>
         ) : advances.length === 0 ? (
-          <div className="p-5 text-sm text-[var(--muted)]">No salary advances recorded.</div>
+          <div className="p-5 text-sm text-[var(--muted)]">{translate("No salary advances recorded.")}</div>
         ) : (
           <div className="divide-y divide-[var(--border)]">
             {groupedAdvances.map((group) => (
               <section key={group.key} className="divide-y divide-[var(--border)]">
                 <div className="bg-[var(--hover)] px-4 py-3">
                   <h3 className="text-sm font-semibold text-[var(--text)]">
-                    {group.label}
+                    {translate(group.label)}
                   </h3>
                 </div>
                 {group.advances.map((advance) => (
@@ -1105,16 +1077,16 @@ function SalaryAdvancesPanel({
                       <h3 className="font-semibold text-[var(--text)]">
                         {advance.employee_name ||
                           employees.find((emp) => emp.id === advance.employee)?.full_name ||
-                          "Employee"}
+                          translate("Employee")}
                       </h3>
                       <p className="text-sm text-[var(--muted)]">
                         {advance.reason || "No reason provided"}
                       </p>
                     </div>
-                    <Metric label="Advance Month" value={getAdvanceMonthLabel(advance, calendar)} />
-                    <Metric label="Original Amount" value={money(advance.amount)} />
-                    <Metric label="Amount Deducted" value={money(getAdvanceAmountDeducted(advance))} />
-                    <Metric label="Remaining" value={money(advance.remaining_balance)} />
+                    <Metric label={translate("Advance Month")} value={getAdvanceMonthLabel(advance, calendar)} />
+                    <Metric label={translate("Original Amount")} value={money(advance.amount)} />
+                    <Metric label={translate("Amount Deducted")} value={money(getAdvanceAmountDeducted(advance))} />
+                    <Metric label={translate("Remaining")} value={money(advance.remaining_balance)} />
                     <div className="flex flex-wrap items-center justify-end gap-2">
                       <span className="rounded-full bg-[var(--hover)] px-2.5 py-1 text-xs font-semibold">
                         {getAdvanceStatusLabel(advance)}
@@ -1124,17 +1096,13 @@ function SalaryAdvancesPanel({
                         onClick={() => onEdit(advance)}
                         className="rounded border px-3 py-2 text-xs font-medium"
                         style={{ borderColor: "var(--border)" }}
-                      >
-                        Edit
-                      </button>
+                      >{translate("Edit")}</button>
                       {advance.status === "active" && (
                         <button
                           type="button"
                           onClick={() => onCancelAdvance(advance)}
                           className="rounded border border-red-500/20 px-3 py-2 text-xs font-medium text-[var(--danger)]"
-                        >
-                          Cancel
-                        </button>
+                        >{translate("Cancel")}</button>
                       )}
                     </div>
                   </article>
@@ -1149,6 +1117,7 @@ function SalaryAdvancesPanel({
 }
 
 function SalaryAdvanceForm({ employees, advance, onSuccess, onCancel }) {
+  useLanguage();
   const { calendar } = useCalendar("payroll");
   const initialAdvanceMonth =
     monthKeyFromDate(advance?.date, calendar) || currentMonthKey(calendar);
@@ -1193,7 +1162,7 @@ function SalaryAdvanceForm({ employees, advance, onSuccess, onCancel }) {
     setError("");
     const bounds = monthBoundsFromKey(formData.advance_month, calendar);
     if (!bounds.start) {
-      setError("Please select a valid advance month.");
+      setError(translate("Please select a valid advance month."));
       return;
     }
     try {
@@ -1228,7 +1197,7 @@ function SalaryAdvanceForm({ employees, advance, onSuccess, onCancel }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && <p className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-[var(--danger)]">{error}</p>}
-      <Field label="Employee">
+      <Field label={translate("Employee")}>
         <select
           required
           value={formData.employee}
@@ -1237,7 +1206,7 @@ function SalaryAdvanceForm({ employees, advance, onSuccess, onCancel }) {
           className={inputClass}
           style={inputStyle}
         >
-          <option value="">Select employee</option>
+          <option value="">{translate("Select employee")}</option>
           {employees.map((employee) => (
             <option key={employee.id} value={employee.id}>
               {employee.full_name} ({employee.employee_id})
@@ -1246,7 +1215,7 @@ function SalaryAdvanceForm({ employees, advance, onSuccess, onCancel }) {
         </select>
       </Field>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field label="Amount">
+        <Field label={translate("Amount")}>
           <input
             required
             type="number"
@@ -1260,7 +1229,7 @@ function SalaryAdvanceForm({ employees, advance, onSuccess, onCancel }) {
           />
         </Field>
         <CalendarMonthPicker
-          label="Advance Month"
+          label={translate("Advance Month")}
           required
           value={formData.advance_month}
           onChange={handleAdvanceMonthChange}
@@ -1270,7 +1239,7 @@ function SalaryAdvanceForm({ employees, advance, onSuccess, onCancel }) {
           style={inputStyle}
         />
       </div>
-      <Field label="Reason">
+      <Field label={translate("Reason")}>
         <input
           value={formData.reason}
           onChange={(event) => setFormData((prev) => ({ ...prev, reason: event.target.value }))}
@@ -1279,20 +1248,20 @@ function SalaryAdvanceForm({ employees, advance, onSuccess, onCancel }) {
         />
       </Field>
       {advance && (
-        <Field label="Status">
+        <Field label={translate("Status")}>
           <select
             value={formData.status}
             onChange={(event) => setFormData((prev) => ({ ...prev, status: event.target.value }))}
             className={inputClass}
             style={inputStyle}
           >
-            <option value="active">Active</option>
-            <option value="deducted">Deducted</option>
-            <option value="cancelled">Cancelled</option>
+            <option value="active">{translate("Active")}</option>
+            <option value="deducted">{translate("Deducted")}</option>
+            <option value="cancelled">{translate("Cancelled")}</option>
           </select>
         </Field>
       )}
-      <Field label="Notes">
+      <Field label={translate("Notes")}>
         <textarea
           rows={3}
           value={formData.notes}
@@ -1307,6 +1276,7 @@ function SalaryAdvanceForm({ employees, advance, onSuccess, onCancel }) {
 }
 
 function PayrollPaymentForm({ payroll, onSuccess, onCancel }) {
+  useLanguage();
   const [formData, setFormData] = useState({
     amount: payroll.balance_due || "",
     payment_date: "",
@@ -1346,16 +1316,16 @@ function PayrollPaymentForm({ payroll, onSuccess, onCancel }) {
       {error && <p className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-[var(--danger)]">{error}</p>}
       <div className="rounded-lg bg-[var(--hover)] p-3 text-sm">
         <div className="flex justify-between">
-          <span>Net salary</span>
+          <span>{translate("Net salary")}</span>
           <strong>{money(payroll.net_pay, payroll.currency)}</strong>
         </div>
         <div className="mt-1 flex justify-between">
-          <span>Remaining balance</span>
+          <span>{translate("Remaining balance")}</span>
           <strong>{money(payroll.balance_due, payroll.currency)}</strong>
         </div>
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field label="Amount">
+        <Field label={translate("Amount")}>
           <input
             required
             type="number"
@@ -1368,7 +1338,7 @@ function PayrollPaymentForm({ payroll, onSuccess, onCancel }) {
             style={inputStyle}
           />
         </Field>
-        <Field label="Payment Date">
+        <Field label={translate("Payment Date")}>
           <CalendarDatePicker
             required
             value={formData.payment_date}
@@ -1379,19 +1349,19 @@ function PayrollPaymentForm({ payroll, onSuccess, onCancel }) {
           />
         </Field>
       </div>
-      <Field label="Payment Method">
+      <Field label={translate("Payment Method")}>
         <select
           value={formData.payment_method}
           onChange={(event) => setFormData((prev) => ({ ...prev, payment_method: event.target.value }))}
           className={inputClass}
           style={inputStyle}
         >
-          <option value="bank_transfer">Bank Transfer</option>
-          <option value="check">Check</option>
-          <option value="cash">Cash</option>
+          <option value="bank_transfer">{translate("Bank Transfer")}</option>
+          <option value="check">{translate("Check")}</option>
+          <option value="cash">{translate("Cash")}</option>
         </select>
       </Field>
-      <Field label="Reference Number">
+      <Field label={translate("Reference Number")}>
         <input
           value={formData.reference_number}
           onChange={(event) => setFormData((prev) => ({ ...prev, reference_number: event.target.value }))}
@@ -1399,7 +1369,7 @@ function PayrollPaymentForm({ payroll, onSuccess, onCancel }) {
           style={inputStyle}
         />
       </Field>
-      <Field label="Notes">
+      <Field label={translate("Notes")}>
         <textarea
           rows={3}
           value={formData.notes}
@@ -1421,6 +1391,7 @@ function EmployeePayrollWorkspace({
   formatDate,
   onOpenPayroll,
 }) {
+  useLanguage();
   const [summary, setSummary] = useState(null);
   const [payrollHistory, setPayrollHistory] = useState([]);
   const [advanceHistory, setAdvanceHistory] = useState([]);
@@ -1465,12 +1436,8 @@ function EmployeePayrollWorkspace({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-[var(--text)]">
-            Employee Payroll Summary
-          </h2>
-          <p className="text-sm text-[var(--muted)]">
-            Review salary, advances, payroll history, and payment status in one place.
-          </p>
+          <h2 className="text-lg font-semibold text-[var(--text)]">{translate("Employee Payroll Summary")}</h2>
+          <p className="text-sm text-[var(--muted)]">{translate("Review salary, advances, payroll history, and payment status in one place.")}</p>
         </div>
         <select
           value={selectedEmployee}
@@ -1491,46 +1458,44 @@ function EmployeePayrollWorkspace({
       </div>
 
       {loading ? (
-        <Loading message="Loading employee payroll summary..." />
+        <Loading message={translate("Loading employee payroll summary...")} />
       ) : (
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <SummaryTile label="Current Salary" value={money(selectedEmployeeData?.salary, currency)} />
-            <SummaryTile label="Outstanding Advances" value={money(summaryData.outstanding_advances, currency)} tone="danger" />
-            <SummaryTile label="Advances Given" value={money(summaryData.total_advances_given, currency)} />
-            <SummaryTile label="Advances Deducted" value={money(summaryData.total_advances_deducted, currency)} />
-            <SummaryTile label="Payrolls Processed" value={summaryData.total_payrolls_processed || 0} />
-            <SummaryTile label="Paid This Year" value={money(summaryData.total_amount_paid_this_year, currency)} tone="success" />
-            <SummaryTile label="Last Payroll Date" value={formatDate(summaryData.last_payroll_date) || "-"} />
+            <SummaryTile label={translate("Current Salary")} value={money(selectedEmployeeData?.salary, currency)} />
+            <SummaryTile label={translate("Outstanding Advances")} value={money(summaryData.outstanding_advances, currency)} tone="danger" />
+            <SummaryTile label={translate("Advances Given")} value={money(summaryData.total_advances_given, currency)} />
+            <SummaryTile label={translate("Advances Deducted")} value={money(summaryData.total_advances_deducted, currency)} />
+            <SummaryTile label={translate("Payrolls Processed")} value={summaryData.total_payrolls_processed || 0} />
+            <SummaryTile label={translate("Paid This Year")} value={money(summaryData.total_amount_paid_this_year, currency)} tone="success" />
+            <SummaryTile label={translate("Last Payroll Date")} value={formatDate(summaryData.last_payroll_date) || "-"} />
           </div>
 
           <section className="rounded-xl border" style={{ borderColor: "var(--border)" }}>
             <div className="border-b p-4" style={{ borderColor: "var(--border)" }}>
-              <h3 className="font-semibold">Payroll History</h3>
+              <h3 className="font-semibold">{translate("Payroll History")}</h3>
             </div>
             <div className="divide-y divide-[var(--border)]">
               {payrollHistory.length === 0 ? (
-                <p className="p-4 text-sm text-[var(--muted)]">No payrolls processed yet.</p>
+                <p className="p-4 text-sm text-[var(--muted)]">{translate("No payrolls processed yet.")}</p>
               ) : (
                 payrollHistory.map((payroll) => (
                   <article key={payroll.id} className="grid gap-3 p-4 md:grid-cols-[1fr_repeat(5,0.75fr)_auto]">
                     <Metric
-                      label="Period"
-                      value={`${formatDate(payroll.payroll_period_start) || "-"} to ${formatDate(payroll.payroll_period_end) || "-"}`}
+                      label={translate("Period")}
+                      value={translate("{{start}} to {{end}}", { "start": formatDate(payroll.payroll_period_start) || "-", "end": formatDate(payroll.payroll_period_end) || "-" })}
                     />
-                    <Metric label="Gross" value={money(payroll.gross_pay, payroll.currency)} />
-                    <Metric label="Deductions" value={money(payroll.total_deductions, payroll.currency)} />
-                    <Metric label="Advances" value={money(payroll.advance_deductions, payroll.currency)} />
-                    <Metric label="Net" value={money(payroll.net_pay, payroll.currency)} />
-                    <Metric label="Payment" value={`${labelize(payroll.payment_status)} ${formatDate(payroll.payment_date) || ""}`} />
+                    <Metric label={translate("Gross")} value={money(payroll.gross_pay, payroll.currency)} />
+                    <Metric label={translate("Deductions")} value={money(payroll.total_deductions, payroll.currency)} />
+                    <Metric label={translate("Advances")} value={money(payroll.advance_deductions, payroll.currency)} />
+                    <Metric label={translate("Net")} value={money(payroll.net_pay, payroll.currency)} />
+                    <Metric label={translate("Payment")} value={`${labelize(payroll.payment_status)} ${formatDate(payroll.payment_date) || ""}`} />
                     <button
                       type="button"
                       onClick={() => onOpenPayroll(payroll)}
                       className="rounded border px-3 py-2 text-sm font-medium text-[var(--primary)]"
                       style={{ borderColor: "var(--border)" }}
-                    >
-                      Open
-                    </button>
+                    >{translate("Open")}</button>
                   </article>
                 ))
               )}
@@ -1539,27 +1504,27 @@ function EmployeePayrollWorkspace({
 
           <section className="rounded-xl border" style={{ borderColor: "var(--border)" }}>
             <div className="border-b p-4" style={{ borderColor: "var(--border)" }}>
-              <h3 className="font-semibold">Advance History</h3>
+              <h3 className="font-semibold">{translate("Advance History")}</h3>
             </div>
             <div className="divide-y divide-[var(--border)]">
               {advanceHistory.length === 0 ? (
-                <p className="p-4 text-sm text-[var(--muted)]">No advances recorded.</p>
+                <p className="p-4 text-sm text-[var(--muted)]">{translate("No advances recorded.")}</p>
               ) : (
                 groupedAdvanceHistory.map((group) => (
                   <section key={group.key} className="divide-y divide-[var(--border)]">
                     <div className="bg-[var(--hover)] px-4 py-3">
                       <h4 className="text-sm font-semibold text-[var(--text)]">
-                        {group.label}
+                        {translate(group.label)}
                       </h4>
                     </div>
                     {group.advances.map((advance) => (
                       <article key={advance.id} className="grid gap-3 p-4 md:grid-cols-[1fr_repeat(4,0.75fr)]">
-                        <Metric label="Advance Month" value={getAdvanceMonthLabel(advance, calendar)} />
-                        <Metric label="Original Amount" value={money(advance.amount)} />
-                        <Metric label="Amount Deducted" value={money(getAdvanceAmountDeducted(advance))} />
-                        <Metric label="Remaining" value={money(advance.remaining_balance)} />
+                        <Metric label={translate("Advance Month")} value={getAdvanceMonthLabel(advance, calendar)} />
+                        <Metric label={translate("Original Amount")} value={money(advance.amount)} />
+                        <Metric label={translate("Amount Deducted")} value={money(getAdvanceAmountDeducted(advance))} />
+                        <Metric label={translate("Remaining")} value={money(advance.remaining_balance)} />
                         <Metric
-                          label="Status"
+                          label={translate("Status")}
                           value={
                             advance.deductions?.length
                               ? `${getAdvanceStatusLabel(advance)} - payroll #${advance.deductions
@@ -1582,6 +1547,7 @@ function EmployeePayrollWorkspace({
 }
 
 function SummaryTile({ label, value, tone }) {
+  useLanguage();
   const color =
     tone === "danger"
       ? "var(--danger)"
@@ -1590,31 +1556,34 @@ function SummaryTile({ label, value, tone }) {
         : "var(--text)";
   return (
     <div className="rounded-lg border p-4" style={{ borderColor: "var(--border)", backgroundColor: "var(--card)" }}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">{label}</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">{translate(label)}</p>
       <p className="mt-2 text-lg font-bold" style={{ color }}>{value}</p>
     </div>
   );
 }
 
 function Metric({ label, value }) {
+  useLanguage();
   return (
     <div>
-      <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">{label}</dt>
+      <dt className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">{translate(label)}</dt>
       <dd className="mt-1 break-words text-sm font-medium text-[var(--text)]">{value || "-"}</dd>
     </div>
   );
 }
 
 function Field({ label, children }) {
+  useLanguage();
   return (
     <label className="block">
-      <span className="mb-1 block text-sm font-medium text-[var(--text)]">{label}</span>
+      <span className="mb-1 block text-sm font-medium text-[var(--text)]">{translate(label)}</span>
       {children}
     </label>
   );
 }
 
 function FormActions({ onCancel, saving, submitLabel }) {
+  useLanguage();
   return (
     <div className="flex flex-col-reverse gap-3 border-t border-[var(--border)] pt-4 sm:flex-row sm:justify-end">
       <button
@@ -1622,16 +1591,14 @@ function FormActions({ onCancel, saving, submitLabel }) {
         onClick={onCancel}
         className="min-h-12 rounded-lg px-4 py-2 text-sm font-medium"
         style={{ backgroundColor: "var(--hover)", color: "var(--text)" }}
-      >
-        Cancel
-      </button>
+      >{translate("Cancel")}</button>
       <button
         type="submit"
         disabled={saving}
         className="min-h-12 rounded-lg px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
         style={{ backgroundColor: "var(--primary)" }}
       >
-        {saving ? "Saving..." : submitLabel}
+        {saving ? translate("Saving...") : submitLabel}
       </button>
     </div>
   );

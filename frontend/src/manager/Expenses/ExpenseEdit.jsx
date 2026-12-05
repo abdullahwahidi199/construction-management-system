@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useState, useEffect } from "react";
 import { X, Save, DollarSign, User, Calendar, Building2 } from "lucide-react";
 import PermissionWrapper from "../../auth/PermissionWrapper";
@@ -218,7 +219,7 @@ export default function ExpenseEdit({
             <button
               onClick={onClose}
               className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--hover)] hover:text-[var(--text)] transition-colors sm:h-10 sm:w-10"
-              aria-label="Close"
+              aria-label={translate("Close")}
             >
               <X className="h-5 w-5" />
             </button>
@@ -228,9 +229,7 @@ export default function ExpenseEdit({
           <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
             <div className="mobile-modal-content p-6 space-y-6">
             {approvalNotice && (
-              <InlineAlert type="info">
-                Financial changes to this approved expense will be sent for approval. The current approved values stay unchanged until the request is approved.
-              </InlineAlert>
+              <InlineAlert type="info">{translate("Financial changes to this approved expense will be sent for approval. The current approved values stay unchanged until the request is approved.")}</InlineAlert>
             )}
             {/* Description */}
             <div>
@@ -485,7 +484,7 @@ export default function ExpenseEdit({
                   {isSubmitting
                     ? t("ExpenseEdit.saving")
                     : approvalNotice
-                      ? "Submit for Approval"
+                      ? translate("Submit for Approval")
                       : t("ExpenseEdit.saveChanges")}
                 </button>
               </PermissionWrapper>

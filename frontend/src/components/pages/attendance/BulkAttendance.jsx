@@ -1,3 +1,4 @@
+import { translate } from "../../../i18n";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import toast from "react-hot-toast";
 import useAttendance from "../../../hooks/useAttendance";
@@ -185,7 +186,7 @@ function BulkAttendance() {
         records: normalized,
       });
       setResult(response);
-      toast.success("Attendance saved.");
+      toast.success(translate("Attendance saved."));
       await loadExistingAttendance();
     } catch (err) {
       setError(getFriendlyErrorMessage(err, "Unable to save attendance."));

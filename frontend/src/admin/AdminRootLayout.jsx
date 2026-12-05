@@ -1,3 +1,4 @@
+import { translate } from "../i18n";
 import { LayoutDashboard, ScrollText, ShieldCheck, Users } from "lucide-react";
 import { useLanguage } from "../hooks/useLanguage";
 import { useAuth } from "../auth/AuthContext";
@@ -33,7 +34,7 @@ export default function AdminRootLayout() {
       ],
     },
     {
-      label: "Audit Logs",
+      label: translate("Audit Logs"),
       to: "/admin/audit-logs",
       icon: ScrollText,
       permissions: ["audit_logs.view"],

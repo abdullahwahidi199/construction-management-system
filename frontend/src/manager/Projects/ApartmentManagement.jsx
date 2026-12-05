@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertCircle,
@@ -36,6 +37,8 @@ import PermissionWrapper from "../../auth/PermissionWrapper";
 import Button from "../../components/ui/Button";
 import { useLanguage } from "../../hooks/useLanguage";
 import ApartmentSalesPanel from "./ApartmentSalesPanel";
+import ApartmentServiceAccount from "../Services/ApartmentServiceAccount";
+import "../../styles/compact-workspace.css";
 
 const blankFloorRow = () => ({ floor_number: "", name: "" });
 const blankApartmentRow = () => ({
@@ -107,7 +110,7 @@ const firstError = (value) => {
   if (Array.isArray(value)) return firstError(value[0]);
   if (value && typeof value === "object")
     return firstError(Object.values(value)[0]);
-  return value ? String(value) : "";
+  return value ? translate(String(value)) : "";
 };
 
 function FieldError({ value }) {
@@ -121,6 +124,7 @@ function FieldError({ value }) {
 }
 
 function PremiumStat({ icon: Icon, label, value }) {
+  useLanguage();
   return (
     <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 transition hover:border-[var(--primary)]/30 hover:shadow-sm">
       <div className="flex items-center gap-3">
@@ -132,7 +136,7 @@ function PremiumStat({ icon: Icon, label, value }) {
             {value}
           </span>
           <span className="mt-1.5 block truncate text-xs font-semibold text-[var(--muted)]">
-            {label}
+            {translate(label)}
           </span>
         </span>
       </div>
@@ -193,11 +197,12 @@ function EmptyState({ icon: Icon, title, desc, action }) {
 }
 
 function IconBtn({ label, onClick, danger, children, className = "" }) {
+  useLanguage();
   return (
     <button
       type="button"
-      title={label}
-      aria-label={label}
+      title={translate(label)}
+      aria-label={translate(label)}
       onClick={(e) => {
         e.stopPropagation();
         onClick?.(e);
@@ -225,6 +230,7 @@ function Modal({
   footer,
   maxWidth = "max-w-2xl",
 }) {
+  useLanguage();
   if (!open) return null;
   return (
     <div
@@ -261,7 +267,7 @@ function Modal({
             </div>
             <button
               type="button"
-              aria-label="Close"
+              aria-label={translate("Close")}
               onClick={onClose}
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--hover)] text-[var(--muted)] transition hover:bg-[var(--border)] hover:text-[var(--text)]"
             >
@@ -655,7 +661,7 @@ export default function ApartmentManagement({
   };
 
   const deleteItem = async (kind, id, label) => {
-    if (!window.confirm(text("confirmDelete", `Delete ${label}?`))) return;
+    if (!window.confirm(translate("Delete {{label}}?", { label }))) return;
     await instance.delete(`/projects/${kind}/${id}/`);
     if (kind === "buildings") chooseBuilding("");
     if (kind === "floors") chooseFloor("");
@@ -787,11 +793,12 @@ export default function ApartmentManagement({
   return (
     <section
       dir={isRTL ? "rtl" : "ltr"}
-      className={
+      className={cx(
+        "workspace-compact workspace-compact--apartments",
         hideHeader
-          ? "space-y-6"
-          : "overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-sm"
-      }
+          ? "space-y-3"
+          : "overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-sm",
+      )}
     >
       {!hideHeader && (
         <button
@@ -848,8 +855,8 @@ export default function ApartmentManagement({
         <div
           className={
             hideHeader
-              ? "space-y-6"
-              : "space-y-6 border-t border-[var(--border)] bg-[var(--bg)]/40 p-4 sm:p-6"
+              ? "space-y-3"
+              : "space-y-3 border-t border-[var(--border)] bg-[var(--bg)]/40 p-4 sm:p-6"
           }
         >
           {loading ? (
@@ -937,7 +944,7 @@ export default function ApartmentManagement({
                       )}
                     >
                       <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-                      <span className="truncate">{label}</span>
+                      <span className="truncate">{translate(label)}</span>
                     </button>
                   );
                 })}
@@ -998,7 +1005,7 @@ export default function ApartmentManagement({
                     </div>
                   </div>
 
-                  <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+                  <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                     <PremiumStat
                       icon={Building2}
                       label={text("buildings", "Buildings")}
@@ -1107,7 +1114,7 @@ export default function ApartmentManagement({
                           {inventoryFilters.search && (
                             <button
                               type="button"
-                              aria-label="Clear search"
+                              aria-label={translate("Clear search")}
                               onClick={() =>
                                 setInventoryFilters((c) => ({
                                   ...c,
@@ -1152,7 +1159,7 @@ export default function ApartmentManagement({
                       },
                     ].map((f) => (
                       <label key={f.k} className={labelClass}>
-                        {f.label}
+                        {translate(f.label)}
                         <span className="relative mt-1.5 block">
                           <select
                             className={cx(inputClass, "appearance-none pe-9")}
@@ -1596,7 +1603,7 @@ export default function ApartmentManagement({
                         </span>
                         <span className="min-w-0">
                           <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">
-                            {s.label}
+                            {translate(s.label)}
                           </span>
                           <span className="block truncate text-sm font-extrabold text-[var(--text)]">
                             {s.value}
@@ -2344,6 +2351,11 @@ export default function ApartmentManagement({
                                 onRefresh={loadData}
                               />
                             </PermissionWrapper>
+                            <PermissionWrapper permissions={["services.view"]}>
+                              <ApartmentServiceAccount
+                                apartmentId={activeApartment.id}
+                              />
+                            </PermissionWrapper>
                           </div>
                         </div>
                       )}
@@ -2411,7 +2423,7 @@ export default function ApartmentManagement({
                 autoFocus
                 required
                 className={cx(inputClass, "mt-1.5")}
-                placeholder="e.g. Block A"
+                placeholder={translate("e.g. Block A")}
                 value={buildingEditor.values.name}
                 onChange={(e) =>
                   setBuildingEditor((c) => ({
@@ -2514,7 +2526,7 @@ export default function ApartmentManagement({
               {text("floorName", "Floor name (optional)")}
               <input
                 className={cx(inputClass, "mt-1.5")}
-                placeholder="e.g. Ground, Penthouse"
+                placeholder={translate("e.g. Ground, Penthouse")}
                 value={floorEditor.values.name}
                 onChange={(e) =>
                   setFloorEditor((c) => ({
@@ -2945,7 +2957,7 @@ export default function ApartmentManagement({
                     <Trash2 className="h-4 w-4" />
                   </IconBtn>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   {[
                     {
                       f: "apartment_number",
@@ -2985,7 +2997,7 @@ export default function ApartmentManagement({
                       <FieldError value={apartmentErrors[index]?.[fld.f]} />
                     </label>
                   ))}
-                  <label className="text-xs font-bold text-[var(--muted)] sm:col-span-2">
+                  <label className="text-xs font-bold text-[var(--muted)] sm:col-span-2 lg:col-span-4">
                     {text("description", "Description")}
                     <input
                       aria-label={`${text("description", "Description")} ${index + 1}`}

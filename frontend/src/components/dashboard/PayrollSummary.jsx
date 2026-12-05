@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 // components/dashboard/PayrollSummary.jsx
 
 import Card from "../ui/Card";
@@ -71,29 +72,28 @@ export default function PayrollSummary({ data }) {
               {t("payrollSummary.gross")}:{" "}
               {renderDual(current.gross_usd, current.gross_afn)}
             </div>
-            <div className="text-xs text-[var(--muted)] mt-1">
-              Cash outflow:{" "}
+            <div className="text-xs text-[var(--muted)] mt-1">{translate("Cash outflow:")}{" "}
               {renderDual(current.cash_outflow_usd, current.cash_outflow_afn)}
             </div>
             <div className="mt-2 space-y-1 text-xs text-[var(--muted)]">
               <div className="flex justify-between gap-3">
-                <span>Employees</span>
+                <span>{translate("Employees")}</span>
                 <div className="text-right">{renderDual(current.employee_net_usd, current.employee_net_afn)}</div>
               </div>
               <div className="flex justify-between gap-3">
-                <span>Project Payroll</span>
+                <span>{translate("Project Payroll")}</span>
                 <div className="text-right">{renderDual(current.project_payroll_paid_usd, current.project_payroll_paid_afn)}</div>
               </div>
               <div className="flex justify-between gap-3">
-                <span>Office Payroll</span>
+                <span>{translate("Office Payroll")}</span>
                 <div className="text-right">{renderDual(current.office_payroll_paid_usd, current.office_payroll_paid_afn)}</div>
               </div>
               <div className="flex justify-between gap-3">
-                <span>Advances paid</span>
+                <span>{translate("Advances paid")}</span>
                 <div className="text-right">{renderDual(current.total_advances_paid_usd, current.total_advances_paid_afn)}</div>
               </div>
               <div className="flex justify-between gap-3">
-                <span>Daily workers</span>
+                <span>{translate("Daily workers")}</span>
                 <div className="text-right">{renderDual(current.daily_worker_net_usd, current.daily_worker_net_afn)}</div>
               </div>
             </div>
@@ -107,8 +107,7 @@ export default function PayrollSummary({ data }) {
             <div className="text-xl font-bold text-[var(--muted)]">
               {renderDual(previous.net_usd, previous.net_afn)}
             </div>
-            <div className="text-xs text-[var(--muted)] mt-1">
-              Cash outflow:{" "}
+            <div className="text-xs text-[var(--muted)] mt-1">{translate("Cash outflow:")}{" "}
               {renderDual(previous.cash_outflow_usd, previous.cash_outflow_afn)}
             </div>
 
@@ -130,19 +129,19 @@ export default function PayrollSummary({ data }) {
         <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-3 xl:grid-cols-6">
           {[
             {
-              label: "Deductions",
+              label: translate("Deductions"),
               usd: current.total_deductions_usd,
               afn: current.total_deductions_afn,
               color: "var(--danger)",
             },
             {
-              label: "Advances Paid",
+              label: translate("Advances Paid"),
               usd: current.total_advances_paid_usd,
               afn: current.total_advances_paid_afn,
               color: "var(--danger)",
             },
             {
-              label: "Advance Deductions",
+              label: translate("Advance Deductions"),
               usd: current.total_advance_deductions_usd,
               afn: current.total_advance_deductions_afn,
               color: "var(--warning)",
@@ -166,13 +165,13 @@ export default function PayrollSummary({ data }) {
               color: "var(--primary)",
             },
             {
-              label: "Outstanding Salary",
+              label: translate("Outstanding Salary"),
               usd: current.outstanding_salary_usd,
               afn: current.outstanding_salary_afn,
               color: "var(--warning)",
             },
             {
-              label: "Already Paid",
+              label: translate("Already Paid"),
               usd: current.amount_already_paid_usd,
               afn: current.amount_already_paid_afn,
               color: "var(--success)",
@@ -185,7 +184,7 @@ export default function PayrollSummary({ data }) {
               <div style={{ color: item.color }} className="text-sm font-bold">
                 {renderDual(item.usd, item.afn)}
               </div>
-              <p className="text-[10px] text-[var(--muted)]">{item.label}</p>
+              <p className="text-[10px] text-[var(--muted)]">{translate(item.label)}</p>
             </div>
           ))}
         </div>
@@ -241,7 +240,7 @@ export default function PayrollSummary({ data }) {
                       {pr.employee__employee_id} · {pr.currency}
                     </p>
                     <p className="text-xs text-[var(--muted)]">
-                      {pr.allocation_type || "Payroll"}
+                      {pr.allocation_type || translate("Payroll")}
                       {pr.project_name ? ` · ${pr.project_name}` : ""}
                     </p>
                   </div>

@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import usePost from "../../hooks/usePost";
@@ -88,7 +89,7 @@ export default function PayrollForm({
         setLocalError(
           getFriendlyErrorMessage(
             err,
-            "The requested item could not be found.",
+            translate("The requested item could not be found."),
           ),
         );
       }
@@ -272,10 +273,10 @@ export default function PayrollForm({
       setSaving(true);
       if (payroll?.id) {
         await instance.put(`/payrolls/${payroll.id}/`, payload);
-        toast.success("Payroll updated.");
+        toast.success(translate("Payroll updated."));
       } else {
         await postData("/payrolls/", payload);
-        toast.success("Payroll created.");
+        toast.success(translate("Payroll created."));
       }
       onSuccess?.();
     } catch (err) {
@@ -348,12 +349,12 @@ export default function PayrollForm({
 
   const advanceStatusLabel = (advance) => {
     if (advance.advance_status_label) return advance.advance_status_label;
-    if (advance.status === "cancelled") return "Cancelled";
+    if (advance.status === "cancelled") return translate("Cancelled");
     if (numeric(advance.remaining_balance) <= 0) return "Fully Deducted";
     if (numeric(advance.remaining_balance) < numeric(advance.amount)) {
       return "Partially Deducted";
     }
-    return "Outstanding";
+    return translate("Outstanding");
   };
   const selectedEmployee = employees?.find(
     (emp) => emp.id === parseInt(formData.employee),
@@ -396,10 +397,10 @@ export default function PayrollForm({
           </select>
           {selectedEmployee && (
             <p className="mt-1 text-xs text-[var(--muted)]">
-              {selectedEmployee.employment_type_display ||
+              {translate(selectedEmployee.employment_type_display ||
                 (selectedEmployee.employment_type === "PROJECT"
-                  ? "Project Employee"
-                  : "Office Employee")}
+                  ? translate("Project Employee")
+                  : translate("Office Employee")))}
               {selectedEmployee.project_name
                 ? ` - ${selectedEmployee.project_name}`
                 : ""}
@@ -590,8 +591,8 @@ export default function PayrollForm({
               borderColor: "var(--border)",
             }}
           >
-            <option value="AFN">AFN</option>
-            <option value="USD">USD</option>
+            <option value="AFN">{"AFN"}</option>
+            <option value="USD">{"USD"}</option>
           </select>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -667,25 +668,17 @@ export default function PayrollForm({
         >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-semibold text-[var(--text)]">
-                Salary Advances
-              </h3>
-              <p className="text-xs text-[var(--muted)]">
-                Includes outstanding advances through the selected payroll
-                month.
-              </p>
+              <h3 className="text-sm font-semibold text-[var(--text)]">{translate("Salary Advances")}</h3>
+              <p className="text-xs text-[var(--muted)]">{translate("Includes outstanding advances through the selected payroll month.")}</p>
             </div>
-            <span className="rounded-full bg-[var(--hover)] px-3 py-1 text-xs font-semibold">
-              Outstanding: {money(outstandingTotal, formData.currency || "AFN")}
+            <span className="rounded-full bg-[var(--hover)] px-3 py-1 text-xs font-semibold">{translate("Outstanding:")}{" "}{money(outstandingTotal, formData.currency || "AFN")}
             </span>
           </div>
 
           {loadingAdvances ? (
-            <p className="text-sm text-[var(--muted)]">Loading advances...</p>
+            <p className="text-sm text-[var(--muted)]">{translate("Loading advances...")}</p>
           ) : outstandingAdvances.length === 0 && advanceMode !== "keep" ? (
-            <p className="text-sm text-[var(--muted)]">
-              No outstanding salary advances for this employee.
-            </p>
+            <p className="text-sm text-[var(--muted)]">{translate("No outstanding salary advances for this employee.")}</p>
           ) : (
             <div className="space-y-3">
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
@@ -706,7 +699,7 @@ export default function PayrollForm({
                       checked={advanceMode === value}
                       onChange={() => setAdvanceMode(value)}
                     />
-                    {label}
+                    {translate(label)}
                   </label>
                 ))}
                 {payroll && (
@@ -719,9 +712,7 @@ export default function PayrollForm({
                       name="advance_mode"
                       checked={advanceMode === "keep"}
                       onChange={() => setAdvanceMode("keep")}
-                    />
-                    Keep current
-                  </label>
+                    />{translate("Keep current")}</label>
                 )}
               </div>
 
@@ -758,17 +749,13 @@ export default function PayrollForm({
                         </span>
                       </label>
                       <div className="text-sm">
-                        <span className="block text-xs font-semibold uppercase text-[var(--muted)]">
-                          Original
-                        </span>
+                        <span className="block text-xs font-semibold uppercase text-[var(--muted)]">{translate("Original")}</span>
                         <span className="font-medium">
                           {money(advance.amount, formData.currency || "AFN")}
                         </span>
                       </div>
                       <div className="text-sm">
-                        <span className="block text-xs font-semibold uppercase text-[var(--muted)]">
-                          Deducted
-                        </span>
+                        <span className="block text-xs font-semibold uppercase text-[var(--muted)]">{translate("Deducted")}</span>
                         <span className="font-medium">
                           {money(
                             advance.amount_deducted,
@@ -777,9 +764,7 @@ export default function PayrollForm({
                         </span>
                       </div>
                       <div className="text-sm">
-                        <span className="block text-xs font-semibold uppercase text-[var(--muted)]">
-                          Remaining
-                        </span>
+                        <span className="block text-xs font-semibold uppercase text-[var(--muted)]">{translate("Remaining")}</span>
                         <span className="font-medium">
                           {money(
                             advance.remaining_balance,
@@ -819,9 +804,7 @@ export default function PayrollForm({
                   <label
                     className={labelClass}
                     style={{ color: "var(--text)" }}
-                  >
-                    Partial advance deduction
-                  </label>
+                  >{translate("Partial advance deduction")}</label>
                   <input
                     type="number"
                     min="0"
@@ -849,23 +832,21 @@ export default function PayrollForm({
         className="rounded-lg border p-4"
         style={{ borderColor: "var(--border)" }}
       >
-        <h3 className="mb-3 text-sm font-semibold text-[var(--text)]">
-          Payroll Breakdown
-        </h3>
+        <h3 className="mb-3 text-sm font-semibold text-[var(--text)]">{translate("Payroll Breakdown")}</h3>
         <div className="space-y-2 text-sm">
           {[
-            ["Basic Salary", breakdown.basic, "plus"],
-            ["Overtime", breakdown.overtime, "plus"],
-            ["Allowances", breakdown.allowances, "plus"],
+            [translate("Basic Salary"), breakdown.basic, "plus"],
+            [translate("Overtime"), breakdown.overtime, "plus"],
+            [translate("Allowances"), breakdown.allowances, "plus"],
             ["Bonuses", breakdown.bonus, "plus"],
-            ["Salary Advances", breakdown.advanceDeduction, "minus"],
-            ["Deductions", breakdown.deductions, "minus"],
-            ["Tax Deducted", breakdown.tax, "minus"],
+            [translate("Salary Advances"), breakdown.advanceDeduction, "minus"],
+            [translate("Deductions"), breakdown.deductions, "minus"],
+            [translate("Tax Deducted"), breakdown.tax, "minus"],
           ].map(([label, amount, type]) => (
             <div key={label} className="flex justify-between gap-3">
               <span className="text-[var(--muted)]">
                 {type === "minus" ? "- " : "+ "}
-                {label}
+                {translate(label)}
               </span>
               <span className="font-medium">
                 {money(amount, formData.currency || "AFN")}
@@ -876,7 +857,7 @@ export default function PayrollForm({
             className="flex justify-between border-t pt-3 text-base font-bold"
             style={{ borderColor: "var(--border)" }}
           >
-            <span>= Net Pay</span>
+            <span>{translate("= Net Pay")}</span>
             <span
               className={
                 breakdown.net < 0
@@ -888,10 +869,7 @@ export default function PayrollForm({
             </span>
           </div>
           {breakdown.advanceDeduction > breakdown.payableBeforeAdvances && (
-            <p className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-[var(--danger)]">
-              Advance deductions exceed the payable salary. Choose a partial
-              amount or leave advances for a future payroll.
-            </p>
+            <p className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-[var(--danger)]">{translate("Advance deductions exceed the payable salary. Choose a partial amount or leave advances for a future payroll.")}</p>
           )}
         </div>
       </section>

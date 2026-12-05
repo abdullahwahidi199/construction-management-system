@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useCalendar } from "../../hooks/useCalendar";
 import { useLanguage } from "../../hooks/useLanguage";
 import {
@@ -39,7 +40,7 @@ const badgeClass = (value) => {
     return "bg-warning/10 text-warning";
   if (["cancelled", "terminated", "absent"].some((s) => v.includes(s)))
     return "bg-danger/10 text-danger";
-  if (["on hold", "pending", "draft", "leave", "overtime"].some((s) => v.includes(s)))
+  if ([translate("on hold"), "pending", "draft", "leave", "overtime"].some((s) => v.includes(s)))
     return "bg-warning/10 text-warning";
   return "bg-hover text-muted";
 };

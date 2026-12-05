@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useState, useEffect } from "react";
 import { Edit2, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { useDailyWorkers } from "../../hooks/useDailyWorkers";
@@ -65,7 +66,7 @@ function WorkersList() {
     if (!deleteTarget) return;
     try {
       await deleteWorker(deleteTarget.id);
-      toast.success("Worker deleted.");
+      toast.success(translate("Worker deleted."));
       setDeleteTarget(null);
       await loadWorkers();
     } catch (err) {
@@ -128,7 +129,7 @@ function WorkersList() {
           name: deleteTarget?.full_name || "",
         })}
         loading={loading}
-        confirmLabel="Delete"
+        confirmLabel={translate("Delete")}
       />
 
       <div
@@ -309,9 +310,7 @@ function WorkersList() {
                   </div>
                   {w.assigned_project_name && (
                     <div className="min-[380px]:col-span-2">
-                      <dt className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>
-                        Project
-                      </dt>
+                      <dt className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>{translate("Project")}</dt>
                       <dd className="mt-1 break-words text-sm font-medium">
                         {w.assigned_project_name}
                       </dd>

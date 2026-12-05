@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 // components/dashboard/KPICards.jsx
 
 import { Building2, ReceiptText, WalletCards } from "lucide-react";
@@ -26,6 +27,7 @@ function KPICard({
   trendValue,
   color = "primary",
 }) {
+  useLanguage();
   const colorMap = {
     primary: "var(--primary)",
     success: "var(--success)",
@@ -50,7 +52,7 @@ function KPICard({
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="break-words text-sm text-[var(--muted)]">{label}</p>
+        <p className="break-words text-sm text-[var(--muted)]">{translate(label)}</p>
         {value !== null && value !== undefined && (
           <p className="mt-0.5 break-words text-3xl font-bold leading-tight text-[var(--text)] sm:text-2xl">
             {value}

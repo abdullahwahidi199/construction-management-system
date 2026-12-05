@@ -1,3 +1,5 @@
+import { translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 import CalendarDatePicker from "../common/CalendarDatePicker";
 import {
   fieldControlClass,
@@ -35,13 +37,14 @@ export default function Input({
   required = false,
   ...props
 }) {
+  useLanguage();
   if (type === "date") {
     return (
       <CalendarDatePicker
         label={
           label ? (
             <>
-              {label} {required && <RequiredMark />}
+              {translate(label)} {required && <RequiredMark />}
             </>
           ) : (
             label
@@ -64,7 +67,7 @@ export default function Input({
     <div className="w-full">
       {label && (
         <div className={fieldLabelClass}>
-          {label} {required && <RequiredMark />}
+          {translate(label)} {required && <RequiredMark />}
         </div>
       )}
 

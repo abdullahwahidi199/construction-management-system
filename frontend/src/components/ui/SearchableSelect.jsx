@@ -1,3 +1,5 @@
+import { translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 import { useId } from "react";
 import ReactSelect from "react-select";
 import {
@@ -22,6 +24,7 @@ export default function SearchableSelect({
   isClearable = false,
   openMenuOnFocus = false,
 }) {
+  useLanguage();
   const generatedId = useId();
   const inputId = `searchable-select-${generatedId.replace(/:/g, "")}`;
   const selectedOption =
@@ -31,7 +34,7 @@ export default function SearchableSelect({
     <div className={`block ${className}`}>
       {label && (
         <label htmlFor={inputId} className={fieldLabelClass}>
-          {label} {required && <RequiredMark />}
+          {translate(label)} {required && <RequiredMark />}
         </label>
       )}
 

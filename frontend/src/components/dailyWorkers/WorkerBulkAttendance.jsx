@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useState, useEffect } from "react";
 import { useDailyWorkers } from "../../hooks/useDailyWorkers";
 import { useLanguage } from "../../hooks/useLanguage";
@@ -8,6 +9,7 @@ import CalendarDatePicker from "../common/CalendarDatePicker";
 import { todayIso } from "../../utils/calendar";
 
 function CalendarDayBadge({ info }) {
+  useLanguage();
   if (!info || info.is_working_day) return null;
   const isHoliday = info.is_holiday;
   return (
@@ -18,7 +20,7 @@ function CalendarDayBadge({ info }) {
           : "inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700 dark:bg-amber-950/40 dark:text-amber-200"
       }
     >
-      {isHoliday ? "Official Holiday" : "Weekly Off Day"}
+      {isHoliday ? translate("Official Holiday") : translate("Weekly Off Day")}
     </span>
   );
 }
@@ -220,15 +222,11 @@ function WorkerBulkAttendance() {
           <tbody className="divide-y" style={{ borderColor: "var(--border)" }}>
             {loading ? (
               <tr>
-                <td colSpan={5} className="px-4 py-6 text-center" style={{ color: "var(--muted)" }}>
-                  Loading attendance...
-                </td>
+                <td colSpan={5} className="px-4 py-6 text-center" style={{ color: "var(--muted)" }}>{translate("Loading attendance...")}</td>
               </tr>
             ) : workersData.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-4 py-6 text-center" style={{ color: "var(--muted)" }}>
-                  No workers available for this date.
-                </td>
+                <td colSpan={5} className="px-4 py-6 text-center" style={{ color: "var(--muted)" }}>{translate("No workers available for this date.")}</td>
               </tr>
             ) : workersData.map((w) => (
               <tr
@@ -320,13 +318,9 @@ function WorkerBulkAttendance() {
         </div>
         <div className="divide-y divide-[var(--border)] md:hidden">
           {loading ? (
-            <div className="px-4 py-6 text-center text-sm" style={{ color: "var(--muted)" }}>
-              Loading attendance...
-            </div>
+            <div className="px-4 py-6 text-center text-sm" style={{ color: "var(--muted)" }}>{translate("Loading attendance...")}</div>
           ) : workersData.length === 0 ? (
-            <div className="px-4 py-6 text-center text-sm" style={{ color: "var(--muted)" }}>
-              No workers available for this date.
-            </div>
+            <div className="px-4 py-6 text-center text-sm" style={{ color: "var(--muted)" }}>{translate("No workers available for this date.")}</div>
           ) : (
             workersData.map((w) => (
               <article

@@ -1,3 +1,5 @@
+import { translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useCalendar } from "../../hooks/useCalendar";
@@ -52,6 +54,7 @@ export default function CalendarDatePicker({
   placeholder = "YYYY-MM-DD",
   ...props
 }) {
+  useLanguage();
   const { calendar: moduleCalendar } = useCalendar(module);
   const calendar = calendarOverride || moduleCalendar;
   const [open, setOpen] = useState(false);
@@ -70,7 +73,7 @@ export default function CalendarDatePicker({
   if (calendar === CALENDAR_TYPES.GREGORIAN) {
     return (
       <div className="w-full">
-        {label && <div className="mb-1.5 text-sm font-medium text-[var(--text)]">{label}</div>}
+        {label && <div className="mb-1.5 text-sm font-medium text-[var(--text)]">{translate(label)}</div>}
         <input
           name={name}
           type="date"
@@ -132,7 +135,7 @@ export default function CalendarDatePicker({
 
   return (
     <div className="relative w-full">
-      {label && <div className="mb-1.5 text-sm font-medium text-[var(--text)]">{label}</div>}
+      {label && <div className="mb-1.5 text-sm font-medium text-[var(--text)]">{translate(label)}</div>}
       <div className="flex gap-2">
         <input
           name={name}
@@ -146,7 +149,7 @@ export default function CalendarDatePicker({
           className={`min-h-12 w-full rounded-lg border bg-[var(--bg)] px-4 py-3 text-base text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20 sm:min-h-0 sm:py-2.5 sm:text-sm ${error ? "border-red-500" : "border-[var(--border)]"} ${className}`}
         />
         {value && (
-          <button type="button" title="Clear" onClick={() => { setText(""); onChange?.(""); }} className="h-12 w-12 shrink-0 rounded-lg border border-[var(--border)] text-[var(--muted)] hover:bg-[var(--hover)] sm:h-10 sm:w-10">
+          <button type="button" title={translate("Clear")} onClick={() => { setText(""); onChange?.(""); }} className="h-12 w-12 shrink-0 rounded-lg border border-[var(--border)] text-[var(--muted)] hover:bg-[var(--hover)] sm:h-10 sm:w-10">
             <X className="mx-auto h-4 w-4" />
           </button>
         )}
@@ -157,18 +160,18 @@ export default function CalendarDatePicker({
           onClick={(event) => event.stopPropagation()}
         >
           <div className="mb-3 flex items-center justify-between">
-            <button type="button" title="Previous month" onClick={(event) => changeMonth(-1, event)} className="h-10 w-10 rounded-lg hover:bg-[var(--hover)] sm:h-8 sm:w-8">
+            <button type="button" title={translate("Previous month")} onClick={(event) => changeMonth(-1, event)} className="h-10 w-10 rounded-lg hover:bg-[var(--hover)] sm:h-8 sm:w-8">
               <ChevronLeft className="mx-auto h-4 w-4" />
             </button>
             <div className="text-sm font-semibold text-[var(--text)]">
-              {AFGHAN_MONTH_NAMES.en[visibleMonth.month - 1]} {visibleMonth.year}
+              {translate(AFGHAN_MONTH_NAMES.en[visibleMonth.month - 1])} {visibleMonth.year}
             </div>
-            <button type="button" title="Next month" onClick={(event) => changeMonth(1, event)} className="h-10 w-10 rounded-lg hover:bg-[var(--hover)] sm:h-8 sm:w-8">
+            <button type="button" title={translate("Next month")} onClick={(event) => changeMonth(1, event)} className="h-10 w-10 rounded-lg hover:bg-[var(--hover)] sm:h-8 sm:w-8">
               <ChevronRight className="mx-auto h-4 w-4" />
             </button>
           </div>
           <div className="grid grid-cols-7 gap-1 text-center text-xs text-[var(--muted)]">
-            {WEEK_DAYS.map((day) => <div key={day} className="py-1">{day}</div>)}
+            {WEEK_DAYS.map((day) => <div key={day} className="py-1">{translate(day)}</div>)}
             {blanks.map((_, index) => <div key={`blank-${index}`} />)}
             {days.map((day) => (
               <button key={day} type="button" onClick={(event) => selectDay(day, event)} className="min-h-10 rounded-md text-sm text-[var(--text)] hover:bg-[var(--primary)] hover:text-white sm:min-h-8">
@@ -177,8 +180,8 @@ export default function CalendarDatePicker({
             ))}
           </div>
           <div className="mt-3 flex justify-between gap-2 border-t border-[var(--border)] pt-3">
-            <button type="button" onClick={selectToday} className="rounded-lg px-3 py-1.5 text-sm hover:bg-[var(--hover)]">Today</button>
-            <button type="button" onClick={closeCalendar} className="rounded-lg px-3 py-1.5 text-sm hover:bg-[var(--hover)]">Close</button>
+            <button type="button" onClick={selectToday} className="rounded-lg px-3 py-1.5 text-sm hover:bg-[var(--hover)]">{translate("Today")}</button>
+            <button type="button" onClick={closeCalendar} className="rounded-lg px-3 py-1.5 text-sm hover:bg-[var(--hover)]">{translate("Close")}</button>
           </div>
         </div>
       )}

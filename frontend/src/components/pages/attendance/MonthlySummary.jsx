@@ -1,3 +1,4 @@
+import { translate } from "../../../i18n";
 import React, { useState, useEffect } from "react";
 import useAttendance from "../../../hooks/useAttendance";
 import instance from "../../../api/axiosInstance";
@@ -189,7 +190,7 @@ function MonthlySummary() {
             >
               {monthOptions.map((option) => (
                 <option key={option.value} value={option.value}>
-                  {option.label}
+                  {translate(option.label)}
                 </option>
               ))}
             </select>
@@ -405,10 +406,9 @@ function MonthlySummary() {
                 ].map((item) => (
                   <div key={item.label}>
                     <div className="flex justify-between text-sm mb-1">
-                      <span style={{ color: "var(--text)" }}>{item.label}</span>
+                      <span style={{ color: "var(--text)" }}>{translate(item.label)}</span>
                       <span style={{ color: "var(--muted)" }}>
-                        {item.count} days
-                      </span>
+                        {item.count}{" "}{translate("days")}</span>
                     </div>
                     <div
                       className="w-full h-3 rounded-full overflow-hidden"

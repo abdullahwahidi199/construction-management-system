@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 // components/dashboard/BudgetComparison.jsx
 
 import { useLanguage } from "../../hooks/useLanguage";
@@ -14,9 +15,9 @@ import {
 } from "recharts";
 
 const formatCurrency = (val, currency = "USD") => {
-  if (!val) return `${currency === "USD" ? "$" : "AFN "}0`;
+  if (!val) return `${currency === "USD" ? "$" : translate("AFN ")}0`;
   const num = parseFloat(val);
-  const prefix = currency === "USD" ? "$" : "AFN ";
+  const prefix = currency === "USD" ? "$" : translate("AFN ");
   if (num >= 1000000) return `${prefix}${(num / 1000000).toFixed(1)}M`;
   if (num >= 1000) return `${prefix}${(num / 1000).toFixed(0)}K`;
   return `${prefix}${num.toFixed(0)}`;
@@ -29,7 +30,7 @@ export default function BudgetComparison({ data }) {
       <Card title={t("budgetComparison.emptyTitle")}>
         <div className="h-[300px] flex items-center justify-center text-[var(--muted)]">
           <div className="text-center">
-            <p className="text-4xl mb-2">Chart</p>
+            <p className="text-4xl mb-2">{translate("Chart")}</p>
             <p>{t("budgetComparison.noData")}</p>
           </div>
         </div>
@@ -98,8 +99,7 @@ export default function BudgetComparison({ data }) {
       title={t("budgetComparison.title")}
       right={
         <span className="text-xs text-[var(--muted)]">
-          {data.filter((p) => p.is_over_budget).length} over budget
-        </span>
+          {data.filter((p) => p.is_over_budget).length}{" "}{translate("over budget")}</span>
       }
     >
       <ResponsiveContainer width="100%" height={300}>

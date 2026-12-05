@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useState } from "react";
 import {
   Trash2,
@@ -195,7 +196,7 @@ export default function ProjectsTable({ projects = [], onDelete }) {
                   }`}
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    {col.label}
+                    {translate(col.label)}
                     {col.key !== "actions" && (
                       <ArrowUpDown
                         className={`h-3 w-3 transition-opacity ${
@@ -382,7 +383,7 @@ export default function ProjectsTable({ projects = [], onDelete }) {
                     type="button"
                   >
                     <Eye size={18} strokeWidth={1.8} />
-                    <span className="ms-2 text-sm font-medium">View</span>
+                    <span className="ms-2 text-sm font-medium">{translate("View")}</span>
                   </button>
                   <PermissionWrapper permissions={["projects.delete"]}>
                     <button
@@ -392,7 +393,7 @@ export default function ProjectsTable({ projects = [], onDelete }) {
                       type="button"
                     >
                       <Trash2 size={18} strokeWidth={1.8} />
-                      <span className="ms-2 text-sm font-medium">Delete</span>
+                      <span className="ms-2 text-sm font-medium">{translate("Delete")}</span>
                     </button>
                   </PermissionWrapper>
                 </div>

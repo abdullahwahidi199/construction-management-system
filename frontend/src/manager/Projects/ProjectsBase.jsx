@@ -1,3 +1,4 @@
+import { translate } from "../../i18n";
 import { useState } from "react";
 import {
   FolderKanban,
@@ -26,7 +27,7 @@ export default function ProjectsBase() {
       await postData("projects/", formData);
       setOpen(false);
       await refetch();
-      toast.success("Project created.");
+      toast.success(translate("Project created."));
     } catch (err) {
       // Central API handling displays the user-facing error toast.
       throw err;
@@ -37,7 +38,7 @@ export default function ProjectsBase() {
     try {
       await deleteData(`projects/${id}/`);
       await refetch();
-      toast.success("Project deleted.");
+      toast.success(translate("Project deleted."));
     } catch (err) {
       // Central API handling displays the user-facing error toast.
       throw err;
@@ -58,7 +59,7 @@ export default function ProjectsBase() {
   const totalProjects = projectList.length;
   const { t } = useLanguage();
   const activeProjects = projectList.filter((p) =>
-    ["active", "in progress", "ongoing"].includes(p.status?.toLowerCase()),
+    ["active", translate("in progress"), "ongoing"].includes(p.status?.toLowerCase()),
   ).length;
   const planningProjects = projectList.filter(
     (p) => p.status?.toLowerCase() === "planning",
@@ -156,7 +157,7 @@ export default function ProjectsBase() {
             </div>
             <div>
               <p className="text-xs font-medium text-[var(--muted)]">
-                {stat.label}
+                {translate(stat.label)}
               </p>
               <div className="mt-1 flex items-center gap-1.5">
                 <span className={`h-1.5 w-1.5 rounded-full ${stat.dotColor}`} />

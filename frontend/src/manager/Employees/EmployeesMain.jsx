@@ -1,3 +1,5 @@
+import { translate } from "../../i18n";
+import { useLanguage } from "../../hooks/useLanguage";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import useFetch from "../hooks/useFetch";
@@ -12,6 +14,7 @@ import EmployeeForm from "../components/employees/EmployeeForm";
 import EmployeeDetail from "../components/employees/EmployeeDetail";
 
 export default function EmployeesMain() {
+  useLanguage();
   const { data: employees, loading, refetch } = useFetch("/employees/");
   const { deleteData } = useDelete();
   const [showForm, setShowForm] = useState(false);
@@ -39,7 +42,7 @@ export default function EmployeesMain() {
         await deleteData(`/employees/${deleteConfirm.id}/`);
         setDeleteConfirm(null);
         await refetch();
-        toast.success("Employee deleted.");
+        toast.success(translate("Employee deleted."));
       } catch {
         // Central API handling displays the user-facing error toast.
       }
@@ -78,8 +81,8 @@ export default function EmployeesMain() {
   return (
     <div>
       <Header
-        title="Employees"
-        subtitle={`${filteredEmployees.length} total employees`}
+        title={translate("Employees")}
+        subtitle={translate("{{count}} total employees", { "count": filteredEmployees.length })}
       >
         <button
           onClick={() => {
@@ -88,16 +91,14 @@ export default function EmployeesMain() {
           }}
           className="px-4 py-2 rounded-lg text-sm font-medium text-white transition-colors"
           style={{ backgroundColor: "var(--primary)" }}
-        >
-          + Add Employee
-        </button>
+        >{translate("+ Add Employee")}</button>
       </Header>
 
       {/* Filters */}
       <div className="flex gap-4 mb-6">
         <input
           type="text"
-          placeholder="Search employees..."
+          placeholder={translate("Search employees...")}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="flex-1 px-4 py-2 rounded-lg border text-sm"
@@ -118,7 +119,7 @@ export default function EmployeesMain() {
             borderColor: "var(--border)",
           }}
         >
-          <option value="">All Departments</option>
+          <option value="">{translate("All Departments")}</option>
           {departments.map((dept) => (
             <option key={dept} value={dept}>
               {dept.replace("_", " ").toUpperCase()}
@@ -135,19 +136,19 @@ export default function EmployeesMain() {
             borderColor: "var(--border)",
           }}
         >
-          <option value="">All Status</option>
-          <option value="active">Active</option>
-          <option value="inactive">Inactive</option>
+          <option value="">{translate("All Status")}</option>
+          <option value="active">{translate("Active")}</option>
+          <option value="inactive">{translate("Inactive")}</option>
         </select>
       </div>
 
       {loading ? (
-        <Loading message="Loading employees..." />
+        <Loading message={translate("Loading employees...")} />
       ) : filteredEmployees.length === 0 ? (
         <EmptyState
           icon="👥"
-          title="No employees found"
-          description="Get started by adding your first employee."
+          title={translate("No employees found")}
+          description={translate("Get started by adding your first employee.")}
           action={
             <button
               onClick={() => {
@@ -156,9 +157,7 @@ export default function EmployeesMain() {
               }}
               className="px-4 py-2 rounded-lg text-sm font-medium text-white"
               style={{ backgroundColor: "var(--primary)" }}
-            >
-              Add Employee
-            </button>
+            >{translate("Add Employee")}</button>
           }
         />
       ) : (
@@ -182,7 +181,7 @@ export default function EmployeesMain() {
           setShowForm(false);
           setSelectedEmployee(null);
         }}
-        title={selectedEmployee ? "Edit Employee" : "Add New Employee"}
+        title={selectedEmployee ? translate("Edit Employee") : translate("Add New Employee")}
         size="lg"
       >
         <EmployeeForm
@@ -221,8 +220,8 @@ export default function EmployeesMain() {
         isOpen={!!deleteConfirm}
         onClose={() => setDeleteConfirm(null)}
         onConfirm={handleDelete}
-        title="Delete Employee"
-        message={`Are you sure you want to delete ${deleteConfirm?.full_name}? This action cannot be undone.`}
+        title={translate("Delete Employee")}
+        message={translate("Are you sure you want to delete {{name}}? This action cannot be undone.", { "name": deleteConfirm?.full_name })}
       />
     </div>
   );

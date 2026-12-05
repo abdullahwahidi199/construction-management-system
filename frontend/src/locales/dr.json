@@ -25,7 +25,10 @@
     "noPagesFound": "صفحه‌ای یافت نشد",
     "openMenu": "باز کردن منو",
     "closeMenu": "بستن منو",
-    "brand": "منیجر هاب"
+    "brand": "منیجر هاب",
+    "adminHome": "صفحه اصلی مدیر",
+    "services": "خدمات",
+    "serviceExpenses": "مصارف خدمات"
   },
   "dashboard": {
     "title": "داشبورد",
@@ -85,7 +88,8 @@
     "remainingAfn": "باقی‌مانده (AFN)",
 
     "grandTotalOutflowUsd": "مجموع مصارف (USD)",
-    "grandTotalOutflowAfn": "مجموع مصارف (AFN)"
+    "grandTotalOutflowAfn": "مجموع مصارف (AFN)",
+    "averageExchangeRate": "اوسط نرخ تبادله مصارف"
   },
 
   "expenseSummary": {
@@ -278,7 +282,9 @@
       "confirmNewPassword": "تایید رمز عبور جدید",
       "leaveBlankPassword": "برای حفظ رمز عبور فعلی، این بخش را خالی بگذارید.",
       "errors": {
-        "passwordMatch": "رمزهای عبور مطابقت ندارند."
+        "passwordMatch": "رمزهای عبور مطابقت ندارند.",
+        "username": "نام کاربری الزامی است",
+        "passwordLength": "رمز عبور باید حداقل ۸ حرف باشد"
       },
       "title": "مدیریت کاربران",
       "subtitle": "نقش‌ها را تعیین و وضعیت حساب را کنترل کنید.",
@@ -291,7 +297,9 @@
       "status": "وضعیت",
       "actions": "عملیات",
       "enable": "فعال‌سازی",
-      "disable": "غیرفعال‌سازی"
+      "disable": "غیرفعال‌سازی",
+      "create": "ایجاد کاربر",
+      "empty": "هیچ کاربری یافت نشد"
     },
     "permissions": {
       "title": "مدیریت صلاحیت‌ها",
@@ -321,7 +329,10 @@
       "payrolls": "معاشات",
       "attendance": "حاضری",
       "reports": "گزارش‌ها",
-      "brand": "منیجر هاب"
+      "brand": "منیجر هاب",
+      "services": "خدمات",
+      "serviceExpenses": "مصارف خدمات",
+      "subcontractors": "پیمانکاران فرعی"
     },
     "dashboard": {
       "title": "پنل ثبت معلومات",
@@ -528,7 +539,55 @@
     "AVAILABLE": "موجود",
     "SOLD": "فروخته‌شده",
     "confirmDelete": "این مورد حذف شود؟",
-    "deleted": "مورد حذف شد."
+    "deleted": "مورد حذف شد.",
+    "units": "واحد",
+    "sold": "فروخته‌شده",
+    "available": "موجود",
+    "inventoryTitle": "همه آپارتمان‌ها",
+    "inventorySubtitle": "تمام آپارتمان‌های پروژه را جستجو و هر آپارتمان را باز کنید.",
+    "clearSelection": "لغو انتخاب",
+    "refresh": "تازه‌سازی",
+    "totalApartments": "مجموع آپارتمان‌ها",
+    "availableApartments": "موجود",
+    "soldApartments": "فروخته‌شده",
+    "occupancy": "میزان اشغال",
+    "clickRow": "برای مشاهده جزئیات روی ردیف کلیک کنید",
+    "active": "فعال",
+    "searchApartments": "جستجوی آپارتمان‌ها",
+    "searchPlaceholder": "شماره، نوع، تعمیر یا منزل",
+    "allBuildings": "همه تعمیرها",
+    "allFloors": "همه منزل‌ها",
+    "allStatuses": "همه وضعیت‌ها",
+    "clearFilters": "پاک کردن",
+    "noFilteredApartments": "هیچ آپارتمانی با این فیلترها مطابقت ندارد.",
+    "changeFilters": "برای مشاهده نتایج بیشتر فیلترها را تغییر دهید یا پاک کنید.",
+    "createFirstApartment": "برای ایجاد اولین آپارتمان، تعمیر و منزل را در پایین انتخاب کنید.",
+    "viewDetails": "مشاهده جزئیات",
+    "showing": "نمایش",
+    "of": "از",
+    "buildingHelp": "برای مدیریت منزل‌ها و آپارتمان‌ها یک تعمیر را انتخاب کنید.",
+    "reset": "بازنشانی",
+    "select": "انتخاب",
+    "waitingBuilding": "منتظر انتخاب تعمیر",
+    "waitingFloor": "منتظر انتخاب منزل",
+    "manage": "مدیریت",
+    "noBuildingsDesc": "اولین تعمیر را برای تنظیم منزل‌ها و آپارتمان‌ها ایجاد کنید.",
+    "selectBuildingFirst": "برای مدیریت منزل‌ها در بالا یک تعمیر را انتخاب کنید",
+    "selectBuildingHint": "منزل‌ها مربوط به تعمیر هستند. برای ادامه یک تعمیر را انتخاب کنید.",
+    "noFloorsDesc": "منزل‌ها را یکی‌یکی یا یکجا اضافه کنید.",
+    "noApartmentsDesc": "اولین آپارتمان این منزل را اضافه کنید یا چند آپارتمان را یکجا ایجاد کنید.",
+    "editBuilding": "ویرایش تعمیر",
+    "requiredFields": "نام الزامی است",
+    "cancel": "لغو",
+    "buildingDescPh": "ورودی، سمت، یادداشت‌ها…",
+    "editFloor": "ویرایش منزل",
+    "editApartment": "ویرایش آپارتمان",
+    "aptRequired": "شماره آپارتمان الزامی است",
+    "descPh": "منظره، ویژگی‌ها، یادداشت‌ها…",
+    "draftAutoSaved": "مسوده خودکار ذخیره و بازیابی می‌شود",
+    "draftSaved": "مسوده خودکار ذخیره شد",
+    "addRowApartment": "افزودن ردیف آپارتمان",
+    "selected": "انتخاب‌شده"
   },
   "ApartmentManagementPage": {
     "subtitle": "یک پروژه را انتخاب کنید، سپس ساختمان‌ها، طبقات، آپارتمان‌ها و فروش را ایجاد کنید.",
@@ -536,7 +595,8 @@
     "loading": "در حال بارگذاری پروژه‌ها…",
     "loadError": "بارگذاری پروژه‌ها ممکن نشد.",
     "noProjects": "هیچ پروژه قابل دسترسی یافت نشد.",
-    "noPermission": "شما اجازه دسترسی به مدیریت آپارتمان‌ها را ندارید."
+    "noPermission": "شما اجازه دسترسی به مدیریت آپارتمان‌ها را ندارید.",
+    "workspace": "محیط مدیریت املاک"
   },
   "DashboardApartments": {
     "title": "نمای کلی فروش آپارتمان",
@@ -549,7 +609,9 @@
     "paid": "پرداخت‌شده",
     "amountSold": "مبلغ فروش",
     "received": "دریافت‌شده",
-    "outstanding": "باقی‌مانده"
+    "outstanding": "باقی‌مانده",
+    "cancelled": "لغو شده",
+    "cancelledWorth": "ارزش لغوشده"
   },
   "ApartmentSales": {
     "sellApartment": "فروش آپارتمان",
@@ -620,7 +682,20 @@
     "customerSignature": "امضای مشتری",
     "authorizedSignature": "امضای مسئول",
     "invoiceFooter": "این فاکتور فروش آپارتمان توسط سیستم ایجاد شده است. آن را همراه با اسناد رسمی فروش نگهداری کنید.",
-    "receiptFooter": "این رسید، پرداخت نشان‌داده‌شده در بالا را تأیید می‌کند. آن را همراه اسناد فروش آپارتمان نگهداری کنید."
+    "receiptFooter": "این رسید، پرداخت نشان‌داده‌شده در بالا را تأیید می‌کند. آن را همراه اسناد فروش آپارتمان نگهداری کنید.",
+    "saleUpdated": "فروش آپارتمان به‌روز شد.",
+    "cancellationReasonRequired": "درج دلیل لغو الزامی است.",
+    "saleCancelled": "فروش آپارتمان لغو شد.",
+    "editSale": "ویرایش فروش",
+    "cancelSale": "لغو فروش",
+    "cancelledNotice": "این فروش لغو شده و در گزارش‌های فروش و پرداخت فعال محاسبه نمی‌شود.",
+    "cancellationReason": "دلیل لغو",
+    "closeEditSale": "بستن فورم ویرایش فروش",
+    "saveChanges": "ذخیره تغییرات",
+    "cancelSaleMessage": "این فروش لغو شود؟ آپارتمان دوباره قابل فروش می‌شود و این فروش و پرداخت‌های آن از گزارش‌های فعال حذف می‌شوند.",
+    "keepSale": "حفظ فروش",
+    "confirmCancellation": "لغو فروش",
+    "CANCELLED": "لغو شده"
   },
   "ApartmentSalesReport": {
     "manageApartments": "مدیریت آپارتمان‌ها / فروش آپارتمان",
@@ -652,7 +727,12 @@
     "noSales": "هیچ فروش آپارتمانی یافت نشد.",
     "noOutstanding": "هیچ پرداخت باقی‌مانده‌ای وجود ندارد.",
     "adjustFilters": "فیلترها را پاک یا تغییر دهید.",
-    "recordsAppear": "فروش‌های ثبت‌شده در اینجا نمایش داده می‌شوند."
+    "recordsAppear": "فروش‌های ثبت‌شده در اینجا نمایش داده می‌شوند.",
+    "soldAmount": "فروخته‌شده",
+    "received": "دریافت‌شده",
+    "cancelledSales": "فروش‌های لغوشده",
+    "noPermission": "شما صلاحیت مشاهده فروش آپارتمان‌ها را ندارید.",
+    "records": "اسناد فروش فعال"
   },
   "ProjectEditView": {
     "title": "ویرایش پروژه",
@@ -1399,7 +1479,9 @@
       "softwareSubscriptions": "Software & Subscriptions",
       "salaries": "Salaries",
       "miscellaneous": "Miscellaneous",
-      "other": "سایر"
+      "other": "سایر",
+      "repairing": "ترمیمات",
+      "food_costs": "مصارف غذا"
     },
     "sortOptions": {
       "dateNewest": "تاریخ (جدیدترین)",
@@ -1989,7 +2071,9 @@
     "deleteWorker": "حذف کارگر",
     "couldNotLoadWorkerDetails": "جزئیات کارگر بارگذاری نشد.",
     "deleteConfirmation": "آیا می‌خواهید {{name}} را حذف کنید؟ این عمل قابل بازگشت نیست.",
-    "couldNotDeleteWorker": "این کارگر حذف نشد. ممکن است قبلاً دارای سوابق معاش باشد."
+    "couldNotDeleteWorker": "این کارگر حذف نشد. ممکن است قبلاً دارای سوابق معاش باشد.",
+    "overtimeRate": "نرخ اضافه‌کاری",
+    "searchWorkersPlaceholder": "جستجوی کارگران"
   },
 
   "dailyWorkers": {
@@ -2000,7 +2084,8 @@
       "attendance": "حاضری روزانه",
       "payroll": "مدیریت معاش",
       "advances": "پیش‌پرداخت‌ها"
-    }
+    },
+    "noPermission": "شما صلاحیت دسترسی به اسناد کارگران روزمزد را ندارید."
   },
 
   "AddWorkerModal": {
@@ -2134,5 +2219,14 @@
       "approved": "تأیید شده",
       "paid": "پرداخت شده"
     }
-  }
+  },
+  "refresh": "تازه‌سازی",
+  "active": "فعال",
+  "inactive": "غیرفعال",
+  "to": "تا",
+  "constructionWorkers": "کارگران روزمزد",
+  "editWorker": "ویرایش کارگر",
+  "editWorkerAria": "ویرایش کارگر",
+  "deleteWorker": "حذف کارگر",
+  "deleteWorkerAria": "حذف کارگر"
 }

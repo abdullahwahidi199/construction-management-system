@@ -70,6 +70,16 @@ PERMISSIONS = [
     ("service_payments.record", "Record Service Payments", "Apartment Services"),
     ("service_payments.view", "View Service Payments", "Apartment Services"),
 
+    ("service_expenses.view", "View Service Expenses", "Service Expenses"),
+    ("service_expenses.create", "Create Service Expenses", "Service Expenses"),
+    ("service_expenses.update", "Edit Service Expenses", "Service Expenses"),
+    ("service_expenses.cancel", "Cancel Service Expenses", "Service Expenses"),
+    ("service_expense_payments.record", "Record Service Expense Payments", "Service Expenses"),
+    ("service_expense_payments.reverse", "Reverse Service Expense Payments", "Service Expenses"),
+    ("service_expense_categories.manage", "Manage Service Expense Categories", "Service Expenses"),
+    ("service_expense_reports.view", "View Service Expense Reports", "Service Expenses"),
+    ("service_expense_reports.export", "Export Service Expense Reports", "Service Expenses"),
+
     # Expenses
     ("expenses.view", "View Expenses", "Expenses"),
     ("expenses.create", "Create Expenses", "Expenses"),

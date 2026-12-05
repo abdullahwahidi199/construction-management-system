@@ -1,3 +1,5 @@
+import { translate } from "../../../i18n";
+import { useLanguage } from "../../../hooks/useLanguage";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import instance from "../../../api/axiosInstance";
@@ -19,6 +21,7 @@ import SubcontractorInfo from "../../contracts/SubcontractorInfo";
 import SubConractorFinancialSummary from "../../contracts/SubcontractorFinancialSummary";
 
 export default function SubcontractorDetails() {
+  useLanguage();
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -57,7 +60,7 @@ export default function SubcontractorDetails() {
   }
 
   if (loading) {
-    return <div className="flex justify-center py-20">Loading...</div>;
+    return <div className="flex justify-center py-20">{translate("Loading...")}</div>;
   }
 
   if (error || !subcontractor) {
@@ -68,11 +71,9 @@ export default function SubcontractorDetails() {
           onClick={() => navigate("/manager/subcontractors")}
           className="inline-flex items-center gap-2 text-sm text-[var(--muted)] hover:text-[var(--text)]"
         >
-          <ArrowLeft className="h-4 w-4" />
-          Back to subcontractors
-        </button>
+          <ArrowLeft className="h-4 w-4" />{translate("Back to subcontractors")}</button>
         <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-10 text-center">
-          <h1 className="text-xl font-semibold text-[var(--text)]">Subcontractor not found</h1>
+          <h1 className="text-xl font-semibold text-[var(--text)]">{translate("Subcontractor not found")}</h1>
           <p className="mt-2 text-sm text-[var(--muted)]">
             {error || "The requested item could not be found."}
           </p>

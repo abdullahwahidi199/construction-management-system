@@ -1,3 +1,4 @@
+import { translate } from "../i18n";
 import { Link } from "react-router-dom";
 import {
   CalendarCheck,
@@ -49,7 +50,7 @@ export default function DataEntryDashboard() {
     },
 
     {
-      title: "Projects",
+      title: translate("Projects"),
       body: "View and manage projects",
       to: "/data-entry/projects",
       icon: FolderKanban,
@@ -62,7 +63,7 @@ export default function DataEntryDashboard() {
     },
 
     {
-      title: "Contracts",
+      title: translate("Contracts"),
       body: "View and manage contracts",
       to: "/data-entry/contracts",
       icon: FileText,
@@ -75,7 +76,7 @@ export default function DataEntryDashboard() {
     },
 
     {
-      title: "Employees",
+      title: translate("Employees"),
       body: "Manage employees",
       to: "/data-entry/employees",
       icon: Users,
@@ -88,7 +89,7 @@ export default function DataEntryDashboard() {
     },
 
     {
-      title: "Payrolls",
+      title: translate("Payrolls"),
       body: "Manage payrolls",
       to: "/data-entry/payrolls",
       icon: Wallet,
@@ -101,7 +102,7 @@ export default function DataEntryDashboard() {
     },
 
     {
-      title: "Daily Workers",
+      title: translate("Daily Workers"),
       body: "Manage daily workers, attendance, and worker payrolls",
       to: "/data-entry/daily-workers",
       icon: HardHat,
@@ -129,7 +130,7 @@ export default function DataEntryDashboard() {
     },
 
     {
-      title: "Reports",
+      title: translate("Reports"),
       body: "View reports",
       to: "/data-entry/reports",
       icon: BarChart3,
@@ -143,7 +144,7 @@ export default function DataEntryDashboard() {
     },
 
     {
-      title: "Subcontractors",
+      title: translate("Subcontractors"),
       body: "Manage subcontractors",
       to: "/data-entry/subcontractors",
       icon: ClipboardList,
