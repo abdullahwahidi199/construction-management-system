@@ -213,7 +213,7 @@ class ContractListSerializer(CalendarModelSerializer):
             'id', 'contract_number', 'title',
             'project', 'project_name','retention_percentage','completion_percentage',
             'subcontractor', 'subcontractor_name','currency',
-            'contract_value', 'status', 'status_display',
+            'contract_value', 'retention_amount', 'status', 'status_display',
             'start_date', 'end_date', 'completion_percentage',
             'created_at','adjusted_contract_value'
         ]

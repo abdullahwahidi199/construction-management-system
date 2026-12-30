@@ -959,6 +959,7 @@
       "subcontractor": "پیمانکار فرعی",
       "project": "پروژه",
       "value": "ارزش",
+      "retention": "مبلغ نگهداری",
       "status": "وضعیت",
       "progress": "پیشرفت",
       "actions": "عملیات"
@@ -1122,6 +1123,7 @@
   },
 
   "ContractDetailsPage": {
+    "remainingMoneyDescription": "مجموع مبلغ صورتحساب‌ها منهای مجموع خروجی نقدی.",
     "information": "اطلاعات",
     "financial": "مالی",
     "invoices": "فاکتورها",
@@ -1173,7 +1175,9 @@
     "adjustedContractValue": "ارزش تعدیل‌شده قرارداد",
     "totalPaid": "مجموع پرداخت‌شده",
     "remainingAmount": "مبلغ باقی‌مانده",
-    "retentionBalance": "موجودی نگهداری",
+    "remainingAmountDescription": "ارزش تعدیل‌شده قرارداد منهای پرداخت‌های ثبت‌شده.",
+    "retentionBalance": "مبلغ نگهداری آزاد نشده",
+    "retentionBalanceDescription": "مبلغ نگهداری قرارداد منهای مبالغ آزادشدهٔ ثبت‌شده.",
     "totalInvoiced": "مجموع فاکتور شده"
   },
   "ContractInvoicesPage": {

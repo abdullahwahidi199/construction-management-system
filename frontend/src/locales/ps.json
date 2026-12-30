@@ -958,6 +958,7 @@
       "subcontractor": "فرعي قراردادی",
       "project": "پروژه",
       "value": "ارزښت",
+      "retention": "د ساتنې مبلغ",
       "status": "حالت",
       "progress": "پرمختګ",
       "actions": "عملیات"
@@ -1122,6 +1123,7 @@
   },
 
   "ContractDetailsPage": {
+    "remainingMoneyDescription": "د ټولو بلونو مبلغ منفي د نغدو پیسو ټولې وتنې.",
     "information": "معلومات",
     "financial": "مالي",
     "invoices": "بلونه",
@@ -1173,7 +1175,9 @@
     "adjustedContractValue": "د قرارداد تعدیل شوی ارزښت",
     "totalPaid": "ټولې ورکړې",
     "remainingAmount": "پاتې مبلغ",
-    "retentionBalance": "د ساتنې بیلانس",
+    "remainingAmountDescription": "د قرارداد تعدیل شوی ارزښت منفي ثبت شوې ورکړې.",
+    "retentionBalance": "ناخوشې شوی د ساتنې مبلغ",
+    "retentionBalanceDescription": "د قرارداد د ساتنې مبلغ منفي ثبت شوي خوشې شوي مبالغ.",
     "totalInvoiced": "ټول بل شوي"
   },
   "ContractInvoicesPage": {

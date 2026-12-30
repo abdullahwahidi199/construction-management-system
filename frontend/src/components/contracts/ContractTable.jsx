@@ -11,7 +11,7 @@ const formatter = new Intl.NumberFormat("en-US", {
 
 function formatContractValue(value, currency) {
   if (value === null || value === undefined || value === "") return "-";
-  return `${formatter.format(value)}${currency}`;
+  return `${formatter.format(value)} ${currency}`;
 }
 
 export default function ContractTable({
@@ -64,6 +64,9 @@ export default function ContractTable({
               <th className="text-end px-4 py-3 font-semibold text-[var(--muted)]">
                 {t("ContractTable.columns.value")}
               </th>
+              <th className="text-end px-4 py-3 font-semibold text-[var(--muted)]">
+                {t("ContractTable.columns.retention")}
+              </th>
               <th className="text-start px-4 py-3 font-semibold text-[var(--muted)]">
                 {t("ContractTable.columns.status")}
               </th>
@@ -98,6 +101,11 @@ export default function ContractTable({
                     contract.adjusted_contract_value,
                     contract.currency,
                   )}
+                </td>
+                <td className="px-4 py-3 text-end text-[var(--text)] font-semibold tabular-nums">
+                  <bdi>
+                    {formatContractValue(contract.retention_amount, contract.currency)}
+                  </bdi>
                 </td>
                 <td className="px-4 py-3 text-start">
                   <ContractStatusBadge status={contract.status} />
@@ -166,10 +174,23 @@ export default function ContractTable({
             <p className="text-sm text-[var(--muted)]">
               {contract.subcontractor_name} &middot; {contract.project_name}
             </p>
-            <div className="flex items-center justify-between">
-              <span className="text-[var(--text)] font-semibold">
-                {formatContractValue(contract.contract_value, contract.currency)}
-              </span>
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <p className="text-xs text-[var(--muted)]">
+                  {t("ContractTable.columns.value")}
+                </p>
+                <bdi className="text-[var(--text)] font-semibold tabular-nums">
+                  {formatContractValue(contract.contract_value, contract.currency)}
+                </bdi>
+              </div>
+              <div>
+                <p className="text-xs text-[var(--muted)]">
+                  {t("ContractTable.columns.retention")}
+                </p>
+                <bdi className="text-[var(--text)] font-semibold tabular-nums">
+                  {formatContractValue(contract.retention_amount, contract.currency)}
+                </bdi>
+              </div>
               <span className="text-sm text-[var(--muted)]">
                 {contract.completion_percentage}%
               </span>

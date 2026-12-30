@@ -555,14 +555,6 @@ export default function ContractDetailsPage() {
                 )}
               />
               <Row
-                label={t("ContractDetailsPage.retentionPercentage")}
-                value={`${contract.retention_percentage}%`}
-              />
-              <Row
-                label={t("ContractDetailsPage.retentionAmount")}
-                value={`${contract.currency}${fmt.format(contract.retention_amount)}`}
-              />
-              <Row
                 label={t("ContractDetailsPage.totalVariationAmount")}
                 value={`${contract.currency}${fmt.format(contract.total_variation_amount || 0)}`}
               />
@@ -574,6 +566,22 @@ export default function ContractDetailsPage() {
                   fmt,
                 )}
                 highlight
+              />
+            </div>
+            <div className="mt-4 space-y-3 border-t border-[var(--border)] pt-4 text-sm">
+              <Row
+                label={t("ContractDetailsPage.retentionPercentage")}
+                value={`${contract.retention_percentage}%`}
+              />
+              <Row
+                label={t("ContractDetailsPage.retentionAmount")}
+                value={
+                  <bdi>
+                    {hasMoneyValue(contract.retention_amount)
+                      ? formatCurrency(contract.retention_amount, contract.currency, fmt)
+                      : "-"}
+                  </bdi>
+                }
               />
             </div>
           </Card>
@@ -779,6 +787,7 @@ function SnapshotMetric({
   label,
   value,
   detail,
+  children,
   tone = "primary",
 }) {
   useLanguage();
@@ -808,6 +817,7 @@ function SnapshotMetric({
               {detail}
             </p>
           )}
+          {children}
         </div>
       </div>
     </div>
@@ -815,7 +825,7 @@ function SnapshotMetric({
 }
 
 function ContractFinancialSnapshot({ summary, currency, fmt }) {
-  useLanguage();
+  const { t } = useLanguage();
   const paymentValue =
     currency === "USD"
       ? (summary.payments_made_usd ?? summary.total_paid)
@@ -868,9 +878,20 @@ function ContractFinancialSnapshot({ summary, currency, fmt }) {
         icon={Wallet}
         label={translate("Remaining Money")}
         value={formatCurrency(remainingMoney, currency, fmt)}
-        detail="Total invoiced minus total cash outflow"
+        detail={t("ContractDetailsPage.remainingMoneyDescription")}
         tone={remainingMoney >= 0 ? "success" : "danger"}
-      />
+      >
+        {hasMoneyValue(summary.retention_balance) && (
+          <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-[var(--border)] pt-2 text-xs">
+            <span className="text-[var(--muted)]">
+              {t("FinancialSummaryCard.retentionBalance")}
+            </span>
+            <bdi className="font-semibold tabular-nums text-[var(--text)]">
+              {formatCurrency(summary.retention_balance, currency, fmt)}
+            </bdi>
+          </div>
+        )}
+      </SnapshotMetric>
     </div>
   );
 }

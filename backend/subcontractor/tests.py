@@ -73,9 +73,19 @@ class SubcontractorAndContractAPITests(APITestCase):
         self.assertEqual(contract.status, "completed")
         self.assertEqual(contract.retention_amount, Decimal("100.00"))
 
+        for endpoint in ("/api/contracts/", f"/api/subcontractors/{subcontractor.id}/contracts/"):
+            with self.subTest(endpoint=endpoint):
+                listed = self.client.get(endpoint)
+                self.assertEqual(listed.status_code, 200, listed.data)
+                row = listed.data["results"][0]
+                self.assertEqual(row["id"], contract.id)
+                self.assertEqual(Decimal(row["retention_amount"]), Decimal("100.00"))
+
         summary = self.client.get(f"/api/contracts/{contract.id}/financial_summary/")
         self.assertEqual(summary.status_code, 200, summary.data)
         self.assertEqual(Decimal(summary.data["retention_amount"]), Decimal("100.00"))
+        self.assertEqual(Decimal(summary.data["retention_balance"]), Decimal("100.00"))
+        self.assertEqual(Decimal(summary.data["remaining_amount"]), Decimal("1000.00"))
 
     def test_contract_and_invoice_deletion_require_their_respective_permissions(self):
         contract = create_contract(project=self.project)

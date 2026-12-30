@@ -959,6 +959,7 @@
       "subcontractor": "Subcontractor",
       "project": "Project",
       "value": "Value",
+      "retention": "Retention Amount",
       "status": "Status",
       "progress": "Progress",
       "actions": "Actions"
@@ -1123,6 +1124,7 @@
   },
 
   "ContractDetailsPage": {
+    "remainingMoneyDescription": "Total invoiced minus total cash outflow.",
     "information": "Information",
     "financial": "Financial",
     "invoices": "Invoices",
@@ -1174,7 +1176,9 @@
     "adjustedContractValue": "Adjusted Contract Value",
     "totalPaid": "Paid to Subcontractor",
     "remainingAmount": "Remaining Amount",
-    "retentionBalance": "Retention Balance",
+    "remainingAmountDescription": "Adjusted contract value minus recorded payments.",
+    "retentionBalance": "Unreleased Retention",
+    "retentionBalanceDescription": "Contract retention minus recorded releases.",
     "totalInvoiced": "Total Invoiced"
   },
   "ContractInvoicesPage": {

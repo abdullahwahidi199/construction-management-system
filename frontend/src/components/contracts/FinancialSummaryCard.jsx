@@ -1,5 +1,3 @@
-import { translate } from "../../i18n";
-// src/components/contracts/FinancialSummaryCard.jsx
 import Card from "../ui/Card";
 import {
   DollarSign,
@@ -16,9 +14,9 @@ function SummaryItem({
   label,
   value,
   currency,
+  description,
   color = "var(--primary)",
 }) {
-  useLanguage();
   const hasValue = value !== null && value !== undefined && value !== "";
   const formatter = new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -27,7 +25,7 @@ function SummaryItem({
     maximumFractionDigits: 2,
   });
   return (
-    <Card className="p-4 flex items-start gap-3">
+    <Card contentClassName="flex items-start gap-3 p-4">
       <div
         className="p-2 rounded-lg flex-shrink-0"
         style={{ backgroundColor: `${color}20` }}
@@ -35,10 +33,13 @@ function SummaryItem({
         <Icon size={20} style={{ color }} />
       </div>
       <div className="min-w-0">
-        <p className="text-xs text-[var(--muted)] truncate">{translate(label)}</p>
-        <p className="text-lg font-bold text-[var(--text)] mt-0.5">
-          {hasValue ? formatter.format(value) : "-"}
+        <p className="text-xs text-[var(--muted)]">{label}</p>
+        <p className="mt-0.5 break-words text-lg font-bold text-[var(--text)]">
+          <bdi>{hasValue ? formatter.format(value) : "-"}</bdi>
         </p>
+        {description && (
+          <p className="mt-1 text-xs text-[var(--muted)]">{description}</p>
+        )}
       </div>
     </Card>
   );
@@ -94,6 +95,7 @@ export default function FinancialSummaryCard({ summary, currency }) {
           icon={TrendingDown}
           label={t("FinancialSummaryCard.remainingAmount")}
           value={summary.remaining_amount}
+          description={t("FinancialSummaryCard.remainingAmountDescription")}
           color="var(--danger)"
           currency={currency}
         />
@@ -102,6 +104,7 @@ export default function FinancialSummaryCard({ summary, currency }) {
         icon={Shield}
         label={t("FinancialSummaryCard.retentionBalance")}
         value={summary.retention_balance}
+        description={t("FinancialSummaryCard.retentionBalanceDescription")}
         currency={currency}
         color="#f59e0b"
       />
