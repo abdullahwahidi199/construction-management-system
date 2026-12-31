@@ -31,6 +31,11 @@ class ContractStatusChoices(models.TextChoices):
     CANCELLED  = 'cancelled',  'Cancelled'
 
 
+class RetentionBasisChoices(models.TextChoices):
+    CONTRACT_VALUE = "contract_value", "Contract Value"
+    INVOICE_TOTAL = "invoice_total", "Invoice Total"
+
+
 class PaymentTypeChoices(models.TextChoices):
     ADVANCE           = 'advance',           'Advance'
     PROGRESS          = 'progress',          'Progress'
@@ -103,6 +108,26 @@ class Subcontractor(models.Model):
 # Contract
 # ──────────────────────────────────────────────
 
+class ContractQuerySet(models.QuerySet):
+    def with_retention_invoice_total(self):
+        invoice_totals = (
+            ContractInvoice.for_retention()
+            .filter(contract_id=models.OuterRef("pk"))
+            .order_by()
+            .values("contract_id")
+            .annotate(total=models.Sum("amount"))
+            .values("total")
+        )
+        return self.annotate(
+            _retention_invoice_total=models.Case(
+                models.When(
+                    retention_basis=RetentionBasisChoices.INVOICE_TOTAL,
+                    then=models.Subquery(invoice_totals),
+                ),
+            ),
+        )
+
+
 class Contract(models.Model):
     """
     A contract between the company and a subcontractor for a specific project.
@@ -152,10 +177,16 @@ class Contract(models.Model):
         default=Decimal('0.00'),
         validators=[MinValueValidator(Decimal('0')), MaxValueValidator(Decimal('100'))],
     )
-    # auto-calculated on save; stored so it can be queried without joins
-    retention_amount      = models.DecimalField(
+    retention_basis = models.CharField(
+        max_length=20,
+        choices=RetentionBasisChoices.choices,
+        default=RetentionBasisChoices.CONTRACT_VALUE,
+        db_default=RetentionBasisChoices.CONTRACT_VALUE,
+    )
+    # Keep the contract-value calculation available for database aggregates.
+    contract_value_retention_amount = models.DecimalField(
         max_digits=15, decimal_places=2,
-        default=Decimal('0.00'), editable=False,
+        default=Decimal('0.00'), editable=False, db_column="retention_amount",
     )
 
     # ── schedule ───────────────────────────────
@@ -179,6 +210,8 @@ class Contract(models.Model):
     notes      = models.TextField(blank=True, default='')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    objects = ContractQuerySet.as_manager()
 
     class Meta:
         ordering = ['-created_at']
@@ -230,14 +263,12 @@ class Contract(models.Model):
 
                 self.contract_number = f"CNT-{next_number:06d}"
 
-        if self.contract_value is None:
-            self.retention_amount = Decimal("0.00")
-        else:
-            self.retention_amount = (
-                self.contract_value *
-                self.retention_percentage /
-                Decimal("100")
-            )
+        self.contract_value_retention_amount = (
+            (self.contract_value or Decimal("0.00")) * self.retention_percentage / 100
+        )
+        update_fields = kwargs.get("update_fields")
+        if update_fields is not None and {"contract_value", "retention_percentage"}.intersection(update_fields):
+            kwargs["update_fields"] = set(update_fields) | {"contract_value_retention_amount"}
 
         if (
             self.completion_percentage == Decimal("100")
@@ -322,6 +353,29 @@ class Contract(models.Model):
         return adjusted_value - self.total_paid
 
     @property
+    def retention_base_amount(self):
+        if self.retention_basis == RetentionBasisChoices.CONTRACT_VALUE:
+            return self.contract_value
+
+        if hasattr(self, "_retention_invoice_total"):
+            return self._retention_invoice_total or Decimal("0.00")
+        if self.pk is None:
+            return Decimal("0.00")
+        total = ContractInvoice.for_retention().filter(contract=self).aggregate(
+            total=models.Sum("amount"),
+        )["total"]
+        return total or Decimal("0.00")
+
+    @property
+    def retention_amount(self):
+        if self.retention_basis == RetentionBasisChoices.CONTRACT_VALUE:
+            return self.contract_value_retention_amount
+
+        return (self.retention_base_amount * self.retention_percentage / 100).quantize(
+            Decimal("0.01"),
+        )
+
+    @property
     def retention_balance(self):
         """Retention held minus retention already released."""
         released = self.payments.filter(
@@ -334,6 +388,8 @@ class Contract(models.Model):
         """Dictionary of all financial computed fields."""
         return {
             'original_contract_value': self.contract_value,
+            'retention_basis':         self.retention_basis,
+            'retention_base_amount':   self.retention_base_amount,
             'retention_percentage':    self.retention_percentage,
             'retention_amount':        self.retention_amount,
             'total_variation_amount':  self.total_variation_amount,
@@ -545,6 +601,10 @@ class ContractInvoice(models.Model):
             "contract",
             "invoice_number",
         )
+
+    @classmethod
+    def for_retention(cls):
+        return cls.objects.exclude(status=InvoiceStatusChoices.CANCELLED)
 
     def save(self, *args, **kwargs):
         if not self.invoice_number:

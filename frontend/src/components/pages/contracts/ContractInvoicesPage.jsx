@@ -36,7 +36,7 @@ const inputStyle = {
 
 const dateKey = (value) => String(value || "").slice(0, 10);
 
-export default function ContractInvoicesPage({ contractID, contractCurrency }) {
+export default function ContractInvoicesPage({ contractID, contractCurrency, onInvoicesChanged }) {
   const { t } = useLanguage();
   const { formatDate } = useCalendar("invoices");
 
@@ -96,6 +96,7 @@ export default function ContractInvoicesPage({ contractID, contractCurrency }) {
   const handleSuccess = () => {
     refetch();
     handleCloseModal();
+    onInvoicesChanged?.();
   };
 
   const handleDelete = async () => {
@@ -106,6 +107,7 @@ export default function ContractInvoicesPage({ contractID, contractCurrency }) {
       await instance.delete(`invoices/${deletingInvoice.id}/`);
       setDeletingInvoice(null);
       refetch();
+      onInvoicesChanged?.();
       toast.success(t("ContractInvoicesPage.deleted"));
     } catch {
       // Central axios handling shows the user-facing error.

@@ -19,6 +19,7 @@ from common.test_helpers import (
     contract_payload,
     uploaded_file,
 )
+from dashboard.services import DashboardService
 from subcontractor.models import (
     Contract,
     ContractDocument,
@@ -86,6 +87,91 @@ class SubcontractorAndContractAPITests(APITestCase):
         self.assertEqual(Decimal(summary.data["retention_amount"]), Decimal("100.00"))
         self.assertEqual(Decimal(summary.data["retention_balance"]), Decimal("100.00"))
         self.assertEqual(Decimal(summary.data["remaining_amount"]), Decimal("1000.00"))
+
+    def test_invoice_based_retention_tracks_current_invoices_without_a_contract_value(self):
+        subcontractor = create_subcontractor()
+        created = self.client.post(
+            "/api/contracts/",
+            contract_payload(
+                self.project, subcontractor, contract_value=None, currency="AFN",
+                retention_basis="invoice_total", retention_percentage="5.00",
+            ),
+            format="json",
+        )
+        self.assertEqual(created.status_code, 201, created.data)
+        self.assertEqual(created.data["retention_basis"], "invoice_total")
+        contract = Contract.objects.get(subcontractor=subcontractor)
+        self.assertEqual(contract.retention_amount, Decimal("0.00"))
+        invoice = self.client.post(
+            "/api/invoices/",
+            {"contract": contract.pk, "invoice_date": "2026-03-10", "amount": "80000.00"},
+            format="json",
+        )
+        self.assertEqual(invoice.status_code, 201, invoice.data)
+        ContractInvoice.objects.create(
+            contract=contract, invoice_date=date(2026, 3, 11),
+            amount=Decimal("20000.00"), status="cancelled",
+        )
+        create_contract_payment(
+            contract=contract, amount=Decimal("500.00"), payment_type="retention_release",
+        )
+
+        detail = self.client.get(f"/api/contracts/{contract.pk}/")
+        self.assertEqual(detail.status_code, 200, detail.data)
+        self.assertEqual(detail.data["retention_basis"], "invoice_total")
+        self.assertEqual(Decimal(detail.data["retention_amount"]), Decimal("4000.00"))
+        summary = detail.data["financial_summary"]
+        self.assertEqual(Decimal(summary["retention_base_amount"]), Decimal("80000.00"))
+        self.assertEqual(Decimal(summary["retention_balance"]), Decimal("3500.00"))
+        self.assertIsNone(summary["remaining_amount"])
+
+        listed = self.client.get("/api/contracts/")
+        self.assertEqual(listed.status_code, 200, listed.data)
+        self.assertEqual(Decimal(listed.data["results"][0]["retention_amount"]), Decimal("4000.00"))
+        aggregate = DashboardService.get_contract_summary()
+        self.assertEqual(aggregate["total_retention_held_afn"], Decimal("4000.00"))
+        self.assertEqual(aggregate["total_retention_held_usd"], Decimal("0.00"))
+
+        invoice_url = f"/api/invoices/{invoice.data['id']}/"
+        updated = self.client.patch(invoice_url, {"amount": "90000.00", "status": "paid"}, format="json")
+        self.assertEqual(updated.status_code, 200, updated.data)
+        timeline = self.client.get(f"/api/contracts/{contract.pk}/financial-timeline/")
+        self.assertEqual(timeline.status_code, 200, timeline.data)
+        timeline_summary = timeline.data["results"]["summary"]
+        self.assertEqual(Decimal(timeline_summary["retention_amount"]), Decimal("4500.00"))
+
+        deleted = self.client.delete(invoice_url)
+        self.assertEqual(deleted.status_code, 204, deleted.data)
+        self.assertEqual(contract.retention_amount, Decimal("0.00"))
+
+    def test_retention_basis_can_be_changed_for_existing_contracts(self):
+        contract = create_contract(project=self.project)
+        ContractInvoice.objects.create(
+            contract=contract, invoice_date=date(2026, 3, 10),
+            amount=Decimal("800.00"), status="approved",
+        )
+        summary_url = f"/api/contracts/{contract.pk}/financial_summary/"
+        summary = self.client.get(summary_url)
+        self.assertEqual(summary.status_code, 200, summary.data)
+        self.assertEqual(summary.data["retention_basis"], "contract_value")
+        self.assertEqual(Decimal(summary.data["retention_amount"]), Decimal("100.00"))
+
+        contract_url = f"/api/contracts/{contract.pk}/"
+        updated = self.client.patch(contract_url, {"retention_basis": "invoice_total"}, format="json")
+        self.assertEqual(updated.status_code, 200, updated.data)
+        summary = self.client.get(summary_url)
+        self.assertEqual(summary.status_code, 200, summary.data)
+        self.assertEqual(Decimal(summary.data["retention_amount"]), Decimal("80.00"))
+        self.assertEqual(Decimal(summary.data["remaining_amount"]), Decimal("1000.00"))
+
+        updated = self.client.patch(
+            contract_url,
+            {"retention_basis": "contract_value", "retention_percentage": "5.00"},
+            format="json",
+        )
+        self.assertEqual(updated.status_code, 200, updated.data)
+        contract.refresh_from_db()
+        self.assertEqual(contract.retention_amount, Decimal("50.00"))
 
     def test_contract_and_invoice_deletion_require_their_respective_permissions(self):
         contract = create_contract(project=self.project)

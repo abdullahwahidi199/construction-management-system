@@ -100,9 +100,11 @@ class SubcontractorViewSet(viewsets.ModelViewSet):
     def contracts(self, request, pk=None):
         """List all contracts for this subcontractor."""
         subcontractor = self.get_object()
-        qs = Contract.objects.filter(
-            subcontractor=subcontractor,
-        ).select_related('project', 'subcontractor')
+        qs = (
+            Contract.objects.filter(subcontractor=subcontractor)
+            .select_related('project', 'subcontractor')
+            .with_retention_invoice_total()
+        )
 
         page = self.paginate_queryset(qs)
         if page is not None:
@@ -171,17 +173,11 @@ class ContractViewSet(viewsets.ModelViewSet):
         return ContractDetailSerializer
 
     def get_queryset(self):
-        qs = super().get_queryset()
-        if self.action == 'list':
-            qs = qs.select_related('project', 'subcontractor')
-        elif self.action == 'retrieve':
-            qs = qs.select_related(
-                'project', 'subcontractor',
-            ).prefetch_related(
-                'payments', 'documents', 'variations',
-            )
-        else:
-            qs = qs.select_related('project', 'subcontractor')
+        qs = super().get_queryset().select_related('project', 'subcontractor')
+        if self.action == 'retrieve':
+            qs = qs.prefetch_related('payments', 'documents', 'variations')
+        if self.action in ('list', 'retrieve', 'financial_summary', 'financial_timeline'):
+            qs = qs.with_retention_invoice_total()
         return qs
 
     # ── custom actions ─────────────────────────
@@ -789,10 +785,11 @@ def rtl(text):
 class ContractDetailPDFView(APIView):
 
     def get_object(self, pk):
-        return Contract.objects.select_related(
-            "project",
-            "subcontractor"
-        ).get(pk=pk)
+        return (
+            Contract.objects.select_related("project", "subcontractor")
+            .with_retention_invoice_total()
+            .get(pk=pk)
+        )
 
     def get_currency(self, c):
         return {

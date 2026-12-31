@@ -1039,6 +1039,11 @@
   },
 
   "ContractFormModal": {
+    "retentionBases": {
+      "contract_value": "ارزش قرارداد",
+      "invoice_total": "مجموع مبلغ فاکتورها"
+    },
+    "invoiceRetentionHelp": "بر اساس مجموع فاکتورهای ثبت‌شده به‌جز فاکتورهای لغوشده محاسبه می‌شود.",
     "titleEdit": "ویرایش قرارداد",
     "titleCreate": "ایجاد قرارداد",
 
@@ -1049,6 +1054,7 @@
       "scopeOfWork": "محدوده کار",
       "currency": "واحد پول",
       "contractValue": "ارزش قرارداد",
+      "retentionBasis": "مبنای محاسبه مبلغ نگهداری",
       "retentionPercentage": "درصد نگهداری",
       "completionPercentage": "پیشرفت %",
       "startDate": "تاریخ شروع",
@@ -1153,6 +1159,7 @@
     "financialBreakdown": "جزئیات مالی",
     "originalContractValue": "ارزش اولیه قرارداد",
     "retentionPercentage": "درصد نگهداری",
+    "retentionBaseAmount": "مبلغ مبنای نگهداری",
     "retentionAmount": "مبلغ نگهداری",
     "totalVariationAmount": "مجموع مبلغ تغییرات",
     "adjustedContractValue": "ارزش تعدیل‌شده قرارداد",

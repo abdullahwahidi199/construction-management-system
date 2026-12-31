@@ -28,7 +28,7 @@ from Employees.models import Employee, Payroll, PayrollPayment, Attendance
 from labour.models import WorkerPayroll
 from subcontractor.models import (
     Subcontractor, Contract, ContractPayment,
-    ContractVariation, ContractStatusChoices
+    ContractVariation, ContractStatusChoices, RetentionBasisChoices,
 )
 
 
@@ -816,11 +816,15 @@ class DashboardService:
                 Decimal("0.00")
             ),
             total_retention_usd=Coalesce(
-                Sum("retention_amount", filter=Q(currency="USD")),
+                Sum("contract_value_retention_amount", filter=Q(
+                    currency="USD", retention_basis=RetentionBasisChoices.CONTRACT_VALUE,
+                )),
                 Decimal("0.00")
             ),
             total_retention_afn=Coalesce(
-                Sum("retention_amount", filter=Q(currency="AFN")),
+                Sum("contract_value_retention_amount", filter=Q(
+                    currency="AFN", retention_basis=RetentionBasisChoices.CONTRACT_VALUE,
+                )),
                 Decimal("0.00")
             ),
             avg_completion=Coalesce(
@@ -828,6 +832,17 @@ class DashboardService:
                 Decimal("0.00")
             ),
         )
+
+        invoice_based_contracts = (
+            Contract.objects.filter(
+                retention_basis=RetentionBasisChoices.INVOICE_TOTAL,
+                currency__in=("USD", "AFN"),
+            )
+            .with_retention_invoice_total()
+            .only("currency", "retention_basis", "retention_percentage")
+        )
+        for contract in invoice_based_contracts.iterator():
+            financial[f"total_retention_{contract.currency.lower()}"] += contract.retention_amount
 
         # ── Contract Payments (inherited currency) ──
         total_payments = ContractPayment.objects.aggregate(

@@ -21,6 +21,7 @@ const emptyForm = {
   scope_of_work: "",
   currency: DEFAULT_CURRENCY,
   contract_value: "",
+  retention_basis: "contract_value",
   retention_percentage: "5",
   start_date: "",
   end_date: "",
@@ -111,7 +112,8 @@ export default function ContractFormModal({
         scope_of_work: contract.scope_of_work || "",
         currency: contract.currency || "AFN",
         contract_value: contract.contract_value || "",
-        retention_percentage: contract.retention_percentage || "5",
+        retention_basis: contract.retention_basis || emptyForm.retention_basis,
+        retention_percentage: contract.retention_percentage ?? emptyForm.retention_percentage,
         start_date: contract.start_date || "",
         end_date: contract.end_date || "",
         completion_percentage: contract.completion_percentage || "0",
@@ -295,7 +297,7 @@ export default function ContractFormModal({
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Select
                   label={t("ContractFormModal.fields.currency")}
                   value={form.currency}
@@ -314,6 +316,22 @@ export default function ContractFormModal({
                   step="0.01"
                   error={errors.contract_value}
                 />
+                <div>
+                  <Select
+                    label={t("ContractFormModal.fields.retentionBasis")}
+                    value={form.retention_basis}
+                    onChange={(value) => handleChange("retention_basis", value)}
+                    options={[
+                      { value: "contract_value", label: t("ContractFormModal.retentionBases.contract_value") },
+                      { value: "invoice_total", label: t("ContractFormModal.retentionBases.invoice_total") },
+                    ]}
+                  />
+                  {form.retention_basis === "invoice_total" && (
+                    <p className="mt-1 text-xs text-[var(--muted)]">
+                      {t("ContractFormModal.invoiceRetentionHelp")}
+                    </p>
+                  )}
+                </div>
                 <Input
                   label={t("ContractFormModal.fields.retentionPercentage")}
                   type="number"
@@ -325,19 +343,6 @@ export default function ContractFormModal({
                   min="0"
                   max="100"
                   step="0.01"
-                />
-                <Input
-                  label={t("ContractFormModal.fields.completionPercentage")}
-                  type="number"
-                  value={form.completion_percentage}
-                  onChange={(val) => handleChange("completion_percentage", val)}
-                  placeholder={t(
-                    "ContractFormModal.placeholders.completionPercentage",
-                  )}
-                  min="0"
-                  max="100"
-                  step="0.01"
-                  error={errors.completion_percentage}
                 />
               </div>
 
@@ -363,12 +368,27 @@ export default function ContractFormModal({
                 />
               </div>
 
-              <Select
-                label={t("ContractFormModal.fields.status")}
-                value={form.status}
-                onChange={(val) => handleChange("status", val)}
-                options={STATUS_OPTIONS}
-              />
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <Select
+                  label={t("ContractFormModal.fields.status")}
+                  value={form.status}
+                  onChange={(val) => handleChange("status", val)}
+                  options={STATUS_OPTIONS}
+                />
+                <Input
+                  label={t("ContractFormModal.fields.completionPercentage")}
+                  type="number"
+                  value={form.completion_percentage}
+                  onChange={(val) => handleChange("completion_percentage", val)}
+                  placeholder={t(
+                    "ContractFormModal.placeholders.completionPercentage",
+                  )}
+                  min="0"
+                  max="100"
+                  step="0.01"
+                  error={errors.completion_percentage}
+                />
+              </div>
 
               <div>
                 <label className={fieldLabelClass}>

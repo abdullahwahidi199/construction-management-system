@@ -312,7 +312,7 @@ class ContractService:
         grouped by currency.
         """
 
-        contracts = Contract.objects.filter(subcontractor=subcontractor)
+        contracts = Contract.objects.filter(subcontractor=subcontractor).with_retention_invoice_total()
 
         result = {}
 

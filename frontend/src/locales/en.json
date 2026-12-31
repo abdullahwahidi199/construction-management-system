@@ -1040,6 +1040,11 @@
   },
 
   "ContractFormModal": {
+    "retentionBases": {
+      "contract_value": "Contract Value",
+      "invoice_total": "Invoice Total"
+    },
+    "invoiceRetentionHelp": "Uses the total of recorded invoices, excluding canceled invoices.",
     "titleEdit": "Edit Contract",
     "titleCreate": "Create Contract",
 
@@ -1050,6 +1055,7 @@
       "scopeOfWork": "Scope of Work",
       "currency": "Currency",
       "contractValue": "Contract Value",
+      "retentionBasis": "Retention Basis",
       "retentionPercentage": "Retention %",
       "completionPercentage": "Progress %",
       "startDate": "Start Date",
@@ -1154,6 +1160,7 @@
     "financialBreakdown": "Financial Breakdown",
     "originalContractValue": "Original Contract Value",
     "retentionPercentage": "Retention Percentage",
+    "retentionBaseAmount": "Retention Base Amount",
     "retentionAmount": "Retention Amount",
     "totalVariationAmount": "Total Variation Amount",
     "adjustedContractValue": "Adjusted Contract Value",

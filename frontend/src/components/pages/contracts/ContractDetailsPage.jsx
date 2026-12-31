@@ -331,7 +331,7 @@ export default function ContractDetailsPage() {
     }
   };
 
-  if (loading) {
+  if (loading && String(contract?.id) !== id) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="animate-spin w-8 h-8 border-2 border-[var(--border)] border-t-[var(--primary)] rounded-full" />
@@ -570,6 +570,24 @@ export default function ContractDetailsPage() {
             </div>
             <div className="mt-4 space-y-3 border-t border-[var(--border)] pt-4 text-sm">
               <Row
+                label={t("ContractFormModal.fields.retentionBasis")}
+                value={t(
+                  `ContractFormModal.retentionBases.${contract.retention_basis || "contract_value"}`,
+                )}
+              />
+              <Row
+                label={t("ContractDetailsPage.retentionBaseAmount")}
+                value={
+                  <bdi>
+                    {formatOptionalCurrency(
+                      contract.financial_summary?.retention_base_amount,
+                      contract.currency,
+                      fmt,
+                    )}
+                  </bdi>
+                }
+              />
+              <Row
                 label={t("ContractDetailsPage.retentionPercentage")}
                 value={`${contract.retention_percentage}%`}
               />
@@ -600,6 +618,10 @@ export default function ContractDetailsPage() {
         <ContractInvoicesPage
           contractID={contract.id}
           contractCurrency={contract.currency}
+          onInvoicesChanged={() => {
+            refetch();
+            refetchTimeline();
+          }}
         />
       )}
 
@@ -773,7 +795,7 @@ function hasMoneyValue(value) {
 
 function formatOptionalCurrency(value, currency, fmt) {
   if (!hasMoneyValue(value)) return "-";
-  return `${currency}${fmt.format(Number(value))}`;
+  return `${currency} ${fmt.format(Number(value))}`;
 }
 
 function formatDualCurrency(usdValue, afnValue, fmt) {

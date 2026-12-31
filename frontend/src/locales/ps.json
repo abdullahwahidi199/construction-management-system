@@ -1039,6 +1039,11 @@
   },
 
   "ContractFormModal": {
+    "retentionBases": {
+      "contract_value": "د قرارداد ارزښت",
+      "invoice_total": "د بلونو ټول مبلغ"
+    },
+    "invoiceRetentionHelp": "د لغوه شوو بلونو پرته د ټولو ثبت شوو بلونو له مجموعې څخه محاسبه کېږي.",
     "titleEdit": "د قرارداد سمون",
     "titleCreate": "نوی قرارداد جوړول",
 
@@ -1049,6 +1054,7 @@
       "scopeOfWork": "د کار ساحه",
       "currency": "پیسې واحد",
       "contractValue": "د قرارداد ارزښت",
+      "retentionBasis": "د ساتنې د محاسبې بنسټ",
       "retentionPercentage": "ساتنې سلنه",
       "completionPercentage": "پرمختګ %",
       "startDate": "د پیل نېټه",
@@ -1153,6 +1159,7 @@
     "financialBreakdown": "مالي جزئیات",
     "originalContractValue": "د قرارداد اصلي ارزښت",
     "retentionPercentage": "د ساتنې سلنه",
+    "retentionBaseAmount": "د ساتنې بنسټیز مبلغ",
     "retentionAmount": "د ساتنې مبلغ",
     "totalVariationAmount": "د بدلونونو ټول مبلغ",
     "adjustedContractValue": "تعدیل شوی د قرارداد ارزښت",

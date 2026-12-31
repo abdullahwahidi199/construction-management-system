@@ -14,6 +14,7 @@ from .models import (
     SpecializationChoices,
     ContractStatusChoices,
     PaymentTypeChoices,
+    RetentionBasisChoices,
     DocumentTypeChoices,
     ContractInvoice,
     ContractInvoiceDocument
@@ -69,6 +70,8 @@ class FinancialSummarySerializer(serializers.Serializer):
     original_contract_value = serializers.DecimalField(
         max_digits=15, decimal_places=2, allow_null=True,
     )
+    retention_basis         = serializers.ChoiceField(choices=RetentionBasisChoices.choices)
+    retention_base_amount   = serializers.DecimalField(max_digits=None, decimal_places=2, allow_null=True)
     retention_percentage    = serializers.DecimalField(max_digits=5,  decimal_places=2)
     retention_amount        = serializers.DecimalField(max_digits=15, decimal_places=2)
     total_variation_amount  = serializers.DecimalField(max_digits=15, decimal_places=2)
@@ -189,7 +192,7 @@ class SubcontractorDetailSerializer(CalendarModelSerializer):
         ]
 
     def get_contracts(self, obj):
-        qs = obj.contracts.select_related('project').all()
+        qs = obj.contracts.select_related('project', 'subcontractor').with_retention_invoice_total()
         return ContractListSerializer(qs, many=True).data
 
     def get_financial_summary(self, obj):
@@ -203,6 +206,7 @@ class SubcontractorDetailSerializer(CalendarModelSerializer):
 class ContractListSerializer(CalendarModelSerializer):
     calendar_module = "contracts"
     """Lightweight serializer for list / nested views."""
+    retention_amount = serializers.DecimalField(max_digits=15, decimal_places=2, read_only=True)
     subcontractor_name = serializers.CharField(source='subcontractor.name', read_only=True)
     project_name       = serializers.CharField(source='project.name', read_only=True)
     status_display     = serializers.CharField(source='get_status_display', read_only=True)
@@ -213,7 +217,7 @@ class ContractListSerializer(CalendarModelSerializer):
             'id', 'contract_number', 'title',
             'project', 'project_name','retention_percentage','completion_percentage',
             'subcontractor', 'subcontractor_name','currency',
-            'contract_value', 'retention_amount', 'status', 'status_display',
+            'contract_value', 'retention_basis', 'retention_amount', 'status', 'status_display',
             'start_date', 'end_date', 'completion_percentage',
             'created_at','adjusted_contract_value'
         ]
@@ -222,6 +226,7 @@ class ContractListSerializer(CalendarModelSerializer):
 class ContractDetailSerializer(CalendarModelSerializer):
     calendar_module = "contracts"
     """Full detail with nested related objects and financials."""
+    retention_amount = serializers.DecimalField(max_digits=15, decimal_places=2, read_only=True)
     subcontractor     = SubcontractorListSerializer(read_only=True)
     project_name      = serializers.CharField(source='project.name', read_only=True)
     payments          = serializers.SerializerMethodField()
@@ -235,7 +240,7 @@ class ContractDetailSerializer(CalendarModelSerializer):
         fields = [
             'id', 'project', 'project_name', 'subcontractor',
             'contract_number', 'title', 'scope_of_work','currency',
-            'contract_value', 'retention_percentage', 'retention_amount',
+            'contract_value', 'retention_basis', 'retention_percentage', 'retention_amount',
             'start_date', 'end_date', 'completion_percentage',
             'status', 'status_display', 'notes',
             'payments', 'documents', 'variations',
@@ -268,7 +273,7 @@ class ContractWriteSerializer(CalendarModelSerializer):
         fields = [
             'project', 'subcontractor', 'contract_number', 'title',
             'scope_of_work', 'contract_value','currency',
-            'retention_percentage', 'start_date', 'end_date',
+            'retention_basis', 'retention_percentage', 'start_date', 'end_date',
             'completion_percentage', 'status', 'notes',
         ]
         extra_kwargs = {

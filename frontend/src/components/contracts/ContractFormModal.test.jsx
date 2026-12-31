@@ -29,6 +29,9 @@ vi.mock("../../hooks/useLanguage", () => ({
         "ContractFormModal.fields.scopeOfWork": "Scope of Work",
         "ContractFormModal.fields.currency": "Currency",
         "ContractFormModal.fields.contractValue": "Contract Value",
+        "ContractFormModal.fields.retentionBasis": "Retention Basis",
+        "ContractFormModal.retentionBases.contract_value": "Contract Value",
+        "ContractFormModal.retentionBases.invoice_total": "Invoice Total",
         "ContractFormModal.fields.retentionPercentage": "Retention %",
         "ContractFormModal.fields.completionPercentage": "Completion %",
         "ContractFormModal.fields.startDate": "Start Date",
@@ -130,11 +133,12 @@ describe("ContractFormModal", () => {
         start_date: "2026-07-01",
         end_date: "2026-08-01",
         contract_value: 120000,
+        retention_basis: "contract_value",
       }),
     );
   });
 
-  it("submits a null contract value when the value is left blank", async () => {
+  it("submits invoice-based retention with a blank contract value", async () => {
     render(
       <ContractFormModal
         isOpen
@@ -158,12 +162,16 @@ describe("ContractFormModal", () => {
       target: { value: "2026-07-01" },
     });
 
+    fireEvent.change(screen.getByRole("combobox", { name: "Retention Basis" }), {
+      target: { value: "invoice_total" },
+    });
     fireEvent.click(screen.getByRole("button", { name: "Create" }));
 
     await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
     expect(onSubmit).toHaveBeenCalledWith(
       expect.objectContaining({
         contract_value: null,
+        retention_basis: "invoice_total",
       }),
     );
   });

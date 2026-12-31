@@ -40,7 +40,7 @@ class ContractReport(BaseReport):
 
         rows = []
         total_contracts = base_qs.count()
-        qs = base_qs.prefetch_related(
+        qs = base_qs.with_retention_invoice_total().prefetch_related(
             "payments",
             "invoices",
             Prefetch(
